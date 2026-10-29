@@ -1,6 +1,6 @@
 # PROJECT STATE — Self-Supervised Spectral Foundation Model
 
-> **Last updated:** 2026-10-29 | **Current Milestone:** M2 — Pretraining pipeline prepared; no training run
+> **Last updated:** 2026-10-30 | **Current Milestone:** M3 — Downstream pipeline prepared; experiments not yet run
 
 ---
 
@@ -23,9 +23,6 @@
 
 ## Approved Architecture
 
-> [!IMPORTANT]
-> **STATUS: PROPOSED** — pending user review.
-
 - **Masked Spectral Autoencoder** with 1D Transformer encoder
   - Encoder: 4 layers, 4 heads, `embed_dim=128`, `ffn_dim=512`, dropout=0.1, `patch_size=1`
   - Masking: 25% of valid channels
@@ -43,13 +40,13 @@
 |---|---|---|
 | **M0** | Environment & Data Loading | ✅ Completed |
 | **M1** | Normalizer & 1D MAE Backbone | ✅ Completed |
-| **M2** | Self-Supervised Pretraining Pipeline | 🟡 Pipeline prepared; smoke, pilot, and full training not run |
-| **M3** | Downstream Labeled Heads & From-Scratch Baseline | ⬜ Not started |
+| **M2** | Self-Supervised Pretraining Pipeline | ✅ 10% span proof run completed; full pretraining not run |
+| **M3** | Downstream Labeled Heads & From-Scratch Baseline | 🟡 Pipeline/tests prepared; downstream training not run |
 | **M4** | PLSR Baseline & Distortion Evaluation Suite | ⬜ Not started |
 | **M5** | Latent Visualization & Interactive HTML Report | ⬜ Not started |
 | **M6** | LLM Explainer Layer & End-to-End Smoke Test | ⬜ Not started |
 
-- **Completed tests:** M0/M1 tests passed; the current full suite passes 46/46 after the M2-required MAE correction.
+- **Completed tests:** M0/M1 tests passed; after the M2-required MAE correction, 46/46 tests passed. The M3 downstream-focused tests pass 7/7; a full-suite rerun remains pending.
 - **Blockers:** None known. The VS Code notebook kernel must be explicitly selected as the existing `dlclass` Conda environment.
 
 ## M0 Test Results
@@ -141,15 +138,31 @@ All unit tests for M1 passed successfully:
 - ✅ Fixed a verified M1 blocker required for meaningful pretraining: masked targets had been passed into the encoder, and the pointwise decoder could not use visible spectral context. The encoder now receives zeroed masked values, and the decoder uses the specified lightweight Transformer context. Added `test_mae_reconstruction_uses_visible_context_without_target_leakage`.
 - ✅ Verified the existing Conda environment directly: Python 3.10, PyTorch 2.5.1+cu121, CUDA available, NVIDIA GeForce RTX 4060 Ti.
 - ✅ Validation: 16/16 MAE tests, 46/46 total project tests, notebook JSON and all Python cells parsed, helper file syntax checked, and HDF5 indexing/normalization/batching checked on synthetic data.
-- ⏸️ No smoke-training cell, pilot, full-dataset statistics scan, or full pretraining was executed. No dependencies were installed.
+- ✅ A reduced-data span proof run was completed by the user. No pilot or full-dataset pretraining run was performed as part of this milestone.
 
 ### 10% Span Proof of Concept
 
 - ✅ The notebook's opt-in training cell now samples 80,000 of 800,000 training groups and 10,000 of 100,000 validation groups with independent fixed seeds (`2026` and `2027`). Group-based indexing retains all three spectra per selected group; assertions verify the sample sizes, row counts, and train/validation disjointness. The selected IDs and run configuration are recorded in the proof output directory.
 - ✅ Default proof configuration: contiguous-span masking, batch size 128, and 3 epochs; fraction, seeds, batch size, epoch count, and masking strategy are configurable in the setup cell.
 - ✅ Normalization is fitted from valid channels in only the selected training rows (the helper reads the indexed rows, not every spectrum) and saved alongside proof artifacts under `outputs/m2/proof_10pct_span/`. Selected group IDs, run configuration, checkpoints/history, optional plots, and same-mask baseline metrics are directed to that separate directory; pilot and earlier full-run directories are not selected or overwritten.
-- ⚠️ This reduced-data run is a proof of concept only: its limited training groups and three epochs do not establish full-data convergence, final model quality, or representative performance. Validation remains group-disjoint but is likewise a 10% subset.
-- ⏸️ The proof-of-concept cell has not been run as part of this update.
+- ✅ The saved `best.pt` and `latest.pt` both record completed epoch 3 and best validation loss `0.2127010519`. Training losses by epoch were `[0.4423299, 0.2709718, 0.2354607]`; validation losses were `[0.2837417, 0.2372304, 0.2127011]`.
+- ✅ At epoch 3, raw-transmittance masked-valid validation MSE was `0.00172946` and masked-channel cosine similarity was `0.89194`. Same-mask raw-MSE comparison was MAE `0.00188713`, same-sample mean `0.00822287`, training-set mean `0.00708473`, and linear interpolation `0.00862314`.
+- ✅ The checkpoint is `outputs/m2/proof_10pct_span/best.pt`; its matching training-only normalizer is `outputs/m2/proof_10pct_span/normalizer.npz`. The checkpoint confirms span masking, completed epoch 3, and model dimensions (257 channels, 128 embedding, 4 encoder layers); the adjacent `config.json` confirms batch size 128 and 3 configured epochs. The normalizer contains 257-channel mean and standard-deviation vectors.
+- ⚠️ This result is an encouraging proof of concept, not evidence of full-data convergence, final generalization, or a downstream gas-identification benefit. It used 80,000 training groups and 10,000 validation groups (10% of each split), and only three epochs. The recorded validation metrics use a 10% group subset. No test split was used for this M2 result.
+
+---
+
+## M3 Downstream Pipeline Preparation
+
+- ✅ Added `scripts/downstream_pipeline.py` and `notebooks/03_downstream_gas_identification.ipynb`. The notebook verifies and loads the actual M2 span checkpoint and its matching normalizer; it fails clearly if required files or CUDA are unavailable.
+- ✅ The planned group split is 80/10/10 with seed 42. Eligible training groups have labels on all three spectra; ppm and ODS entries both provide valid presence labels. This intentionally uses ODS-containing groups for presence training, consistent with the task's label-specific requirement, rather than the stricter all-ppm-only sample rule in the original spec. The 10% labeled sample is selected from sorted eligible training group IDs without replacement using `numpy.random.default_rng(42)` and `floor(0.10 * eligible_group_count)`. Selected IDs and the rule are saved.
+- ✅ Regression targets are log10(ppm), formed only from finite positive ppm entries whose ODS entry is NaN. ODS-only entries are never used as concentration targets. Regression loss is masked per row and gas; the presence loss can use ODS-containing labels.
+- ✅ The pretrained encoder is loaded strictly from `best.pt` and frozen in evaluation mode. The scratch baseline uses the same encoder architecture and downstream heads with fresh random initialization and a trainable encoder; no pretrained encoder tensors are loaded into it. Both use identical sampled training groups, validation data, fixed training configuration, validation threshold selection, and evaluation code.
+- ✅ Aggregate detection metrics include only classes with at least 20 distinct positive selected training groups. Regression aggregation uses the same minimum support in distinct ppm-labeled training groups. Excluded classes and support counts are persisted; validation/test support does not determine inclusion. Per-gas precision/recall/F1, macro/micro F1, ppm MAE, and R² when support and target variance permit are saved with sample/label-eligibility counts.
+- ✅ Per-gas thresholds are selected on validation data only. Test datasets are constructed in the final evaluation cell after both model variants have trained and their thresholds have been selected.
+- ✅ Metrics are accumulated online; validation thresholds are calibrated batchwise, and test predictions are written as bounded compressed shards with a manifest to avoid materializing large all-gas probability matrices in memory. Configs, checkpoints, group manifests, per-gas metrics, and up to five grounded example explanations are saved under `outputs/m3/downstream_10pct/`. The explanation layer uses dataset component names and model estimates, states that estimates are not calibrated safety measurements, and supplies no gas-specific warnings because no verified warning source is configured.
+- ⏸️ M3 training/evaluation has intentionally not been launched. The notebook defaults to `RUN_TRAINING = False`; user execution is required to produce downstream results. Therefore no claim is made that the pretrained model outperforms the scratch baseline.
+- ⚠️ M3 results will inherit the limitations of the 10%/3-epoch M2 representation. The validation and test splits retain all available labeled rows, while training is restricted to the deterministic 10% eligible-group subset. A class-support floor of 20 groups is a practical filtering rule, not evidence of reliable rare-gas performance.
 
 ---
 
@@ -207,24 +220,24 @@ python scripts/baseline_comparison.py  # To compare MAE with simple baseline
 
 | Artifact | Path | Status |
 |---|---|---|
-| Checkpoints | `outputs/m2/` | Not generated; smoke/pilot/full training not run |
-| Predictions | `outputs/predictions/` | Empty |
-| Metrics | `outputs/metrics/` | Empty |
+| M2 proof checkpoints/history | `outputs/m2/proof_10pct_span/` | ✅ User-run; `best.pt`, `latest.pt`, `history.json`, and matching `normalizer.npz` present |
+| M3 predictions/metrics/checkpoints | `outputs/m3/downstream_10pct/` | ⏸️ Created by the user-run downstream notebook; no M3 experiment run yet |
 | Report | `outputs/report/` | Empty |
 | M0 Audit Report | `outputs/m0_audit/data_audit.html` | ✅ Generated |
 | M0 Audit Images | `outputs/m0_audit/*.png` | ✅ Generated |
 | M1 Demo Plots | `outputs/m1/*.png` | ✅ Generated |
 | M1 Benchmark | `outputs/m1_benchmark/` | ✅ Bounded results, metrics, and visualizations available |
-| M2 Pipeline | `notebooks/02_self_supervised_pretraining.ipynb` | ✅ Prepared; execution intentionally left to user |
+| M2 Pipeline | `notebooks/02_self_supervised_pretraining.ipynb` | ✅ 10% span proof completed; full training not run |
+| M3 Downstream Pipeline | `notebooks/03_downstream_gas_identification.ipynb` | ✅ Prepared; training intentionally left to user |
 
 ## Unresolved Decisions
 
-1. **Representation:** Transmittance (raw) vs. absorbance (−log T) — both supported, will compare during validation
-2. **Output classes:** Full 5,336 vs. top-K most frequent — decide after inspecting test-set frequency
-3. **Patch size:** P=1 (channel-level) vs. P=4–8 (patch-level) — test after M1
-4. **Regression formulation:** Predict all 5,336 concentrations vs. only detected gases — decide at M3
-5. **LLM provider:** Which API for explanation layer — decide at M6
-6. **HITRAN/HAPI integration:** Deferred until core pipeline validated
+1. **Representation:** M2 pretraining and the M3 input use the established normalized transmittance representation; absorbance comparisons remain deferred to M4.
+2. **Output classes:** M3 uses the verified 5,336-component metadata universe filtered by a training-only minimum support of 20 distinct groups. Test-set frequency is never used for class selection.
+3. **Patch size:** P=1 (channel-level) is implemented and loaded from the M2 checkpoint.
+4. **Regression formulation:** M3 predicts log10 ppm for supported gases and masks non-ppm entries; evaluation reports ppm MAE and R² where supported.
+5. **LLM provider:** The M3 explainer is deterministic and grounded in component metadata/model outputs; no LLM provider or safety-warning source is configured.
+6. **HITRAN/HAPI integration:** Deferred until core pipeline validation.
 
 ## Known Issues/Bugs
 
@@ -232,4 +245,4 @@ python scripts/baseline_comparison.py  # To compare MAE with simple baseline
 
 ## Next Milestone
 
-M2 is prepared but not trained. Run the notebook manually as documented before proceeding to M3.
+Run `notebooks/03_downstream_gas_identification.ipynb` manually in the `dlclass` kernel to train and compare the pretrained-frozen and from-scratch models. Inspect its validation-selected thresholds and test metrics before proceeding to M4 (PLSR and distortion evaluation). HAPI and the final HTML report remain deferred.
