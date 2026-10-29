@@ -143,6 +143,14 @@ All unit tests for M1 passed successfully:
 - ✅ Validation: 16/16 MAE tests, 46/46 total project tests, notebook JSON and all Python cells parsed, helper file syntax checked, and HDF5 indexing/normalization/batching checked on synthetic data.
 - ⏸️ No smoke-training cell, pilot, full-dataset statistics scan, or full pretraining was executed. No dependencies were installed.
 
+### 10% Span Proof of Concept
+
+- ✅ The notebook's opt-in training cell now samples 80,000 of 800,000 training groups and 10,000 of 100,000 validation groups with independent fixed seeds (`2026` and `2027`). Group-based indexing retains all three spectra per selected group; assertions verify the sample sizes, row counts, and train/validation disjointness. The selected IDs and run configuration are recorded in the proof output directory.
+- ✅ Default proof configuration: contiguous-span masking, batch size 128, and 3 epochs; fraction, seeds, batch size, epoch count, and masking strategy are configurable in the setup cell.
+- ✅ Normalization is fitted from valid channels in only the selected training rows (the helper reads the indexed rows, not every spectrum) and saved alongside proof artifacts under `outputs/m2/proof_10pct_span/`. Selected group IDs, run configuration, checkpoints/history, optional plots, and same-mask baseline metrics are directed to that separate directory; pilot and earlier full-run directories are not selected or overwritten.
+- ⚠️ This reduced-data run is a proof of concept only: its limited training groups and three epochs do not establish full-data convergence, final model quality, or representative performance. Validation remains group-disjoint but is likewise a 10% subset.
+- ⏸️ The proof-of-concept cell has not been run as part of this update.
+
 ---
 
 ## Metric Pipeline Audit & Baseline Investigation

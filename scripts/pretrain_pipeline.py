@@ -153,10 +153,18 @@ def build_split_datasets(
     max_train_groups: int | None = None,
     max_val_groups: int | None = None,
     seed: int = 42,
+    val_seed: int | None = None,
 ) -> tuple[H5SplitDataset, H5SplitDataset]:
+    if train_groups & val_groups:
+        raise ValueError("Training and validation group sets must be disjoint.")
     files = discover_h5_files(data_dir)
     train = H5SplitDataset(files, train_groups, max_train_groups, seed)
-    validation = H5SplitDataset(files, val_groups, max_val_groups, seed + 1)
+    validation = H5SplitDataset(
+        files,
+        val_groups,
+        max_val_groups,
+        seed + 1 if val_seed is None else val_seed,
+    )
     if train.selected_groups & validation.selected_groups:
         raise RuntimeError("Training and validation groups overlap.")
     return train, validation
@@ -196,6 +204,51 @@ def fit_training_stats(
                 if not np.any(keep):
                     continue
                 selected_rows = start + np.flatnonzero(keep)
+                values = np.asarray(spectra[selected_rows], dtype=np.float64)
+                valid = np.asarray(masks[selected_rows], dtype=np.bool_)
+                sums += np.where(valid, values, 0.0).sum(axis=0)
+                sums_squared += np.where(valid, values * values, 0.0).sum(axis=0)
+                counts += valid.sum(axis=0)
+
+    if not np.any(counts):
+        raise ValueError("No valid training spectrum values found for normalization.")
+    mean = np.divide(sums, counts, out=np.zeros_like(sums), where=counts > 0)
+    variance = np.divide(sums_squared, counts, out=np.zeros_like(sums_squared), where=counts > 0)
+    variance = np.maximum(variance - mean * mean, 0.0)
+    std = np.sqrt(variance)
+    insufficient = counts == 0
+    if np.any(insufficient):
+        populated = ~insufficient
+        mean[insufficient] = mean[populated].mean()
+        std[insufficient] = std[populated].mean()
+    std = np.maximum(std, std_floor)
+    return ChannelStats(mean.astype(np.float32), std.astype(np.float32))
+
+
+def fit_dataset_stats(
+    dataset: H5SplitDataset,
+    chunk_rows: int = 8192,
+    std_floor: float = 1e-4,
+) -> ChannelStats:
+    """Fit statistics by reading only rows indexed in the selected training dataset."""
+    if len(dataset) == 0:
+        raise ValueError("Cannot fit normalization on an empty training dataset.")
+    if chunk_rows <= 0:
+        raise ValueError("chunk_rows must be positive.")
+
+    sums = np.zeros(257, dtype=np.float64)
+    sums_squared = np.zeros(257, dtype=np.float64)
+    counts = np.zeros(257, dtype=np.int64)
+    for file_index, path in enumerate(dataset.files):
+        dataset_positions = np.flatnonzero(dataset.file_indices == file_index)
+        if not dataset_positions.size:
+            continue
+        row_indices = dataset.row_indices[dataset_positions]
+        with h5py.File(path, "r") as handle:
+            spectra = handle["spectra"]
+            masks = handle["valid_mask"]
+            for start in range(0, len(row_indices), chunk_rows):
+                selected_rows = row_indices[start : start + chunk_rows].astype(np.int64)
                 values = np.asarray(spectra[selected_rows], dtype=np.float64)
                 valid = np.asarray(masks[selected_rows], dtype=np.bool_)
                 sums += np.where(valid, values, 0.0).sum(axis=0)

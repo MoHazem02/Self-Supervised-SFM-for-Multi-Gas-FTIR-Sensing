@@ -1,0 +1,26 @@
+{
+  "train_fraction": 0.1,
+  "validation_fraction": 0.1,
+  "train_group_count": 80000,
+  "validation_group_count": 10000,
+  "train_sample_seed": 2026,
+  "validation_sample_seed": 2027,
+  "split_seed": 42,
+  "masking_strategy": "span",
+  "batch_size": 128,
+  "epochs": 3,
+  "model": {
+    "num_channels": 257,
+    "patch_size": 1,
+    "embed_dim": 128,
+    "num_heads": 4,
+    "num_layers": 4,
+    "ffn_dim": 512,
+    "dropout": 0.1,
+    "mask_ratio": 0.25,
+    "min_unmasked_fraction": 0.5,
+    "decoder_layers": 1,
+    "decoder_dim": 64,
+    "decoder_heads": 2
+  }
+}
