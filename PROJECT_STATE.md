@@ -1,6 +1,6 @@
 # PROJECT STATE — Self-Supervised Spectral Foundation Model
 
-> **Last updated:** 2026-10-28 | **Current Milestone:** M0 — Environment & Data Loading (completed)
+> **Last updated:** 2026-10-29 | **Current Milestone:** M2 — Pretraining pipeline prepared; no training run
 
 ---
 
@@ -42,15 +42,15 @@
 | Milestone | Description | Status |
 |---|---|---|
 | **M0** | Environment & Data Loading | ✅ Completed |
-| **M1** | Normalizer & 1D MAE Backbone | ⬜ Not started |
-| **M2** | Self-Supervised Pretraining Pipeline | ⬜ Not started |
+| **M1** | Normalizer & 1D MAE Backbone | ✅ Completed |
+| **M2** | Self-Supervised Pretraining Pipeline | 🟡 Pipeline prepared; smoke, pilot, and full training not run |
 | **M3** | Downstream Labeled Heads & From-Scratch Baseline | ⬜ Not started |
 | **M4** | PLSR Baseline & Distortion Evaluation Suite | ⬜ Not started |
 | **M5** | Latent Visualization & Interactive HTML Report | ⬜ Not started |
 | **M6** | LLM Explainer Layer & End-to-End Smoke Test | ⬜ Not started |
 
-- **Completed tests:** All M0 tests passed (see below)
-- **Blockers:** None
+- **Completed tests:** M0/M1 tests passed; the current full suite passes 46/46 after the M2-required MAE correction.
+- **Blockers:** None known. The VS Code notebook kernel must be explicitly selected as the existing `dlclass` Conda environment.
 
 ## M0 Test Results
 
@@ -89,12 +89,96 @@ All unit tests for M0 passed successfully:
 - ✅ Split verification confirms 80/10/10 proportions with no overlaps
 - ✅ Loader correctness checks confirm all data structures are properly handled
 
+## M1 Implementation Results
+
+All unit tests for M1 passed successfully:
+
+### Preprocessing Tests
+- ✅ `test_transmittance_to_absorbance_basic` - Basic transmittance to absorbance conversion works
+- ✅ `test_transmittance_to_absorbance_clipping` - Clipping of non-positive values works correctly
+- ✅ `test_transmittance_to_absorbance_invalid_channels` - Invalid channels handled properly
+- ✅ `test_normalizer_initialization` - Normalizer initializes correctly
+- ✅ `test_normalizer_fit_and_transform` - Fitting and transforming works
+- ✅ `test_normalizer_save_load` - Saving and loading works correctly
+
+### Encoder Tests
+- ✅ `test_encoder_initialization` - Encoder initializes with correct parameters
+- ✅ `test_encoder_parameter_count` - Encoder has reasonable parameter count (<5M)
+- ✅ `test_encoder_forward_single_sample` - Forward pass with single sample works
+- ✅ `test_encoder_forward_batch` - Forward pass with batch works
+- ✅ `test_encoder_with_invalid_channels` - Invalid channels handled properly
+- ✅ `test_encoder_pool_single_sample` - Pooling with single sample works
+- ✅ `test_encoder_pool_batch` - Pooling with batch works
+- ✅ `test_encoder_pool_partial_valid` - Pooling with partially valid channels works
+- ✅ `test_encoder_different_patch_sizes` - Different patch sizes work
+- ✅ `test_encoder_gradient_flow` - Gradients flow through encoder
+
+### MAE Tests (15 passed at M1 completion)
+- ✅ `test_mae_initialization` - MAE initializes correctly
+- ✅ `test_mae_parameter_count` - MAE has reasonable parameter count
+- ✅ `test_mae_forward_single_sample` - Forward pass with single sample works
+- ✅ `test_mae_forward_batch` - Forward pass with batch works
+- ✅ `test_mae_masking_behavior` - Masking never selects invalid positions
+- ✅ `test_mae_loss_finiteness` - Loss is finite for samples with few valid channels
+- ✅ `test_mae_gradient_flow` - Gradients flow through MAE
+- ✅ `test_mae_cpu_execution` - Works on CPU
+- ✅ `test_mae_overfit_smoke_test` - Basic optimization works
+- ✅ `test_mae_get_encoder` - Can extract pretrained encoder
+- ✅ `test_mae_reproducible_masking` - Produces finite outputs consistently
+- ✅ `test_mae_loss_calculation_and_independent_agreement` - `output['loss']` matches manual masked-valid MSE within 1e-6
+- ✅ `test_mae_cosine_similarity_safe_and_masked_positions` - Numerically safe cosine similarity with eps=1e-8
+- ✅ `test_mae_masked_positions_have_positional_variation` - Reconstructed tokens have position-dependent variation
+
+> The user-reported pre-M2 results were 15/15 MAE tests and 45/45 project tests. M2 validation after the targeted masking/context correction is 16/16 MAE tests and 46/46 total tests.
+
+## M2 Pretraining Pipeline Preparation
+
+- ✅ Added `notebooks/02_self_supervised_pretraining.ipynb` with environment/CUDA checks, bounded group-separated data loading, training-only normalization, configurable random/span masking, an opt-in one-batch CUDA smoke test, a separately opt-in pilot, a separately guarded full-pretraining cell, validation plots, and same-mask baseline evaluation.
+- ✅ Added `scripts/pretrain_pipeline.py` for HDF5 row indexing, locality-aware shuffled batches, process-local HDF5 handles, valid-only train statistics, validation, checkpointing, and resume support.
+- ✅ Validation tracks normalized masked reconstruction loss, raw-transmittance validation MSE, and masked-channel cosine similarity. `latest.pt`, `best.pt`, and `history.json` are written per completed epoch; checkpoint state includes optimizer/scaler/history for resumption.
+- ✅ Random-point and contiguous-span strategies remain selectable through the existing MAE API. Same-sample mean, training-set mean, and linear-interpolation baselines are evaluated against the exact masked-valid positions used for that MAE pass.
+- ✅ The historical bounded benchmark in `outputs/m1_benchmark/validation_metrics.json` is displayed with a warning that its sample/mask selection differs; it is not misrepresented as a direct head-to-head result.
+- ✅ Fixed a verified M1 blocker required for meaningful pretraining: masked targets had been passed into the encoder, and the pointwise decoder could not use visible spectral context. The encoder now receives zeroed masked values, and the decoder uses the specified lightweight Transformer context. Added `test_mae_reconstruction_uses_visible_context_without_target_leakage`.
+- ✅ Verified the existing Conda environment directly: Python 3.10, PyTorch 2.5.1+cu121, CUDA available, NVIDIA GeForce RTX 4060 Ti.
+- ✅ Validation: 16/16 MAE tests, 46/46 total project tests, notebook JSON and all Python cells parsed, helper file syntax checked, and HDF5 indexing/normalization/batching checked on synthetic data.
+- ⏸️ No smoke-training cell, pilot, full-dataset statistics scan, or full pretraining was executed. No dependencies were installed.
+
+---
+
+## Metric Pipeline Audit & Baseline Investigation
+
+### Audit Findings
+1. **Target Representation in Previous Smoke Test**:
+   - The reported 20-step smoke test evaluated on unnormalized raw transmittance.
+   - Raw FTIR transmittance spectra have a flat baseline centered near ~0.98 with very low variance ($\sigma^2 \approx 0.0028$).
+   - A same-sample mean baseline predicting the mean of unmasked channels achieves a trivial MSE of ~0.0025.
+   - An untrained neural network outputs uncalibrated values near 0, giving an initial MSE of ~0.31. In 20 steps, the MAE reduced MSE from 0.313 to 0.050 (84% drop), but was still in early baseline-learning phase.
+2. **Normalized vs Raw Transmittance Benchmark**:
+   - When trained on per-channel z-normalized data (fitted strictly on training set) and mapped back to raw transmittance space, a 20-step model achieves raw MSE of 0.003274 (compared to same-sample mean baseline 0.002561, ratio 0.78x).
+3. **Deterministic Benchmark Results (50 held-out validation samples, identical masks)**:
+   - **Target range**: [0.172, 1.047], mean = 0.9841, std = 0.0526
+   - **Linear Interpolation Baseline**: MSE = 0.000204 (RMSE: 0.0143)
+   - **Same-Sample Mean Baseline**: MSE = 0.002561 (RMSE: 0.0506)
+   - **Training-Set Mean Baseline**: MSE = 0.003033 (RMSE: 0.0551)
+   - **MAE (20 steps, normalized-space training & denorm eval)**: MSE = 0.003274 (RMSE: 0.0572)
+   - **MAE (20 steps, raw-space training)**: MSE = 0.048959 (RMSE: 0.2213)
+
+### Verified Root Causes
+1. **Model Positional Encoding Bug (Fixed)**: Positional encoding was previously missing from mask tokens, preventing spatial differentiation of masked channels. Fixed and verified via regression tests.
+2. **Training Regimes**: Raw transmittance space creates a severe scale imbalance where standard initialization places predictions far from the 1.0 baseline. Training in normalized space eliminates this bias and achieves comparable loss to the mean baseline in only 20 steps.
+3. **Baseline Strength**: Because spectral channels are continuous and mostly flat, linear interpolation and same-sample mean are exceptionally strong heuristic baselines. A 20-step smoke test is insufficient to learn fine molecular absorption signatures; multi-epoch pretraining across diverse mixtures is required.
+
 ## Commands Executed
 
 ```bash
-# Implemented and tested
+# M0 tests
 python -m pytest tests/test_dataset.py -v
 python -m pytest tests/test_split.py -v
+
+# M1 tests
+python -m pytest tests/test_preprocessing.py -v
+python -m pytest tests/test_encoder.py -v
+python -m pytest tests/test_mae.py -v
 
 # Manual verification commands
 python -c "from src.data.split import create_group_split; from pathlib import Path; splits = create_group_split(Path('Internship_Spectra_3M/data'), seed=42); print('Split sizes:', {k: len(v) for k, v in splits.items()})"
@@ -104,22 +188,30 @@ python -c "from src.data.dataset import SpectraDataset; from pathlib import Path
 # Visual audit commands
 jupyter notebook notebooks/00_m0_visual_audit.ipynb  # To view audit notebook
 python scripts/run_m0_audit.py  # To regenerate audit report
+
+# M1 demonstration commands
+jupyter notebook notebooks/01_mae_smoke_test.ipynb  # To view MAE demonstration
+python scripts/mae_demo.py  # To run MAE demonstration and generate plots
+python scripts/baseline_comparison.py  # To compare MAE with simple baseline
 ```
 
 ## Output Paths
 
 | Artifact | Path | Status |
 |---|---|---|
-| Checkpoints | `outputs/checkpoints/` | Empty |
+| Checkpoints | `outputs/m2/` | Not generated; smoke/pilot/full training not run |
 | Predictions | `outputs/predictions/` | Empty |
 | Metrics | `outputs/metrics/` | Empty |
 | Report | `outputs/report/` | Empty |
 | M0 Audit Report | `outputs/m0_audit/data_audit.html` | ✅ Generated |
 | M0 Audit Images | `outputs/m0_audit/*.png` | ✅ Generated |
+| M1 Demo Plots | `outputs/m1/*.png` | ✅ Generated |
+| M1 Benchmark | `outputs/m1_benchmark/` | ✅ Bounded results, metrics, and visualizations available |
+| M2 Pipeline | `notebooks/02_self_supervised_pretraining.ipynb` | ✅ Prepared; execution intentionally left to user |
 
 ## Unresolved Decisions
 
-1. **Representation:** Transmittance (raw) vs. absorbance (−log T) — test both, decide after M1
+1. **Representation:** Transmittance (raw) vs. absorbance (−log T) — both supported, will compare during validation
 2. **Output classes:** Full 5,336 vs. top-K most frequent — decide after inspecting test-set frequency
 3. **Patch size:** P=1 (channel-level) vs. P=4–8 (patch-level) — test after M1
 4. **Regression formulation:** Predict all 5,336 concentrations vs. only detected gases — decide at M3
@@ -128,4 +220,8 @@ python scripts/run_m0_audit.py  # To regenerate audit report
 
 ## Known Issues/Bugs
 
-None. M0 implementation completed successfully with all tests passing.
+- Pylance currently reports a global Python interpreter in this workspace; select the existing `dlclass` Conda kernel in VS Code before running notebook cells. The CUDA check fails explicitly if the selected environment cannot access CUDA.
+
+## Next Milestone
+
+M2 is prepared but not trained. Run the notebook manually as documented before proceeding to M3.

@@ -1,4 +1,8 @@
+# Data and large documentation files
 Internship_Spectra_3M/
 Technical Task_ Self-Supervised Spectral Foundation Modeling for Multi-Gas FTIR Sensing.pdf
-src/data/__pycache__/
-tests/__pycache__/
+
+# Python bytecode and cache directories (matches __pycache__ anywhere)
+__pycache__/
+*.py[cod]
+.matplotlib_cache/fontlist-v390.json
