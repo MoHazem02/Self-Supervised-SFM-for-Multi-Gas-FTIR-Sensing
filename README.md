@@ -9,10 +9,6 @@ pipeline, a pretrained 1D Transformer masked autoencoder (MAE), frozen-encoder
 downstream evaluation, PLSR baselines, robustness analyses, a post-hoc latent
 representation study, and an optional Groq interpretation layer.
 
-> **Research prototype only.** The supplied dataset is synthetic and detection
-> precision is low. Outputs are not validated for real instruments, operational
-> decisions, health guidance, or safety use.
-
 ## Results at a glance
 
 - **Dataset:** 3 million spectra, 1 million groups, three related spectra per
@@ -181,6 +177,3 @@ validation, and safety-related limitations.
 - The latest downstream model has not been evaluated across the complete
   historical robustness suite; historical results must not be attributed to
   the latest checkpoint.
-
-Consult [PROJECT_STATE.md](PROJECT_STATE.md) for current evidence and pending
-work before making claims based on this repository.
