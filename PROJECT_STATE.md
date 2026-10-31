@@ -1,6 +1,6 @@
 # PROJECT STATE — Self-Supervised Spectral Foundation Model
 
-> **Last updated:** 2026-10-31 | **Current Milestone:** M5 — PLSR benchmark artifacts available; M2 full-partition pretraining prepared for manual execution
+> **Last updated:** 2026-10-31 | **Current Milestone:** M6 — Groq interpretation layer implemented; real API demonstration remains manual
 
 ---
 
@@ -44,9 +44,9 @@
 | **M3** | Downstream Labeled Heads & From-Scratch Baseline | 🟡 Pipeline/tests prepared; downstream training not run |
 | **M4** | PLSR Baseline & Distortion Evaluation Suite | ⬜ Not started |
 | **M5** | Latent Visualization & Interactive HTML Report | ⬜ Not started |
-| **M6** | LLM Explainer Layer & End-to-End Smoke Test | ⬜ Not started |
+| **M6** | LLM Explainer Layer & End-to-End Smoke Test | 🟡 Groq integration and mocked tests ready; live request not run |
 
-- **Completed tests:** M0/M1 tests passed; after the M2-required MAE correction, 46/46 tests passed. The M3 downstream-focused tests pass 7/7; a full-suite rerun remains pending.
+- **Completed tests:** M0/M1 tests passed; after the M2-required MAE correction, 46/46 tests passed. Current focused checks: M3 downstream pipeline 12/12 and Groq mocked integration 12/12; a full-suite rerun remains pending.
 - **Blockers:** None known. The VS Code notebook kernel must be explicitly selected as the existing `dlclass` Conda environment.
 
 ## M0 Test Results
@@ -169,7 +169,7 @@ All unit tests for M1 passed successfully:
 - ✅ The pretrained encoder is loaded strictly from `best.pt` and frozen in evaluation mode. The scratch baseline uses the same encoder architecture and downstream heads with fresh random initialization and a trainable encoder; no pretrained encoder tensors are loaded into it. Both use identical sampled training groups, validation data, fixed training configuration, validation threshold selection, and evaluation code.
 - ✅ Aggregate detection metrics include only classes with at least 20 distinct positive selected training groups. Regression aggregation uses the same minimum support in distinct ppm-labeled training groups. Excluded classes and support counts are persisted; validation/test support does not determine inclusion. Per-gas precision/recall/F1, macro/micro F1, ppm MAE, and R² when support and target variance permit are saved with sample/label-eligibility counts.
 - ✅ Per-gas thresholds are selected on validation data only. Test datasets are constructed in the final evaluation cell after both model variants have trained and their thresholds have been selected.
-- ✅ Metrics are accumulated online; validation thresholds are calibrated batchwise, and test predictions are written as bounded compressed shards with a manifest to avoid materializing large all-gas probability matrices in memory. Configs, checkpoints, group manifests, per-gas metrics, and up to five example explanations are saved under `outputs/m3/downstream_10pct/`. `explain_prediction()` is a deterministic rule-based formatter, not an LLM: it uses the already-thresholded detections, only attaches concentration estimates to detected gases, and supplies no unverified gas-specific warnings. The requested LLM explanation requirement is not complete.
+- ✅ Metrics are accumulated online; validation thresholds are calibrated batchwise, and test predictions are written as bounded compressed shards with a manifest to avoid materializing large all-gas probability matrices in memory. Configs, checkpoints, group manifests, per-gas metrics, and up to five example explanations are saved under `outputs/m3/downstream_10pct/`. `explain_prediction()` remains the deterministic formatter and fallback; the opt-in M6 Groq layer consumes its already-thresholded predictions and adds structured interpretation without changing inference values.
 - ✅ Routine epoch validation, early stopping, and checkpoint selection now use a deterministic sample of 10% of validation groups: 10,000 of 100,000 groups, selected from sorted validation IDs without replacement using `numpy.random.default_rng(2028)`. Rows remain grouped; the full validation dataset is retained separately for final threshold selection and diagnostics. The monitoring IDs and configuration are saved under the run-specific `outputs/m3/downstream_10pct/monitor_val10pct_seed2028/` directory. The fixed 79,521-group (238,563-row) labeled training sample and the 80/10/10 group split are unchanged.
 - ✅ The existing support report was verified: 108 detection classes and 108 ppm-regression classes meet the unchanged threshold of 20 distinct training groups; 5,228 classes are excluded for each task. Detection support counts distinct selected training groups with known presence, while regression support counts distinct groups with finite positive ppm and no ODS label. Both supported-class counts range from 2,265 to 37,131 groups.
 - ✅ Training and monitoring-validation datasets are closed only after both model variants finish; the separate full validation dataset remains open for threshold calibration. Existing checkpoints and results are protected: new training is isolated to the run-specific directory, and deterministic JSON results may only be re-saved when identical.
@@ -271,13 +271,23 @@ python scripts/baseline_comparison.py  # To compare MAE with simple baseline
 2. **Output classes:** M3 uses the verified 5,336-component metadata universe filtered by a training-only minimum support of 20 distinct groups. Test-set frequency is never used for class selection.
 3. **Patch size:** P=1 (channel-level) is implemented and loaded from the M2 checkpoint.
 4. **Regression formulation:** M3 predicts log10 ppm for supported gases and masks non-ppm entries; evaluation reports ppm MAE and R² where supported.
-5. **LLM provider:** The M3 explainer is deterministic and grounded in component metadata/model outputs; no LLM provider or safety-warning source is configured.
+5. **LLM provider:** An opt-in Groq SDK integration now interprets one already-thresholded prediction per explicit request. It uses `qwen/qwen3.8-27b` by default, strict JSON-schema output plus local validation, and a deterministic fallback; no provider call has yet been made.
 6. **HITRAN/HAPI integration:** Deferred until core pipeline validation.
+
+## M6 Groq Interpretation
+
+- ✅ Added an optional Groq SDK client using `GROQ_API_KEY`, configurable `GROQ_MODEL` (default `qwen/qwen3.8-27b`), and `https://api.groq.com/openai/v1`. Requests use strict JSON-schema output, local response validation, a low temperature, a 20-second timeout, and no automatic retries.
+- ✅ The payload is limited to already-thresholded gas predictions, validation-selected thresholds, available ppm estimates or explicit missing-estimate status, and saved detector-performance limitations. Raw spectra and test labels are not included.
+- ✅ Deterministic safety notices and CO2 guidance remain outside the LLM. All predictions are labeled experimental; empty predictions do not imply safety. Invalid responses and missing credentials/provider/network conditions preserve the existing deterministic explanation.
+- ✅ Added `.env.example`, `.env` ignore rules, optional dependencies, a saved-prediction demonstration script, notebook opt-in cell, and setup/safety documentation.
+- ✅ Mocked tests cover CO2, mixed gases, empty predictions, missing regression estimates, schema/JSON failures, missing key, timeout, rate limit, and provider errors. No real API request has been made.
+- **Manual smoke test:** Install `requirements-llm.txt` in `dlclass`, copy `.env.example` to `.env` and set `GROQ_API_KEY`, then run `python -m scripts.groq_interpretation_demo --row-index 0`. In the notebook, after prediction artifacts and validation thresholds are already available, run the final **Optional Groq interpretation** code cell with `ENABLE_GROQ_INTERPRETATION = True`. The notebook training cells are not needed when using the standalone script.
 
 ## Known Issues/Bugs
 
 - Pylance currently reports a global Python interpreter in this workspace; select the existing `dlclass` Conda kernel in VS Code before running notebook cells. The CUDA check fails explicitly if the selected environment cannot access CUDA.
+- Groq model availability and free-tier quotas are provider-controlled and may change. The optional interpretation layer is not safety-critical and does not resolve the detector's substantial false-positive limitation.
 
 ## Next Milestone
 
-Run `notebooks/04_classical_benchmarking.ipynb` manually in the existing `dlclass` kernel to execute M5. Review the saved validation selections, common regression class set, clean-test metrics, and robustness results before advancing. HAPI simulation and the final HTML report remain deferred.
+Install `requirements-llm.txt` in the existing `dlclass` environment, configure a private `.env` from `.env.example`, and manually run `python -m scripts.groq_interpretation_demo --row-index 0` to complete the live M6 smoke test. The notebook's final Groq cell is opt-in and disabled by default. HAPI simulation and the final HTML report remain deferred.

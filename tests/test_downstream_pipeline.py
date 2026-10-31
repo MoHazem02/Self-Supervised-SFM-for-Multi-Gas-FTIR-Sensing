@@ -159,7 +159,7 @@ class TestDownstreamPipeline(unittest.TestCase):
         self.assertEqual(float(empty_regression_loss), 0.0)
 
     def test_frozen_encoder_weights_and_mode_are_preserved(self):
-        model = DownstreamModel(TinyEncoder(), 3, 2, freeze_encoder=True)
+        model = DownstreamModel(TinyEncoder(), 3, 2)
         before = [parameter.detach().clone() for parameter in model.encoder.parameters()]
         model.train()
         self.assertFalse(model.encoder.training)
@@ -202,7 +202,7 @@ class TestDownstreamPipeline(unittest.TestCase):
         self.assertEqual(upper_reports[0]["threshold"], float(upper_thresholds[0]))
 
     def test_inference_outputs_thresholds_and_metrics(self):
-        model = DownstreamModel(TinyEncoder(), 2, 1, freeze_encoder=True)
+        model = DownstreamModel(TinyEncoder(), 2, 1)
         samples = []
         for group_id, present in [(10, 1.0), (11, 0.0)]:
             samples.append(
@@ -249,7 +249,7 @@ class TestDownstreamPipeline(unittest.TestCase):
         self.assertEqual(metrics["concentration"]["evaluated_class_count"], 1)
 
     def test_streaming_validation_and_prediction_shards(self):
-        model = DownstreamModel(TinyEncoder(), 2, 1, freeze_encoder=True)
+        model = DownstreamModel(TinyEncoder(), 2, 1)
         samples = [
             {
                 "spectrum": torch.tensor([0.1, 0.2, 0.3, 0.4, 0.5]),

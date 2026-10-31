@@ -7,6 +7,9 @@ __pycache__/
 *.py[cod]
 .matplotlib_cache/fontlist-v390.json
 *.npz
+.env
+.env.*
+!.env.example
 outputs/m3/diagnostics/
 outputs/m3/downstream_10pct/
 # Generated classical model artifacts

@@ -373,19 +373,18 @@ def load_pretrained_encoder(
 
 
 class DownstreamModel(nn.Module):
-    """Shared multi-task model used for frozen-pretrained and scratch baselines."""
+    """Multi-task heads trained on a frozen encoder."""
 
     def __init__(
         self,
         encoder: SpectralTransformerEncoder,
         detection_classes: int,
         regression_classes: int,
-        freeze_encoder: bool,
         head_dropout: float = 0.1,
     ) -> None:
         super().__init__()
         self.encoder = encoder
-        self.freeze_encoder = bool(freeze_encoder)
+        self.freeze_encoder = True
         dimension = encoder.output_dim
         self.detection_head = nn.Sequential(
             nn.Linear(dimension, dimension),
@@ -399,15 +398,13 @@ class DownstreamModel(nn.Module):
             nn.Dropout(head_dropout),
             nn.Linear(dimension, regression_classes),
         )
-        if self.freeze_encoder:
-            for parameter in self.encoder.parameters():
-                parameter.requires_grad_(False)
-            self.encoder.eval()
+        for parameter in self.encoder.parameters():
+            parameter.requires_grad_(False)
+        self.encoder.eval()
 
     def train(self, mode: bool = True) -> "DownstreamModel":
         super().train(mode)
-        if self.freeze_encoder:
-            self.encoder.eval()
+        self.encoder.eval()
         return self
 
     def forward(
@@ -415,8 +412,7 @@ class DownstreamModel(nn.Module):
     ) -> dict[str, torch.Tensor]:
         encoded = self.encoder(spectrum, valid_mask)
         features = self.encoder.pool(encoded, valid_mask)
-        if self.freeze_encoder:
-            features = features.detach()
+        features = features.detach()
         return {
             "detection_logits": self.detection_head(features),
             "concentration_log10_ppm": self.regression_head(features),
@@ -478,7 +474,7 @@ def train_downstream_model(
     checkpoint_dir: Path,
     device: torch.device,
 ) -> dict[str, list[float]]:
-    """Train one variant on CUDA and select the best epoch by validation loss."""
+    """Train downstream heads on CUDA and select by validation loss."""
     if device.type != "cuda" or not torch.cuda.is_available():
         raise RuntimeError("Downstream model training requires an available CUDA device.")
     if len(train_loader.dataset) == 0 or len(validation_loader.dataset) == 0:
