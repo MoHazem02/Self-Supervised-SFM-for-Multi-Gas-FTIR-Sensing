@@ -12,6 +12,7 @@ import csv
 import html
 import json
 from pathlib import Path
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -180,29 +181,49 @@ def scenario_metric_chart(comparison: list[dict[str, str]], metric: str, title: 
 
 
 def extract_plotly_html(html_content: str) -> tuple[str, str, str]:
-    """Extract Plotly div and script from HTML file."""
-    # Find the div with class="plotly-graph-div"
-    div_start = html_content.find('<div id="')
-    if div_start == -1:
-        raise ValueError("Could not find plot div in HTML")
+    """Extract a graph div, its initializer, and the standalone Plotly bundle."""
+    graph_match = re.search(
+        r"<div\b(?=[^>]*\bclass=[\"'][^\"']*\bplotly-graph-div\b[^\"']*[\"'])[^>]*>",
+        html_content,
+        flags=re.IGNORECASE,
+    )
+    if graph_match is None:
+        raise ValueError("Could not find the Plotly graph div in source HTML.")
+    graph_id_match = re.search(r"\bid=[\"']([^\"']+)[\"']", graph_match.group(0))
+    if graph_id_match is None:
+        raise ValueError("Plotly graph div has no id attribute.")
+    graph_id = graph_id_match.group(1)
+    graph_div = graph_match.group(0) + "</div>"
 
-    div_end = html_content.find('</div>', div_start) + 6
-    plot_div = html_content[div_start:div_end]
+    script_pattern = re.compile(
+        r"<script\b([^>]*)>(.*?)</script\s*>", flags=re.IGNORECASE | re.DOTALL
+    )
+    scripts = list(script_pattern.finditer(html_content))
+    plotly_bundles = [
+        match for match in scripts
+        if re.match(
+            r"\s*/\*[\s\S]{0,80}?plotly\.js\b",
+            match.group(2),
+            flags=re.IGNORECASE,
+        )
+    ]
+    if not plotly_bundles:
+        raise ValueError("Could not find the embedded Plotly JavaScript bundle.")
+    plotly_bundle = plotly_bundles[0].group(0)
 
-    # Find the script tag with the plotly call
-    script_start = html_content.find('Plotly.newPlot(')
-    if script_start == -1:
-        raise ValueError("Could not find Plotly.newPlot call in HTML")
-
-    # Extract the script content around the Plotly call
-    script_open = html_content.rfind('<script', 0, script_start)
-    script_close = html_content.find('</script>', script_start)
-    if script_open == -1 or script_close == -1:
-        raise ValueError("Could not find complete script tag")
-
-    plot_script = html_content[script_open:script_close + 9]
-
-    return plot_div, plot_script
+    initializer_pattern = re.compile(
+        rf"Plotly\.newPlot\(\s*[\"']{re.escape(graph_id)}[\"']"
+    )
+    initializers = [
+        match for match in scripts
+        if initializer_pattern.search(match.group(2))
+    ]
+    if len(initializers) != 1:
+        raise ValueError(
+            f"Expected exactly one Plotly initializer for graph {graph_id!r}; "
+            f"found {len(initializers)}."
+        )
+    return graph_div, initializers[0].group(0), plotly_bundle
 
 
 def per_gas_chart(rows: list[dict[str, str]], top_n: int = 40) -> str:
@@ -374,52 +395,6 @@ def render_regression_table(rows: list[dict[str, str]]) -> str:
 </div>'''
 
 
-def render_enrichment_table(rows: list[dict[str, str]]) -> str:
-    # Safely convert values
-    def safe_float(val, default=0):
-        try:
-            return float(val) if val not in ["", "nan", "NaN", "null", None] else default
-        except (ValueError, TypeError):
-            return default
-
-    def safe_int(val, default=0):
-        try:
-            return int(val) if val not in ["", "nan", "NaN", "null", None] else default
-        except (ValueError, TypeError):
-            return default
-
-    body = []
-    for r in rows:
-        try:
-            note = "; review flag" if r["component_name"] == "Freon_F113" else ""
-            vals = [
-                r["component_id"],
-                r["component_name"] + note,
-                f"{safe_float(r['global_prevalence']):.6f}",
-                str(safe_int(r["positive_sample_support"])),
-                f"{safe_float(r['neighbor_presence_rate']):.6f}",
-                f"{safe_float(r['random_pair_expected_neighbor_presence_rate']):.6f}",
-                f"{safe_float(r['enrichment_ratio_vs_random_pair_expectation']):.6f}"
-            ]
-            body.append("<tr>" + "".join(f"<td>{html.escape(str(v))}</td>" for v in vals) + "</tr>")
-        except Exception as e:
-            print(f"Warning: Skipping enrichment table row due to conversion error: {e}")
-            continue
-
-    return '''<div class="table-tools">
-<label>Search components: <input type="search" data-table-filter="enrichment-table" placeholder="Name or component ID"></label>
-<span id="enrichment-count"></span>
-</div>
-<div class="table-scroll">
-<table id="enrichment-table" class="sortable">
-<thead>
-<tr><th>Component ID</th><th>Name</th><th>Prevalence</th><th>Positive support</th><th>Neighbor presence</th><th>Random expectation</th><th>Enrichment ratio</th></tr>
-</thead>
-<tbody>''' + "".join(body) + '''</tbody>
-</table>
-</div>'''
-
-
 def render_scenario_summary_table(comparison_rows: list[dict[str, str]]) -> str:
     """Render a summary table with exactly one row per scenario (23 total), showing aggregate metrics for each method."""
 
@@ -490,64 +465,74 @@ def render_scenario_summary_table(comparison_rows: list[dict[str, str]]) -> str:
             entry["drift_degree"] = drift_degree
         scenario_data.append(entry)
 
-    # Render table with one row per scenario
+    # Keep one searchable row per scenario, but present each model's MAE/RMSE
+    # together so the comparison reads as a report table rather than raw CSV.
     body = []
     for scenario in scenario_data:
-        # Format scenario name
         if scenario["distortion"] == "clean":
+            family = "Clean"
             scenario_name = "Clean"
         elif scenario["distortion"] == "noise":
+            family = "Noise"
             scenario_name = f"Noise SNR {scenario['severity']}"
         elif scenario["distortion"] == "baseline_drift":
+            family = "Baseline drift"
             amp = scenario["severity"]
             deg = scenario.get("drift_degree", "?")
-            scenario_name = f"Drift amp={amp}, deg={deg}"
+            scenario_name = f"Amplitude {float(amp):.2f} · degree {deg}"
         elif scenario["distortion"] == "wavenumber_shift":
-            if float(scenario["severity"]) < 0:
-                scenario_name = f"Shift {scenario['severity']} channels"
-            else:
-                scenario_name = f"Shift +{scenario['severity']} channels"
+            family = "Wavenumber shift"
+            scenario_name = f"{float(scenario['severity']):+g} channels"
         elif scenario["distortion"] == "channel_dropout":
-            scenario_name = f"Channel dropout {float(scenario['severity'])*100:.0f}%"
+            family = "Channel dropout"
+            scenario_name = f"{float(scenario['severity'])*100:.0f}%"
         else:
+            family = scenario["distortion"].replace("_", " ").title()
             scenario_name = f"{scenario['distortion']} {scenario['severity']}"
 
-        # Get metrics for each method
-        plsr_t_mae = scenario["methods"].get("PLSR_transmittance", {}).get("concentration_macro_mae_ppm", "")
-        plsr_t_rmse = scenario["methods"].get("PLSR_transmittance", {}).get("concentration_macro_rmse_ppm", "")
-        plsr_a_mae = scenario["methods"].get("PLSR_absorbance", {}).get("concentration_macro_mae_ppm", "")
-        plsr_a_rmse = scenario["methods"].get("PLSR_absorbance", {}).get("concentration_macro_rmse_ppm", "")
-        frozen_mae = scenario["methods"].get("pretrained_frozen", {}).get("concentration_macro_mae_ppm", "")
-        frozen_rmse = scenario["methods"].get("pretrained_frozen", {}).get("concentration_macro_rmse_ppm", "")
+        def metric_cell(method: str, model_label: str, highlight: bool = False) -> str:
+            metrics = scenario["methods"].get(method, {})
+            mae = metrics.get("concentration_macro_mae_ppm", "")
+            rmse = metrics.get("concentration_macro_rmse_ppm", "")
+            if not mae or not rmse:
+                return (
+                    f'<td class="scenario-metric missing" '
+                    f'data-label="{html.escape(model_label)}">Not available</td>'
+                )
+            return (
+                f'<td class="scenario-metric{" model-highlight" if highlight else ""}" '
+                f'data-label="{html.escape(model_label)}">'
+                f'<span><small>MAE</small>{html.escape(format(float(mae), ",.2f"))}</span>'
+                f'<span><small>RMSE</small>{html.escape(format(float(rmse), ",.2f"))}</span>'
+                "</td>"
+            )
 
-        cells = [
-            scenario_name,
-            plsr_t_mae, plsr_t_rmse,
-            plsr_a_mae, plsr_a_rmse,
-            frozen_mae, frozen_rmse
-        ]
-        body.append("<tr>" + "".join(f"<td>{html.escape(str(cell))}</td>" for cell in cells) + "</tr>")
+        scenario_label = (
+            f'<td class="scenario-name"><span class="scenario-family">'
+            f'{html.escape(family)}</span><strong>{html.escape(scenario_name)}</strong></td>'
+        )
+        body.append(
+            "<tr>"
+            + scenario_label
+            + metric_cell("PLSR_transmittance", "PLSR · Transmittance")
+            + metric_cell("PLSR_absorbance", "PLSR · Absorbance")
+            + metric_cell("pretrained_frozen", "Pretrained · Frozen", highlight=True)
+            + "</tr>"
+        )
 
     return '''<div class="table-tools">
 <label>Filter scenarios: <input type="search" data-table-filter="scenario-summary-table" placeholder="e.g. noise, drift, shift"></label>
 <span id="scenario-summary-count"></span>
 </div>
 <div class="table-scroll">
-<table id="scenario-summary-table" class="sortable">
+<table id="scenario-summary-table" class="scenario-table">
 <thead>
-<tr><th>Scenario</th>
-<th colspan="2">PLSR Transmittance</th>
-<th colspan="2">PLSR Absorbance</th>
-<th colspan="2">Pretrained Frozen</th></tr>
-<tr><th></th>
-<th>MAE (ppm)</th><th>RMSE (ppm)</th>
-<th>MAE (ppm)</th><th>RMSE (ppm)</th>
-<th>MAE (ppm)</th><th>RMSE (ppm)</th></tr>
+<tr><th>Scenario</th><th>PLSR · Transmittance</th><th>PLSR · Absorbance</th><th>Pretrained · Frozen</th></tr>
 </thead>
 <tbody>''' + "".join(body) + '''</tbody>
 </table>
 </div>
-<p class="caption">This table shows aggregate metrics across all 108 supported gases for each scenario. Detailed per-gas/per-scenario measurements are available in the supplementary <code>per_gas_metrics.csv</code> file.</p>'''
+<p class="caption">Macro concentration errors across supported gases. MAE and RMSE are paired in each model column; lower values indicate smaller errors. Detailed per-gas/per-scenario measurements are available in the supplementary <code>per_gas_metrics.csv</code>.</p>'''
 
 
 def main() -> None:
@@ -590,9 +575,11 @@ def main() -> None:
     umap_html = require_file("outputs/m5/latent_analysis/umap_validation_embeddings.html").read_text(encoding="utf-8")
     tsne_html = require_file("outputs/m5/latent_analysis/tsne_validation_embeddings.html").read_text(encoding="utf-8")
 
-    # Extract the plot divs and scripts
-    umap_div, umap_script = extract_plotly_html(umap_html)
-    tsne_div, tsne_script = extract_plotly_html(tsne_html)
+    # Keep one local Plotly runtime and each figure's own data initializer.
+    umap_div, umap_script, plotly_bundle = extract_plotly_html(umap_html)
+    tsne_div, tsne_script, tsne_bundle = extract_plotly_html(tsne_html)
+    if plotly_bundle != tsne_bundle:
+        raise ValueError("UMAP and t-SNE artifacts use different Plotly bundles.")
 
     replacements = {
         # M2 Training History
@@ -656,6 +643,7 @@ def main() -> None:
         "RECON_BAR": recon_baseline_chart(m2_baselines),
         "DETECTION_ROBUSTNESS": scenario_metric_chart(m5_comparison, "detection_macro_f1", "Historical 23-scenario benchmark: detection", "Macro F1"),
         "REGRESSION_ROBUSTNESS": scenario_metric_chart(m5_comparison, "concentration_macro_mae_ppm", "Historical 23-scenario benchmark: regression", "Macro MAE (ppm)"),
+        "PLOTLY_JS": plotly_bundle,
         "UMAP_DIV": umap_div,
         "UMAP_SCRIPT": umap_script,
         "TSNE_DIV": tsne_div,
@@ -664,7 +652,6 @@ def main() -> None:
         "CONCENTRATION_CHART": concentration_chart(m5_per_gas),
         "SCENARIO_SUMMARY_TABLE": render_scenario_summary_table(m5_comparison),
         "ENRICHMENT_CHART": enrichment_chart(m5a_enrichment),
-        "ENRICHMENT_TABLE": render_enrichment_table(m5a_enrichment),
     }
 
     # Read template and apply replacements

@@ -1,51 +1,33 @@
-# Interactive Final Report
+# Final interactive report
 
-## Build Instructions
+The generated report is [`final_interactive_report.html`](./final_interactive_report.html).
+It is a standalone HTML file with Plotly JavaScript embedded locally; it can
+be opened directly in a modern browser without a web server or internet
+connection.
 
-To regenerate the final interactive report:
+## Rebuild
 
-```bash
-cd D:\Mohamed\Programming\Si-Ware Task\Self-Supervised-SFM-for-Multi-Gas-FTIR-Sensing
+From the repository root, activate the existing project Anaconda environment
+and run:
+
+```powershell
+conda activate dlclass
 python scripts/build_final_report.py
 ```
 
-The report will be generated at `reports/final_interactive_report.html`.
+The builder consumes saved artifacts only. It does not train models, run
+inference, regenerate embeddings, or rerun dimensionality reduction.
 
-## Report Features
+## Contents
 
-- **Self-contained**: No CDN dependencies, works offline
-- **Interactive**: Plotly charts, searchable/sortable tables
-- **Complete**: All 11 required sections (A-K)
-- **Accurate**: All metrics from source artifacts
-- **Reproducible**: Single Python script builds from project data
+The report covers the project design and dataset, MAE pretraining,
+reconstruction results, downstream detection and concentration regression,
+the historical 23-scenario robustness benchmark, M5-A latent analysis, and
+the optional LLM interpretation layer. Limitations and interpretation
+cautions are included alongside the relevant results.
 
-## Sections
-
-- **A**: Executive Summary
-- **B**: Conceptual Research and Design
-- **C**: Dataset & Experimental Protocol
-- **D**: Self-Supervised Foundation Model
-- **E**: Reconstruction Quality
-- **F**: Downstream Multi-Gas Identification
-- **G**: Concentration Regression
-- **H**: Classical Benchmark and Robustness
-- **I**: Latent Representation Analysis
-- **J**: LLM Interpretation Layer
-- **K**: Limitations and Future Work
-
-## Key Metrics
-
-- Test macro/micro F1: 0.1179 / 0.1212 (five-epoch checkpoint)
-- Test precision/recall: 0.0677 / 0.5772
-- Test macro MAE/RMSE: 723.08 / 0.00 ppm
-- Mean per-gas R²: 0.2725 (94/108 gases positive)
-- Neighborhood Jaccard: 0.116852 vs 0.062333 random baseline
-- 23 robustness scenarios evaluated
-
-## Technical Notes
-
-- Uses embedded Plotly JS (no CDN)
-- Tables have search/sort functionality
-- All numerical values verified against source artifacts
-- Includes honest discussion of limitations
-- No safety or cross-sensor generalization claims
+The scenario-level regression summary groups MAE and RMSE together for each
+model, supports filtering by scenario name, and changes to compact metric
+cards on smaller screens. The complete per-gas results remain in their
+supplementary CSV artifacts rather than being expanded into an oversized HTML
+table.

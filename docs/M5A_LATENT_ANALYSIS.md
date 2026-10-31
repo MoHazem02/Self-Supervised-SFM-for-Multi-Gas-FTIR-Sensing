@@ -165,6 +165,13 @@ Under `outputs/m5/latent_analysis/`:
 - `umap_validation_embeddings_gas15.html`,
   `tsne_validation_embeddings_gas15.html` — versioned plots with up to 15
   per-gas presence/absence options.
+- `reports/final_interactive_report.html` — report embeds the saved UMAP/t-SNE
+  graph divs and their matching data initializers, with a single local Plotly
+  runtime. The final-report builder extracts the initializer by the graph
+  div ID; do not copy the Plotly bundle as a figure initializer.
+- The report intentionally omits the 1,686-row component table. It retains a
+  compact top-40 enrichment chart; the full per-component data remain in the
+  CSV above.
 
 ## Notebook handoff
 
@@ -196,3 +203,8 @@ Notebook: `notebooks/05a_latent_space_analysis.ipynb`.
 - The real saved-artifact sensitivity audit was run in the notebook and its
   generated outputs were checked. No model was loaded or inference/training
   performed as part of the sensitivity audit.
+- Final report tests verify that extraction selects a graph's matching
+  initializer rather than a `Plotly.newPlot` occurrence inside the library.
+  Browser validation confirmed both embedded latent plots render 5,000 points,
+  expose the Plotly toolbar, and respond to zoom/reset; the page contains one
+  Plotly.js bundle and no component table.

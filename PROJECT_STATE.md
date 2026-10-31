@@ -1,7 +1,7 @@
 # PROJECT STATE — Si-Ware Self-Supervised Spectral Foundation Modeling
 
-> **Last updated:** 2026-10-31
-> **Current milestone:** M5-A latent visualizations and the artifact-based neighborhood sensitivity audit are generated and documented.
+> **Last updated:** 2026-11-01
+> **Current milestone:** M5-A latent visualizations and sensitivity audit are generated; the standalone final report is polished, with working UMAP/t-SNE and a responsive scenario summary.
 
 ## Current project summary
 
@@ -11,8 +11,9 @@ regression, PLSR baselines, and an optional Groq interpretation layer. M0–M4
 and M6 are complete. M5-A embedding extraction and UMAP/t-SNE visualizations
 have been generated from the saved validation artifact. The original
 neighborhood metric and a separate empty-label/cardinality/per-gas sensitivity
-audit have both been run on the 5,000 saved validation embeddings. M5-B, the
-final self-contained interactive HTML report, remains outstanding.
+audit have both been run on the 5,000 saved validation embeddings. M5-B's
+self-contained interactive HTML report is generated and its embedded plots
+and report layout have been browser-checked.
 The latest detector has low precision and is experimental; it is not suitable
 for safety-critical use.
 
@@ -44,13 +45,12 @@ for safety-critical use.
 | **M2** | Self-supervised pretraining | ✅ Completed |
 | **M3** | Downstream gas identification and concentration regression | ✅ Completed |
 | **M4** | PLSR baseline and distortion evaluation suite | ✅ Completed |
-| **M5-A** | Latent-space visualizations and neighborhood sensitivity | 🛠️ Visualizations generated; sensitivity audit pending |
-| **M5-B** | Final interactive HTML report | ⬜ Not started |
+| **M5-A** | Latent-space visualizations and neighborhood sensitivity | ✅ Generated and documented |
+| **M5-B** | Final interactive HTML report | ✅ Generated and browser-checked |
 | **M6** | LLM explainer and end-to-end smoke test | ✅ Completed |
 
 Prior full-project verification: **103/103 tests passed** before M5-A was
-added. The M5-A focused checks are recorded below; this sensitivity-audit
-implementation has not processed the saved 5,000-sample artifact.
+added. Focused M5-A and report-builder checks are recorded below.
 
 ## Completed model training and evaluation
 
@@ -176,6 +176,13 @@ implementation has not processed the saved 5,000-sample artifact.
   per-gas CSV, original UMAP/t-SNE HTML, and versioned gas15 UMAP/t-SNE HTML.
   The sensitivity run read the existing NPZ artifact and did not rerun
   extraction, model inference, UMAP, t-SNE, or training.
+- The final report embeds the saved UMAP and t-SNE graph divs and their matching
+  initialization scripts with one local Plotly.js runtime. The previous report
+  parser accidentally extracted Plotly's library source instead of each
+  figure's initializer, leaving the latent charts blank; this extraction bug
+  is fixed and browser-checked. The 1,686-row component table was removed;
+  the concise top-40 enrichment chart remains and the complete statistics stay
+  available in the supplementary CSV.
 - Optional plotting dependencies are listed in `requirements-m5.txt`; NumPy
   remains managed by Anaconda rather than being overlaid by pip. The setup cell
   checks the NumPy/PyTorch bridge and h5py import before project code runs, and
@@ -237,6 +244,7 @@ implementation has not processed the saved 5,000-sample artifact.
 | M5-A generated sensitivity audit | `outputs/m5/latent_analysis/neighborhood_sensitivity.json`; `per_gas_neighborhood_analysis.csv` |
 | M5-A generated versioned 15-gas plots | `outputs/m5/latent_analysis/umap_validation_embeddings_gas15.html`; `tsne_validation_embeddings_gas15.html` |
 | M5-A methods, results, caveats, and handoff | `docs/M5A_LATENT_ANALYSIS.md` |
+| M5-B generated interactive report | `reports/final_interactive_report.html` |
 | M5-A optional dependencies | `requirements-m5.txt` |
 | Latest M3 run | `outputs/m3/downstream_10pct_full_pretrain/monitor_val10pct_seed2028_5epochs/` |
 | Latest M3 best checkpoint | `outputs/m3/downstream_10pct_full_pretrain/monitor_val10pct_seed2028_5epochs/pretrained_frozen/checkpoints/best.pt` |
@@ -261,17 +269,12 @@ implementation has not processed the saved 5,000-sample artifact.
 
 ## Prioritized next steps
 
-1. **Build the final interactive HTML report.** Include verified M0–M5-A
-   results, while clearly marking M5-A neighborhood/per-gas values as
-   descriptive; distinguish the historical 23-scenario benchmark from the
-   latest M3 run, expose detection/regression eligibility differences, and
-   bundle assets so the report opens without external CDNs.
-2. **Review the M5-A per-gas outliers before making claims.** In particular,
+1. **Review the M5-A per-gas outliers before making claims.** In particular,
    verify the source/group structure behind unusually high enrichment values.
    Do not call these results classification accuracy or proof of gas
    separability; the audit does not include uncertainty intervals or
    multiplicity correction.
-3. **Optional model comparison.** Compare GPT-OSS-120B with the working Qwen
+2. **Optional model comparison.** Compare GPT-OSS-120B with the working Qwen
    integration only if useful; GPT-OSS-120B has not been tested and is not a
    blocker for the report.
 
@@ -284,6 +287,22 @@ implementation has not processed the saved 5,000-sample artifact.
   `git diff --check`: passed.
 - The saved-artifact sensitivity audit completed in the notebook and wrote its
   JSON, CSV, and manifest updates; the versioned gas15 HTML plots are present.
+- The final report was regenerated from persisted artifacts. A browser check
+  confirmed both latent plots initialized with all 5,000 points and working
+  Plotly zoom/reset behavior, a single local Plotly.js bundle, and no
+  1,686-component table.
+- The report navigation and limitations/future-work section were simplified
+  on request. The 23-scenario regression summary now groups MAE/RMSE within
+  each model column, uses readable scenario-family labels, is filterable, and
+  switches to compact metric cards on narrow screens; Section K and its
+  navigation link are removed. The large all-component table remains excluded.
+- The root README and report-specific README document project setup, safe
+  report rebuild, notebook entry points, artifacts, and scientific caveats.
+- Final report builder tests: **3/3 passed**; Python compilation and
+  `git diff --check` passed. Browser checks at an 826px viewport confirmed
+  all 23 scenario rows, filtering to 4 noise scenarios, responsive metric-card
+  layout with no horizontal table overflow, Section K removal, and both latent
+  plots rendering 5,000 points each.
 - The audit used no raw spectra or model execution. Earlier notebook pipeline
   cells contain the already-generated embeddings and 2D coordinates; do not
   rerun those expensive cells just to inspect or document the sensitivity
