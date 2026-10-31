@@ -12,18 +12,57 @@ reason), and fixed performance limitations. Raw spectra, labels, and test
 targets are never sent.
 
 The client makes one Groq request per explicit analysis, using the official
-`groq` Python SDK, the OpenAI-compatible Groq API base URL, strict JSON-schema
-output, and an additional local schema/business-rule validation before the
-result can be displayed. Numerical predictions are separately preserved from
+`groq` Python SDK with the API origin `https://api.groq.com` (the SDK appends
+`/openai/v1` to the request path). It uses Groq JSON Object Mode rather than
+strict JSON Schema Mode because strict mode repeatedly returned malformed
+output for this response contract. The prompt requires one JSON object with
+exactly `mixture_summary`, `warnings`, `practical_recommendations`, and
+`uncertainty_disclaimer`. The response is parsed with `json.loads()` and
+validated locally for exact keys, value types, non-empty required strings,
+content limits, and safety rules before it can be displayed.
+All generated text must remain qualitative: the model must not repeat or
+reinterpret counts, percentages, probabilities, thresholds, ratios,
+concentrations, ppm levels, or numeric ranges. Chemical formulas such as CO2,
+H2S, and C2H6 are permitted as gas labels. Numerical results, including the
+total and omitted prediction counts, are calculated and displayed separately
+by the application; original prediction values remain intact in application
+output.
+The LLM `warnings` field is required to be empty. Its mixture summary is
+restricted to neutral descriptions of represented chemical families; the
+application, not the LLM, supplies all safety warnings and disclaimers. If a
+summary is rejected, the fallback diagnostics include the sanitized rejected
+summary (up to 500 characters) and the specific matched safety phrase.
+The origin is explicitly pinned so a stale `GROQ_BASE_URL` environment setting
+cannot duplicate the API path. The demo prints the effective client base URL
+without exposing credentials. Numerical predictions are separately preserved from
 the original pipeline output. A deterministic safety layer adds required
 warnings and cautious verification recommendations; it does not rely on the
 LLM for safety decisions.
+
+The default model is `qwen/qwen3.8-27b`, requested with
+`reasoning_effort="none"`. Requests use a `max_completion_tokens` budget of
+4096. At most the eight predictions
+with the largest probability-to-validation-threshold ratio are included in
+the LLM context; that context also states the total thresholded predictions
+and how many were omitted. The returned application object retains every
+original thresholded prediction and concentration. The local response
+contract contains only `mixture_summary`, `warnings`,
+`practical_recommendations`, and `uncertainty_disclaimer`; per-prediction
+observations remain deterministic application output rather than nested
+LLM-generated objects. Concise warning/recommendation list limits are enforced
+during local validation.
 
 If credentials, the SDK, the model/provider, the network, or a valid response
 are unavailable, the current deterministic `explain_prediction()` output is
 returned with explicit fallback status. HTTP 429 responses are not retried;
 available request/token rate-limit and retry headers are returned to the user.
 Imports and tests do not create a client or make network requests.
+Invalid JSON/schema fallbacks include a sanitized response error type/message
+and completion finish reason when available; the demo prints these diagnostics
+without dumping response content or credentials. Provider errors also expose
+the provider error code, bounded sanitized failed-generation tail and length,
+JSON parse/schema diagnostics, and the effective request configuration. The
+prompt and prediction payload are not included in these diagnostics.
 
 ## GroqCloud setup
 
@@ -45,7 +84,8 @@ Imports and tests do not create a client or make network requests.
    interpretation is requested. Alternatively, set `GROQ_API_KEY` directly
    in the process environment.
 4. `GROQ_MODEL` optionally selects a model. Its default is
-   `qwen/qwen3.8-27b`. Model availability can change; an unavailable model
+   `qwen/qwen3.8-27b`. Set `GROQ_MODEL=qwen/qwen3.8-27b` in `.env` to select
+   it explicitly. Model availability can change; an unavailable model
    results in the deterministic fallback rather than a second API call.
 
 ## Manual demonstration
@@ -58,9 +98,11 @@ model inference, alter experiment outputs, or train anything:
 python -m scripts.groq_interpretation_demo --row-index 0
 ```
 
-Use `--run-dir` to select another saved M3 result directory. This script makes
-at most one real request, and only when `GROQ_API_KEY` is configured. Without a
-key or available service it prints the deterministic fallback and reason.
+Use `--find-predicted-row` to search the existing prediction manifest for the
+first spectrum with at least one thresholded prediction. Use `--run-dir` to
+select another saved M3 result directory. This script makes at most one real
+request, and only when `GROQ_API_KEY` is configured. Without a key or available
+service it prints the deterministic fallback and reason.
 
 In `notebooks/03_downstream_gas_identification.ipynb`, run the existing
 prediction/explanation cells first, then the final **Optional Groq
