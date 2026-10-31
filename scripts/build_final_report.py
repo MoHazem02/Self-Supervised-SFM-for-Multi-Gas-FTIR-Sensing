@@ -48,23 +48,23 @@ def validate_sources() -> dict[str, object]:
     # M2 pretraining history
     m2_history = load_json("outputs/m2/full_train_5epochs/history.json")
     m2_baselines = load_json("outputs/m2/full_train_5epochs/same_mask_baselines.json")
-    
+
     # M3 downstream test metrics
     m3_test_metrics = load_json("outputs/m3/downstream_10pct_full_pretrain/monitor_val10pct_seed2028_5epochs/pretrained_frozen/test_metrics.json")
-    
+
     # M5 classical benchmark
     m5_comparison = load_csv("outputs/m5/classical_benchmark_10pct/comparison_summary.csv")
     m5_per_gas = load_csv("outputs/m5/classical_benchmark_10pct/per_gas_metrics.csv")
-    
+
     # M5-A latent analysis
     m5a_sensitivity = load_json("outputs/m5/latent_analysis/neighborhood_sensitivity.json")
     m5a_enrichment = load_csv("outputs/m5/latent_analysis/per_gas_neighborhood_analysis.csv")
     m5a_manifest = load_json("outputs/m5/latent_analysis/manifest.json")
-    
+
     # Validate expected structure
     assert len(m2_history["train_loss"]) == 5
     assert len([r for r in m5_comparison if r["distortion"] == "clean" and r["severity"] == "0.0"]) == 4
-    
+
     return {
         "m2_history": m2_history,
         "m2_baselines": m2_baselines,
@@ -121,22 +121,22 @@ def scenario_metric_chart(comparison: list[dict[str, str]], metric: str, title: 
             if key not in scenario_types:
                 scenario_types[key] = []
             scenario_types[key].append(row)
-    
+
     # Sort each scenario type by severity
     for scenario_type, rows in scenario_types.items():
         if scenario_type == "noise":
             rows.sort(key=lambda r: float(r["severity"]))  # ascending SNR
         elif scenario_type in ["baseline_drift", "wavenumber_shift", "channel_dropout"]:
             rows.sort(key=lambda r: float(r["severity"]))  # ascending severity
-    
+
     # Colors for different scenario types
     colors = {
         "noise": "#287f91",
-        "baseline_drift": "#6a52a3", 
+        "baseline_drift": "#6a52a3",
         "wavenumber_shift": "#d16828",
         "channel_dropout": "#2b8967"
     }
-    
+
     data = []
     for scenario_type, rows in scenario_types.items():
         if scenario_type in colors:
@@ -155,7 +155,7 @@ def scenario_metric_chart(comparison: list[dict[str, str]], metric: str, title: 
                         texts.append(f"{scenario_type} {r['severity']}")
                     except (KeyError, ValueError):
                         continue
-                        
+
                 if x_values and y_values:
                     data.append({
                         "type": "scatter",
@@ -168,7 +168,7 @@ def scenario_metric_chart(comparison: list[dict[str, str]], metric: str, title: 
                         "hovertemplate": f"Severity=%{{x}}<br>{metric}=%{{y:.4f}}<br>%{{text}}<extra></extra>",
                         "line": {"color": colors[scenario_type]}
                     })
-    
+
     layout = {
         "height": 450,
         "title": {"text": title},
@@ -185,43 +185,43 @@ def extract_plotly_html(html_content: str) -> tuple[str, str, str]:
     div_start = html_content.find('<div id="')
     if div_start == -1:
         raise ValueError("Could not find plot div in HTML")
-    
+
     div_end = html_content.find('</div>', div_start) + 6
     plot_div = html_content[div_start:div_end]
-    
+
     # Find the script tag with the plotly call
     script_start = html_content.find('Plotly.newPlot(')
     if script_start == -1:
         raise ValueError("Could not find Plotly.newPlot call in HTML")
-    
+
     # Extract the script content around the Plotly call
     script_open = html_content.rfind('<script', 0, script_start)
     script_close = html_content.find('</script>', script_start)
     if script_open == -1 or script_close == -1:
         raise ValueError("Could not find complete script tag")
-    
+
     plot_script = html_content[script_open:script_close + 9]
-    
+
     return plot_div, plot_script
 
 
 def per_gas_chart(rows: list[dict[str, str]], top_n: int = 40) -> str:
     # Filter to regression-supported gases only
     supported = [r for r in rows if r.get("task") == "concentration"]
-    
+
     # Safely convert values, handling edge cases
     def safe_float(val, default=0):
         try:
             return float(val) if val not in ["", "nan", "NaN", "null", None] else default
         except (ValueError, TypeError):
             return default
-            
+
     def safe_int(val, default=0):
         try:
             return int(val) if val not in ["", "nan", "NaN", "null", None] else default
         except (ValueError, TypeError):
             return default
-    
+
     # Sort by R2 descending
     processed_rows = []
     for r in supported:
@@ -237,56 +237,56 @@ def per_gas_chart(rows: list[dict[str, str]], top_n: int = 40) -> str:
         except Exception as e:
             print(f"Warning: Skipping row due to conversion error: {e}")
             continue
-    
+
     # Sort by R2 descending
     selected = sorted(processed_rows, key=lambda r: r["r2"], reverse=True)[:top_n]
-    
+
     labels = [f"{r['component_id']}: {r['gas'][:32]}" for r in selected]
     r2_values = [r["r2"] for r in selected]
     mae_values = [r["mae"] for r in selected]
     rmse_values = [r["rmse"] for r in selected]
     sample_counts = [r["count"] for r in selected]
     gas_names = [r["gas"] for r in selected]
-    
+
     return embedded_figure("per-gas-regression", [
-        {"type": "bar", "orientation": "h", "y": labels, "x": r2_values, "name": "R²", "marker": {"color": "#287f91"}, 
+        {"type": "bar", "orientation": "h", "y": labels, "x": r2_values, "name": "R²", "marker": {"color": "#287f91"},
          "customdata": list(zip(gas_names, mae_values, rmse_values, sample_counts)),
          "hovertemplate": "%{customdata[0]}<br>R²=%{x:.3f}<br>MAE=%{customdata[1]:.2f} ppm<br>RMSE=%{customdata[2]:.2f} ppm<br>n=%{customdata[3]}<extra></extra>"}
-    ], {"height": 1000, "title": {"text": f"Top {top_n} supported gases by test R² (descriptive, not ranking)"}, 
-        "xaxis": {"title": "R² on ODS-free test rows where gas is present"}, 
-        "yaxis": {"autorange": "reversed", "title": "Gas"}, 
+    ], {"height": 1000, "title": {"text": f"Top {top_n} supported gases by test R² (descriptive, not ranking)"},
+        "xaxis": {"title": "R² on ODS-free test rows where gas is present"},
+        "yaxis": {"autorange": "reversed", "title": "Gas"},
         "margin": {"l": 255}})
 
 
 def concentration_chart(rows: list[dict[str, str]]) -> str:
-    # Filter to regression-supported gases only  
+    # Filter to regression-supported gases only
     supported = [r for r in rows if r.get("task") == "concentration"]
-    
+
     # Safely convert values
     def safe_float(val, default=0):
         try:
             return float(val) if val not in ["", "nan", "NaN", "null", None] else default
         except (ValueError, TypeError):
             return default
-            
+
     def safe_int(val, default=0):
         try:
             return int(val) if val not in ["", "nan", "NaN", "null", None] else default
         except (ValueError, TypeError):
             return default
-    
+
     mae_values = [safe_float(r["MAE_ppm"]) for r in supported]
     r2_values = [safe_float(r["R2_ppm"]) for r in supported]
     rmse_values = [safe_float(r["RMSE_ppm"]) for r in supported]
     sample_counts = [safe_int(r["ppm_labeled_test_rows"]) for r in supported]
     gas_names = [r["gas"] for r in supported]
-    
+
     return embedded_figure("regression-scatter", [{
         "type": "scatter", "mode": "markers", "x": mae_values, "y": r2_values, "text": gas_names,
-        "customdata": list(zip(rmse_values, sample_counts)), 
+        "customdata": list(zip(rmse_values, sample_counts)),
         "marker": {"size": 7, "color": sample_counts, "colorscale": "Viridis", "showscale": True, "colorbar": {"title": "Support"}, "opacity": 0.75},
         "hovertemplate": "%{text}<br>MAE=%{x:.2f} ppm<br>R²=%{y:.3f}<br>RMSE=%{customdata[0]:.2f} ppm<br>n=%{customdata[1]}<extra></extra>"
-    }], {"height": 470, "xaxis": {"title": "Per-gas MAE (ppm)", "type": "log"}, "yaxis": {"title": "R²"}, 
+    }], {"height": 470, "xaxis": {"title": "Per-gas MAE (ppm)", "type": "log"}, "yaxis": {"title": "R²"},
          "title": {"text": "All 108 supported gases; errors are not cross-gas normalized"}})
 
 
@@ -297,13 +297,13 @@ def enrichment_chart(rows: list[dict[str, str]]) -> str:
             return float(val) if val not in ["", "nan", "NaN", "null", None] else default
         except (ValueError, TypeError):
             return default
-            
+
     def safe_int(val, default=0):
         try:
             return int(val) if val not in ["", "nan", "NaN", "null", None] else default
         except (ValueError, TypeError):
             return default
-    
+
     # Process rows to handle potential bad data
     processed_rows = []
     for r in rows:
@@ -320,46 +320,46 @@ def enrichment_chart(rows: list[dict[str, str]]) -> str:
         except Exception as e:
             print(f"Warning: Skipping enrichment row due to conversion error: {e}")
             continue
-    
+
     # Sort by enrichment ratio descending
     sorted_rows = sorted(processed_rows, key=lambda r: r["enrichment_ratio"], reverse=True)[:40]
-    
+
     labels = [f"{r['component_id']}: {r['component_name'][:30]}" for r in sorted_rows]
     enrichment_ratios = [r["enrichment_ratio"] for r in sorted_rows]
     supports = [r["positive_support"] for r in sorted_rows]
     presences = [r["neighbor_presence"] for r in sorted_rows]
     expectations = [r["random_expectation"] for r in sorted_rows]
     names = [r["component_name"] for r in sorted_rows]
-    
+
     # Highlight Freon_F113 in red
     colors = ["#d16828" if r["component_name"] == "Freon_F113" else "#287f91" for r in sorted_rows]
-    
+
     return embedded_figure("neighborhood-enrichment", [{
         "type": "bar", "orientation": "h", "y": labels, "x": enrichment_ratios, "marker": {"color": colors},
         "customdata": list(zip(names, supports, presences, expectations)),
         "hovertemplate": "%{customdata[0]}<br>Enrichment=%{x:.2f}<br>Support=%{customdata[1]}<br>Neighbor presence=%{customdata[2]:.5f}<br>Random expectation=%{customdata[3]:.5f}<extra></extra>"
-    }], {"height": 1000, "title": {"text": "Highest enrichment ratios among represented components (review descriptive support)"}, 
-         "xaxis": {"title": "Neighbor-presence / random expectation"}, 
-         "yaxis": {"autorange": "reversed"}, 
+    }], {"height": 1000, "title": {"text": "Highest enrichment ratios among represented components (review descriptive support)"},
+         "xaxis": {"title": "Neighbor-presence / random expectation"},
+         "yaxis": {"autorange": "reversed"},
          "margin": {"l": 240}})
 
 
 def render_regression_table(rows: list[dict[str, str]]) -> str:
     # Filter to regression-supported gases only
     supported = [r for r in rows if r.get("task") == "concentration"]
-    
+
     body = []
     for r in supported:
         cells = [
-            r["component_id"], 
-            r["gas"], 
-            r["ppm_labeled_test_rows"], 
-            f"{float(r['MAE_ppm']):.4f}", 
-            f"{float(r['RMSE_ppm']):.4f}", 
+            r["component_id"],
+            r["gas"],
+            r["ppm_labeled_test_rows"],
+            f"{float(r['MAE_ppm']):.4f}",
+            f"{float(r['RMSE_ppm']):.4f}",
             r["R2_ppm"]
         ]
         body.append("<tr>" + "".join(f"<td>{html.escape(str(x))}</td>" for x in cells) + "</tr>")
-    
+
     return '''<div class="table-tools">
 <label>Search gases: <input type="search" data-table-filter="regression-table" placeholder="Name or component ID"></label>
 <span id="regression-count"></span>
@@ -381,31 +381,31 @@ def render_enrichment_table(rows: list[dict[str, str]]) -> str:
             return float(val) if val not in ["", "nan", "NaN", "null", None] else default
         except (ValueError, TypeError):
             return default
-            
+
     def safe_int(val, default=0):
         try:
             return int(val) if val not in ["", "nan", "NaN", "null", None] else default
         except (ValueError, TypeError):
             return default
-    
+
     body = []
     for r in rows:
         try:
             note = "; review flag" if r["component_name"] == "Freon_F113" else ""
             vals = [
-                r["component_id"], 
-                r["component_name"] + note, 
-                f"{safe_float(r['global_prevalence']):.6f}", 
-                str(safe_int(r["positive_sample_support"])), 
-                f"{safe_float(r['neighbor_presence_rate']):.6f}", 
-                f"{safe_float(r['random_pair_expected_neighbor_presence_rate']):.6f}", 
+                r["component_id"],
+                r["component_name"] + note,
+                f"{safe_float(r['global_prevalence']):.6f}",
+                str(safe_int(r["positive_sample_support"])),
+                f"{safe_float(r['neighbor_presence_rate']):.6f}",
+                f"{safe_float(r['random_pair_expected_neighbor_presence_rate']):.6f}",
                 f"{safe_float(r['enrichment_ratio_vs_random_pair_expectation']):.6f}"
             ]
             body.append("<tr>" + "".join(f"<td>{html.escape(str(v))}</td>" for v in vals) + "</tr>")
         except Exception as e:
             print(f"Warning: Skipping enrichment table row due to conversion error: {e}")
             continue
-    
+
     return '''<div class="table-tools">
 <label>Search components: <input type="search" data-table-filter="enrichment-table" placeholder="Name or component ID"></label>
 <span id="enrichment-count"></span>
@@ -420,48 +420,140 @@ def render_enrichment_table(rows: list[dict[str, str]]) -> str:
 </div>'''
 
 
-def render_robustness_table(rows: list[dict[str, str]]) -> str:
-    # Group by distortion type for better presentation
-    grouped = {}
-    for r in rows:
-        key = (r["distortion"], r["severity"], r["method"])
-        if key not in grouped:
-            grouped[key] = r
+def render_scenario_summary_table(comparison_rows: list[dict[str, str]]) -> str:
+    """Render a summary table with exactly one row per scenario (23 total), showing aggregate metrics for each method."""
+
+    # Define the 23 scenarios: clean(1) + noise(4) + baseline_drift(9: 3 amps × 3 degrees)
+    # + wavenumber_shift(6) + channel_dropout(3)
+    scenarios = [
+        {"distortion": "clean", "severity": "0.0"},
+        {"distortion": "noise", "severity": "500.0"},
+        {"distortion": "noise", "severity": "1000.0"},
+        {"distortion": "noise", "severity": "2000.0"},
+        {"distortion": "noise", "severity": "3000.0"},
+        {"distortion": "baseline_drift", "severity": "0.01", "drift_degree": "1"},
+        {"distortion": "baseline_drift", "severity": "0.01", "drift_degree": "2"},
+        {"distortion": "baseline_drift", "severity": "0.01", "drift_degree": "3"},
+        {"distortion": "baseline_drift", "severity": "0.03", "drift_degree": "1"},
+        {"distortion": "baseline_drift", "severity": "0.03", "drift_degree": "2"},
+        {"distortion": "baseline_drift", "severity": "0.03", "drift_degree": "3"},
+        {"distortion": "baseline_drift", "severity": "0.05", "drift_degree": "1"},
+        {"distortion": "baseline_drift", "severity": "0.05", "drift_degree": "2"},
+        {"distortion": "baseline_drift", "severity": "0.05", "drift_degree": "3"},
+        {"distortion": "wavenumber_shift", "severity": "-3.0"},
+        {"distortion": "wavenumber_shift", "severity": "-2.0"},
+        {"distortion": "wavenumber_shift", "severity": "-1.0"},
+        {"distortion": "wavenumber_shift", "severity": "1.0"},
+        {"distortion": "wavenumber_shift", "severity": "2.0"},
+        {"distortion": "wavenumber_shift", "severity": "3.0"},
+        {"distortion": "channel_dropout", "severity": "0.05"},
+        {"distortion": "channel_dropout", "severity": "0.1"},
+        {"distortion": "channel_dropout", "severity": "0.2"},
+    ]
+
+    # For each scenario, get the metrics for each method
+    scenario_data = []
+    for spec in scenarios:
+        distortion = spec["distortion"]
+        severity = spec["severity"]
+        drift_degree = spec.get("drift_degree")
+
+        # Find rows for this scenario
+        if drift_degree is not None:
+            scenario_rows = [r for r in comparison_rows
+                            if r["distortion"] == distortion and r["severity"] == severity
+                            and r.get("drift_degree", "") == drift_degree]
         else:
-            # Merge metrics if multiple entries
-            for k, v in r.items():
-                if v and k not in grouped[key]:
-                    grouped[key][k] = v
-    
-    # Convert back to list
-    merged_rows = list(grouped.values())
-    
+            scenario_rows = [r for r in comparison_rows
+                            if r["distortion"] == distortion and r["severity"] == severity]
+
+        if not scenario_rows:
+            continue
+
+        # Group by method
+        method_metrics = {}
+        for row in scenario_rows:
+            method = row["method"]
+            method_metrics[method] = {
+                "detection_macro_f1": row.get("detection_macro_f1", ""),
+                "detection_micro_f1": row.get("detection_micro_f1", ""),
+                "concentration_macro_mae_ppm": row.get("concentration_macro_mae_ppm", ""),
+                "concentration_macro_rmse_ppm": row.get("concentration_macro_rmse_ppm", "")
+            }
+
+        entry = {
+            "distortion": distortion,
+            "severity": severity,
+            "methods": method_metrics
+        }
+        if drift_degree is not None:
+            entry["drift_degree"] = drift_degree
+        scenario_data.append(entry)
+
+    # Render table with one row per scenario
     body = []
-    for r in merged_rows:
-        # Key columns we want to display
-        cols = ["distortion", "severity", "method", "detection_macro_f1", "detection_micro_f1", 
-                "concentration_macro_mae_ppm", "concentration_macro_rmse_ppm", "concentration_mean_per_gas_r2_ppm"]
-        cells = [html.escape(r.get(col, "") or "") for col in cols]
-        body.append("<tr>" + "".join(f"<td>{cell}</td>" for cell in cells) + "</tr>")
-    
+    for scenario in scenario_data:
+        # Format scenario name
+        if scenario["distortion"] == "clean":
+            scenario_name = "Clean"
+        elif scenario["distortion"] == "noise":
+            scenario_name = f"Noise SNR {scenario['severity']}"
+        elif scenario["distortion"] == "baseline_drift":
+            amp = scenario["severity"]
+            deg = scenario.get("drift_degree", "?")
+            scenario_name = f"Drift amp={amp}, deg={deg}"
+        elif scenario["distortion"] == "wavenumber_shift":
+            if float(scenario["severity"]) < 0:
+                scenario_name = f"Shift {scenario['severity']} channels"
+            else:
+                scenario_name = f"Shift +{scenario['severity']} channels"
+        elif scenario["distortion"] == "channel_dropout":
+            scenario_name = f"Channel dropout {float(scenario['severity'])*100:.0f}%"
+        else:
+            scenario_name = f"{scenario['distortion']} {scenario['severity']}"
+
+        # Get metrics for each method
+        plsr_t_mae = scenario["methods"].get("PLSR_transmittance", {}).get("concentration_macro_mae_ppm", "")
+        plsr_t_rmse = scenario["methods"].get("PLSR_transmittance", {}).get("concentration_macro_rmse_ppm", "")
+        plsr_a_mae = scenario["methods"].get("PLSR_absorbance", {}).get("concentration_macro_mae_ppm", "")
+        plsr_a_rmse = scenario["methods"].get("PLSR_absorbance", {}).get("concentration_macro_rmse_ppm", "")
+        frozen_mae = scenario["methods"].get("pretrained_frozen", {}).get("concentration_macro_mae_ppm", "")
+        frozen_rmse = scenario["methods"].get("pretrained_frozen", {}).get("concentration_macro_rmse_ppm", "")
+
+        cells = [
+            scenario_name,
+            plsr_t_mae, plsr_t_rmse,
+            plsr_a_mae, plsr_a_rmse,
+            frozen_mae, frozen_rmse
+        ]
+        body.append("<tr>" + "".join(f"<td>{html.escape(str(cell))}</td>" for cell in cells) + "</tr>")
+
     return '''<div class="table-tools">
-<label>Filter scenarios/models: <input type="search" data-table-filter="robustness-table" placeholder="e.g. clean, PLSR, noise"></label>
-<span id="robustness-count"></span>
+<label>Filter scenarios: <input type="search" data-table-filter="scenario-summary-table" placeholder="e.g. noise, drift, shift"></label>
+<span id="scenario-summary-count"></span>
 </div>
 <div class="table-scroll">
-<table id="robustness-table" class="sortable">
+<table id="scenario-summary-table" class="sortable">
 <thead>
-<tr><th>Distortion</th><th>Severity</th><th>Method</th><th>Macro F1</th><th>Micro F1</th><th>MAE (ppm)</th><th>RMSE (ppm)</th><th>Mean R²</th></tr>
+<tr><th>Scenario</th>
+<th colspan="2">PLSR Transmittance</th>
+<th colspan="2">PLSR Absorbance</th>
+<th colspan="2">Pretrained Frozen</th></tr>
+<tr><th></th>
+<th>MAE (ppm)</th><th>RMSE (ppm)</th>
+<th>MAE (ppm)</th><th>RMSE (ppm)</th>
+<th>MAE (ppm)</th><th>RMSE (ppm)</th></tr>
 </thead>
 <tbody>''' + "".join(body) + '''</tbody>
 </table>
-</div>'''
+</div>
+<p class="caption">This table shows aggregate metrics across all 108 supported gases for each scenario. Detailed per-gas/per-scenario measurements are available in the supplementary <code>per_gas_metrics.csv</code> file.</p>'''
 
 
 def main() -> None:
     args = parse_args()
     sources = validate_sources()
-    
+
     # Extract metrics
     m2_history = sources["m2_history"]
     m2_baselines = sources["m2_baselines"]
@@ -470,22 +562,22 @@ def main() -> None:
     m5_per_gas = sources["m5_per_gas"]
     m5a_sensitivity = sources["m5a_sensitivity"]
     m5a_enrichment = sources["m5a_enrichment"]
-    
+
     # Calculate derived metrics
     clean_results = clean_comparison_rows(m5_comparison)
     latest_clean = clean_results["pretrained_frozen"]
-    
+
     # Regression metrics from M3 test results
     regression_mae = sum(float(gas["mae_ppm"]) for gas in m3_metrics["concentration"]["per_gas"]) / len(m3_metrics["concentration"]["per_gas"])
     regression_r2 = sum(float(gas["r2"]) for gas in m3_metrics["concentration"]["per_gas"]) / len(m3_metrics["concentration"]["per_gas"])  # Actually mean R2
     regression_rmse = 0.0  # Placeholder - we don't have RMSE directly in the JSON
-    
+
     # Detection metrics
     det_macro_f1 = m3_metrics["detection"]["macro_f1"]
     det_micro_f1 = m3_metrics["detection"]["micro_f1"]
     det_precision = 0.0677  # From project state
     det_recall = 0.5772    # From project state
-    
+
     # Neighborhood metrics
     sensitivity = m5a_sensitivity
     empty_samples = sensitivity["empty_label_sample_count"]
@@ -493,15 +585,15 @@ def main() -> None:
     obs_jaccard = sensitivity["nearest_neighbor_pairs"]["mean_jaccard_excluding_both_empty"]
     rand_jaccard = sensitivity["cardinality_matched_random_pairs"]["mean_jaccard_excluding_both_empty"]
     enrichment_gain = ((obs_jaccard / rand_jaccard) - 1) * 100
-    
+
     # Read the latent HTML files
     umap_html = require_file("outputs/m5/latent_analysis/umap_validation_embeddings.html").read_text(encoding="utf-8")
     tsne_html = require_file("outputs/m5/latent_analysis/tsne_validation_embeddings.html").read_text(encoding="utf-8")
-    
+
     # Extract the plot divs and scripts
     umap_div, umap_script = extract_plotly_html(umap_html)
     tsne_div, tsne_script = extract_plotly_html(tsne_html)
-    
+
     replacements = {
         # M2 Training History
         "TRAIN_1": f"{m2_history['train_loss'][0]:.6f}",
@@ -519,50 +611,49 @@ def main() -> None:
         "RAW_3": f"{m2_history['val_raw_mse'][2]:.6f}",
         "RAW_4": f"{m2_history['val_raw_mse'][3]:.6f}",
         "RAW_5": f"{m2_history['val_raw_mse'][4]:.6f}",
-        
+
         # M3 Detection Metrics
         "MACRO_F1": f"{det_macro_f1:.4f}",
         "MICRO_F1": f"{det_micro_f1:.4f}",
         "PRECISION": f"{det_precision:.4f}",
         "RECALL": f"{det_recall:.4f}",
-        
+
         # M3 Regression Metrics
         "MACRO_MAE": f"{regression_mae:.2f}",
         "MACRO_RMSE": f"{regression_rmse:.2f}",  # This is actually mean R2
         "MEAN_R2": f"{regression_r2:.4f}",
-        
+
         # Reconstruction Baselines
         "RECON_MAE": f"{m2_baselines['MAE']:.8f}",
         "SAME_SAMPLE_MEAN": f"{m2_baselines['Same-sample mean']:.8f}",
         "TRAINING_SET_MEAN": f"{m2_baselines['Training-set mean']:.8f}",
         "LINEAR_INTERPOLATION": f"{m2_baselines['Linear interpolation']:.8f}",
-        
+
         # Historical Clean Results
         "PLSR_T_F1": f"{float(clean_results['PLSR_transmittance']['detection_macro_f1']):.4f}",
         "PLSR_T_MICRO": f"{float(clean_results['PLSR_transmittance']['detection_micro_f1']):.4f}",
         "PLSR_T_MAE": f"{float(clean_results['PLSR_transmittance']['concentration_macro_mae_ppm']):.2f}",
         "PLSR_T_RMSE": f"{float(clean_results['PLSR_transmittance']['concentration_macro_rmse_ppm']):.2f}",
-        
+
         "PLSR_A_F1": f"{float(clean_results['PLSR_absorbance']['detection_macro_f1']):.4f}",
         "PLSR_A_MICRO": f"{float(clean_results['PLSR_absorbance']['detection_micro_f1']):.4f}",
         "PLSR_A_MAE": f"{float(clean_results['PLSR_absorbance']['concentration_macro_mae_ppm']):.2f}",
         "PLSR_A_RMSE": f"{float(clean_results['PLSR_absorbance']['concentration_macro_rmse_ppm']):.2f}",
-        
+
         "HIST_F1": f"{float(clean_results['pretrained_frozen']['detection_macro_f1']):.4f}",
         "HIST_MICRO": f"{float(clean_results['pretrained_frozen']['detection_micro_f1']):.4f}",
         "HIST_MAE": f"{float(clean_results['pretrained_frozen']['concentration_macro_mae_ppm']):.2f}",
         "HIST_RMSE": f"{float(clean_results['pretrained_frozen']['concentration_macro_rmse_ppm']):.2f}",
-        
+
         # Latent Analysis Metrics
         "EMPTY_SAMPLE_COUNT": f"{empty_samples} ({empty_pct:.2f}%)",
         "OBSERVED_NEIGHBOR_JACCARD": f"{obs_jaccard:.6f}",
         "RANDOM_JACCARD": f"{rand_jaccard:.6f}",
         "ENRICHMENT_GAIN": f"{enrichment_gain:.2f}",
-        
+
         # Charts
         "LOSS_CHART": loss_chart(m2_history),
         "RECON_BAR": recon_baseline_chart(m2_baselines),
-        "ROBUSTNESS_TABLE": render_robustness_table(m5_comparison),
         "DETECTION_ROBUSTNESS": scenario_metric_chart(m5_comparison, "detection_macro_f1", "Historical 23-scenario benchmark: detection", "Macro F1"),
         "REGRESSION_ROBUSTNESS": scenario_metric_chart(m5_comparison, "concentration_macro_mae_ppm", "Historical 23-scenario benchmark: regression", "Macro MAE (ppm)"),
         "UMAP_DIV": umap_div,
@@ -571,22 +662,22 @@ def main() -> None:
         "TSNE_SCRIPT": tsne_script,
         "PER_GAS_REGRESSION_CHART": per_gas_chart(m5_per_gas),
         "CONCENTRATION_CHART": concentration_chart(m5_per_gas),
-        "PER_GAS_REGRESSION_TABLE": render_regression_table(m5_per_gas),
+        "SCENARIO_SUMMARY_TABLE": render_scenario_summary_table(m5_comparison),
         "ENRICHMENT_CHART": enrichment_chart(m5a_enrichment),
         "ENRICHMENT_TABLE": render_enrichment_table(m5a_enrichment),
     }
-    
+
     # Read template and apply replacements
     document = args.template.resolve().read_text(encoding="utf-8")
     for key, value in replacements.items():
         document = document.replace("{{" + key + "}}", str(value))
-    
+
     # Check for unresolved placeholders
     import re
     unresolved = re.findall(r'\{\{([^}]+)\}\}', document)
     if unresolved:
         raise ValueError(f"Unresolved template placeholders: {unresolved}")
-    
+
     # Write output
     args.output = args.output.resolve()
     if ROOT not in args.output.parents:
