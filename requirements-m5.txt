@@ -1,0 +1,5 @@
+# Optional dependencies for the manual M5-A latent-space analysis notebook.
+# NumPy is managed by the project's Anaconda environment; do not install or
+# upgrade it through this optional pip requirements file.
+plotly>=6.0
+umap-learn>=0.5.7

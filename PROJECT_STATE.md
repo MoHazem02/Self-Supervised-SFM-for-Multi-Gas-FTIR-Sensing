@@ -1,16 +1,20 @@
 # PROJECT STATE — Si-Ware Self-Supervised Spectral Foundation Modeling
 
 > **Last updated:** 2026-10-31
-> **Current milestone:** M5 — latent-space visualization and the final interactive HTML report remain.
+> **Current milestone:** M5-A latent visualizations and the artifact-based neighborhood sensitivity audit are generated and documented.
 
 ## Current project summary
 
 The project builds and evaluates a masked spectral autoencoder (MAE) for
 multi-gas FTIR data, followed by frozen-encoder gas detection and concentration
 regression, PLSR baselines, and an optional Groq interpretation layer. M0–M4
-and M6 are complete. M5—the latent-space visualizations and self-contained
-interactive HTML report—is not started. The latest detector has low precision
-and is experimental; it is not suitable for safety-critical use.
+and M6 are complete. M5-A embedding extraction and UMAP/t-SNE visualizations
+have been generated from the saved validation artifact. The original
+neighborhood metric and a separate empty-label/cardinality/per-gas sensitivity
+audit have both been run on the 5,000 saved validation embeddings. M5-B, the
+final self-contained interactive HTML report, remains outstanding.
+The latest detector has low precision and is experimental; it is not suitable
+for safety-critical use.
 
 ## Dataset and method
 
@@ -40,12 +44,13 @@ and is experimental; it is not suitable for safety-critical use.
 | **M2** | Self-supervised pretraining | ✅ Completed |
 | **M3** | Downstream gas identification and concentration regression | ✅ Completed |
 | **M4** | PLSR baseline and distortion evaluation suite | ✅ Completed |
-| **M5** | Latent visualization and interactive HTML report | ⬜ Not started |
+| **M5-A** | Latent-space visualizations and neighborhood sensitivity | 🛠️ Visualizations generated; sensitivity audit pending |
+| **M5-B** | Final interactive HTML report | ⬜ Not started |
 | **M6** | LLM explainer and end-to-end smoke test | ✅ Completed |
 
-Latest reported full-suite verification: **103/103 tests passed**. Python
-syntax checks and `git diff --check` also passed. No training, inference, or
-live API request was part of that verification.
+Prior full-project verification: **103/103 tests passed** before M5-A was
+added. The M5-A focused checks are recorded below; this sensitivity-audit
+implementation has not processed the saved 5,000-sample artifact.
 
 ## Completed model training and evaluation
 
@@ -120,6 +125,64 @@ live API request was part of that verification.
 - Historical from-scratch results are retained only as supplementary evidence;
   further scratch training is not planned.
 
+### M5-A — Latent-space visualizations and sensitivity audit generated
+
+- A manual analysis pipeline is implemented in
+  `notebooks/05a_latent_space_analysis.ipynb` and
+  `scripts/latent_analysis.py`. It loads the existing
+  `outputs/m2/full_train_5epochs/best.pt` checkpoint and matching
+  `normalizer.npz`; it does not refit normalization.
+- The pipeline deterministically samples up to 5,000 groups from the
+  seed-42 validation partition (sampling seed 2027), verifies that groups are
+  unique and test-disjoint, and uses the earliest indexed spectrum from each
+  three-row group. Sibling component identities are checked.
+- Extraction is designed to use complete, unmasked spectra and validity masks,
+  with the same saved channel normalization and valid-token mean pooling used
+  by the frozen downstream encoder. Gas identities are retrieved after
+  extraction and used only for post-hoc interpretation; no test spectra or
+  labels are read.
+- The notebook implements seeded UMAP and t-SNE plots, offline self-contained
+  Plotly HTML, component-presence/count coloring, and a 10-nearest-neighbor
+  label-set Jaccard diagnostic. Individual gas coloring is binary
+  presence/absence, independent across gases, and offers up to 15 frequent
+  gases.
+- UMAP uses deterministic exact cosine neighbors precomputed with
+  scikit-learn, bypassing the PyNNDescent approximate random-projection forest
+  path that failed with the tested PyNNDescent/Numba combination. UMAP's normal
+  two-dimensional graph embedding remains in use; the precomputed neighbor
+  index is for fitting only (new-sample transform is not used).
+- The artifact-only sensitivity audit has been run on the saved 5,000 groups.
+  Of 5,000 samples, 23 (0.460%) have empty label sets. Across 50,000 observed
+  query-neighbor pairs, 55 (0.110%) are both-empty and 212 (0.424%) have
+  exactly one empty endpoint. Observed mean Jaccard is 0.117823 with the
+  original both-empty=1 convention and 0.116852 when both-empty pairs are
+  excluded; one-empty pairs remain with score zero.
+- With the same both-empty exclusion, ordinary random-pair Jaccard is
+  0.057742. The endpoint-cardinality-matched random result is 0.062333 across
+  50,000 matched pairs; 0 pairs were unmatched. These are descriptive
+  validation-set comparisons, not significance tests. The original
+  `neighborhood_summary.json` baseline (0.057708) is retained unchanged and
+  used its separately recorded baseline generation; do not conflate it with
+  the sensitivity audit's seed-2031 random-pair sample.
+- Per-gas analysis contains 1,686 represented components; 108 meet the
+  minimum support of 20 selected groups. The CSV reports positive support,
+  prevalence, conditional neighbor-presence rate, distinct-random-partner
+  expectation, and enrichment ratio. A high enrichment is not evidence of
+  classification accuracy or separability; no confidence intervals or
+  multiple-comparison correction are provided. Consult the dedicated
+  `docs/M5A_LATENT_ANALYSIS.md` before interpreting or extending these results.
+- Saved artifacts are present under `outputs/m5/latent_analysis/`: embeddings
+  and post-hoc labels, updated manifest, original and sensitivity summaries,
+  per-gas CSV, original UMAP/t-SNE HTML, and versioned gas15 UMAP/t-SNE HTML.
+  The sensitivity run read the existing NPZ artifact and did not rerun
+  extraction, model inference, UMAP, t-SNE, or training.
+- Optional plotting dependencies are listed in `requirements-m5.txt`; NumPy
+  remains managed by Anaconda rather than being overlaid by pip. The setup cell
+  checks the NumPy/PyTorch bridge and h5py import before project code runs, and
+  reports a repair command if binary packages are inconsistent. The environment
+  used for the original UMAP approximate-neighbor failure was Python 3.9 with
+  UMAP 0.5.7, PyNNDescent 0.7.0, Numba 0.60.0, and llvmlite 0.43.0.
+
 ### M6 — Groq interpretation layer
 
 - Optional Groq SDK integration uses `GROQ_API_KEY`, configurable
@@ -168,6 +231,13 @@ live API request was part of that verification.
 | M2 training/reconstruction visualizations | `outputs/m2/full_train_5epochs/training_history.png`; `reconstruction_example.png` |
 | M2 same-mask baseline metrics | `outputs/m2/full_train_5epochs/same_mask_baselines.json` |
 | Earlier M2 10% proof | `outputs/m2/proof_10pct_span/` |
+| M5-A manual analysis notebook | `notebooks/05a_latent_space_analysis.ipynb` |
+| M5-A reusable analysis helpers | `scripts/latent_analysis.py` |
+| M5-A saved embeddings, manifest, original summary, and plots | `outputs/m5/latent_analysis/validation_embeddings.npz`; `manifest.json`; `neighborhood_summary.json`; `umap_validation_embeddings.html`; `tsne_validation_embeddings.html` |
+| M5-A generated sensitivity audit | `outputs/m5/latent_analysis/neighborhood_sensitivity.json`; `per_gas_neighborhood_analysis.csv` |
+| M5-A generated versioned 15-gas plots | `outputs/m5/latent_analysis/umap_validation_embeddings_gas15.html`; `tsne_validation_embeddings_gas15.html` |
+| M5-A methods, results, caveats, and handoff | `docs/M5A_LATENT_ANALYSIS.md` |
+| M5-A optional dependencies | `requirements-m5.txt` |
 | Latest M3 run | `outputs/m3/downstream_10pct_full_pretrain/monitor_val10pct_seed2028_5epochs/` |
 | Latest M3 best checkpoint | `outputs/m3/downstream_10pct_full_pretrain/monitor_val10pct_seed2028_5epochs/pretrained_frozen/checkpoints/best.pt` |
 | Latest M3 metrics and thresholds | `.../pretrained_frozen/test_metrics.json`; `validation_thresholds.json` under the latest M3 run directory |
@@ -191,21 +261,30 @@ live API request was part of that verification.
 
 ## Prioritized next steps
 
-1. **Complete latent-space visualization.** Generate and inspect encoder
-   embeddings with t-SNE and/or UMAP, documenting the sampling and color
-   variables used. Do not claim separable gas clusters before observing them.
-2. **Build the final interactive HTML report.** Include verified M0–M4 results,
-   distinguish the historical 23-scenario benchmark from the latest M3 run,
-   expose the detection/regression eligibility differences, and bundle assets
-   so the report opens without external CDNs.
+1. **Build the final interactive HTML report.** Include verified M0–M5-A
+   results, while clearly marking M5-A neighborhood/per-gas values as
+   descriptive; distinguish the historical 23-scenario benchmark from the
+   latest M3 run, expose detection/regression eligibility differences, and
+   bundle assets so the report opens without external CDNs.
+2. **Review the M5-A per-gas outliers before making claims.** In particular,
+   verify the source/group structure behind unusually high enrichment values.
+   Do not call these results classification accuracy or proof of gas
+   separability; the audit does not include uncertainty intervals or
+   multiplicity correction.
 3. **Optional model comparison.** Compare GPT-OSS-120B with the working Qwen
    integration only if useful; GPT-OSS-120B has not been tested and is not a
    blocker for the report.
 
 ## Latest verification record
 
-- Full project test suite: **103/103 passed**.
-- Python syntax checks: passed.
-- `git diff --check`: passed.
-- These checks do not include model training, model inference, robustness
-  evaluation, or a live Groq request.
+- Prior full project test suite: **103/103 passed** before M5-A changes.
+- M5-A focused unit tests: **18/18 passed** using Python's `unittest` runner,
+  including small synthetic UMAP/t-SNE tests and sensitivity-audit coverage.
+- `py_compile`, JSON/AST notebook validation, audit-cell scope checks, and
+  `git diff --check`: passed.
+- The saved-artifact sensitivity audit completed in the notebook and wrote its
+  JSON, CSV, and manifest updates; the versioned gas15 HTML plots are present.
+- The audit used no raw spectra or model execution. Earlier notebook pipeline
+  cells contain the already-generated embeddings and 2D coordinates; do not
+  rerun those expensive cells just to inspect or document the sensitivity
+  outputs.

@@ -1,0 +1,60 @@
+{
+  "batch_size": 128,
+  "checkpoint": "outputs\\m2\\full_train_5epochs\\best.pt",
+  "device": "cpu",
+  "dimensionality_reduction": {
+    "tsne": {
+      "iterations": 1000,
+      "n_components": 2,
+      "perplexity": 30.0,
+      "random_state": 42
+    },
+    "umap": {
+      "metric": "cosine",
+      "min_dist": 0.1,
+      "n_components": 2,
+      "n_neighbors": 15,
+      "neighbor_search": "exact scikit-learn brute-force cosine",
+      "precomputed_knn_transform_supported": false,
+      "random_state": 42
+    }
+  },
+  "embedding_dimension": 128,
+  "group_rows_consistency_checked": true,
+  "labels_used_for_embedding_or_reduction": false,
+  "neighborhood_sensitivity_audit": {
+    "cardinality_matched_random_pairs": true,
+    "gas_visualization_max_options": 15,
+    "k": 10,
+    "knn_metric": "cosine",
+    "knn_search": "exact scikit-learn brute-force cosine",
+    "labels_used_posthoc_only": true,
+    "minimum_gas_support": 20,
+    "pair_exclusion_rule": "exclude both-empty only for adjusted means",
+    "per_gas_artifact": "per_gas_neighborhood_analysis.csv",
+    "random_seed": 2031,
+    "results_generated": true,
+    "sensitivity_artifact": "neighborhood_sensitivity.json"
+  },
+  "normalizer": "outputs\\m2\\full_train_5epochs\\normalizer.npz",
+  "random_seeds": {
+    "group_sampling": 2027,
+    "neighborhood_random_pairs": 42,
+    "tsne": 42,
+    "umap": 42
+  },
+  "representative_rule": "earliest row in sorted HDF5 file / row index order",
+  "representative_spectra_per_group": 1,
+  "sample_limit": 5000,
+  "sample_seed": 2027,
+  "sample_size": 5000,
+  "selected_group_ids_unique": true,
+  "split": {
+    "algorithm": "create_group_split",
+    "seed": 42,
+    "test_group_count": 100000,
+    "training_group_count": 800000,
+    "validation_group_count": 100000
+  },
+  "test_group_overlap": 0
+}
