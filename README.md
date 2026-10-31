@@ -29,9 +29,12 @@ representation study, and an optional Groq interpretation layer.
 - **Final report:** [open the self-contained interactive report](reports/final_interactive_report.html).
   Its charts work offline and its scenario summary is searchable.
 
-For verified milestone status, interpretation cautions, and current next
-steps, see [PROJECT_STATE.md](PROJECT_STATE.md). For latent-analysis methods
-and artifact details, see [docs/M5A_LATENT_ANALYSIS.md](docs/M5A_LATENT_ANALYSIS.md).
+<img width="1380" height="933" alt="image" src="https://github.com/user-attachments/assets/34710e2f-1467-4aee-8c3e-f72d1d709575" />
+
+<img width="1431" height="865" alt="image" src="https://github.com/user-attachments/assets/ba2a0006-3189-41a2-b42a-740a7daf154e" />
+
+<img width="1409" height="536" alt="image" src="https://github.com/user-attachments/assets/98dd4871-0eac-4ba6-8b69-6a33a71d27e7" />
+
 
 ## Repository map
 
