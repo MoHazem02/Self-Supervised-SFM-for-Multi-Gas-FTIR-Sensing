@@ -9,7 +9,9 @@ from torch import nn
 from torch.utils.data import DataLoader
 
 from scripts.downstream_pipeline import (
+    DEFAULT_F1_THRESHOLD_CANDIDATES,
     DownstreamModel,
+    LabeledSpectraDataset,
     collect_predictions,
     decode_label_row,
     evaluate_test_and_save_predictions,
@@ -18,8 +20,11 @@ from scripts.downstream_pipeline import (
     make_loader,
     multitask_loss,
     sample_labeled_groups,
+    sample_validation_groups,
+    save_json_once,
     select_f1_thresholds,
     select_f1_thresholds_streaming,
+    summarize_training_support,
 )
 from scripts.pretrain_pipeline import ChannelStats
 
@@ -76,6 +81,62 @@ class TestDownstreamPipeline(unittest.TestCase):
             np.testing.assert_array_equal(first, second)
             self.assertEqual(len(first), 2)
 
+    def test_validation_group_sampling_and_dataset_subset_keep_group_rows_together(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "spectra_0000.h5"
+            group_ids = np.repeat(np.arange(20, dtype=np.int64), 3)
+            offsets = np.arange(61, dtype=np.int64)
+            labels = np.tile(np.array([2], dtype=np.int32), 60)
+            with h5py.File(path, "w") as handle:
+                handle.create_dataset("group_id", data=group_ids)
+                handle.create_dataset("component_offsets", data=offsets)
+                handle.create_dataset("component_ids", data=labels)
+                handle.create_dataset("component_ppm", data=np.full(60, 25.0, dtype=np.float32))
+                handle.create_dataset("optical_depth_scale", data=np.full(60, np.nan, dtype=np.float32))
+                handle.create_dataset("spectra", data=np.ones((60, 257), dtype=np.float32))
+                handle.create_dataset("valid_mask", data=np.ones((60, 257), dtype=np.uint8))
+
+            first = sample_validation_groups(range(100), fraction=0.1, seed=2028)
+            second = sample_validation_groups(range(100), fraction=0.1, seed=2028)
+            np.testing.assert_array_equal(first, second)
+            self.assertEqual(len(first), 10)
+
+            full = LabeledSpectraDataset([path], set(range(20)), [2], [2])
+            monitor = full.subset_groups({3, 5})
+            self.assertEqual(len(monitor), 6)
+            self.assertEqual(monitor.selected_groups, {3, 5})
+            self.assertTrue(set(monitor.group_ids.tolist()).issubset({3, 5}))
+            monitor.close()
+            full.close()
+
+    def test_training_support_counts_distinct_groups_and_separates_ods_from_ppm(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "spectra_0000.h5"
+            group_ids = np.repeat(np.array([10, 11], dtype=np.int64), 3)
+            with h5py.File(path, "w") as handle:
+                handle.create_dataset("group_id", data=group_ids)
+                handle.create_dataset("component_offsets", data=np.arange(7, dtype=np.int64))
+                handle.create_dataset("component_ids", data=np.full(6, 4, dtype=np.int32))
+                handle.create_dataset(
+                    "component_ppm",
+                    data=np.array([np.nan] * 3 + [100.0] * 3, dtype=np.float32),
+                )
+                handle.create_dataset(
+                    "optical_depth_scale",
+                    data=np.array([0.3] * 3 + [np.nan] * 3, dtype=np.float32),
+                )
+            support = summarize_training_support([path], [10, 11], [4])
+            self.assertEqual(support["detection_group_counts"][4], 2)
+            self.assertEqual(support["ppm_group_counts"][4], 1)
+
+    def test_save_json_once_allows_identical_reruns_but_preserves_results(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "result.json"
+            save_json_once(path, {"seed": 2028, "groups": [1, 2]})
+            save_json_once(path, {"seed": 2028, "groups": [1, 2]})
+            with self.assertRaises(FileExistsError):
+                save_json_once(path, {"seed": 7, "groups": [1, 2]})
+
     def test_multitask_loss_masks_ods_and_absent_gases(self):
         output = {
             "detection_logits": torch.zeros((1, 2), requires_grad=True),
@@ -109,6 +170,36 @@ class TestDownstreamPipeline(unittest.TestCase):
         for expected, actual in zip(before, model.encoder.parameters()):
             torch.testing.assert_close(actual, expected)
             self.assertIsNone(actual.grad)
+
+    def test_default_threshold_search_reaches_below_previous_floor(self):
+        self.assertEqual(len(DEFAULT_F1_THRESHOLD_CANDIDATES), 48)
+        self.assertAlmostEqual(min(DEFAULT_F1_THRESHOLD_CANDIDATES), 1e-4)
+        self.assertAlmostEqual(max(DEFAULT_F1_THRESHOLD_CANDIDATES), 0.9999)
+        probabilities = np.array([[0.02], [0.0005], [0.0003], [0.0002]])
+        targets = np.array([[1], [0], [1], [0]], dtype=np.uint8)
+        thresholds, reports = select_f1_thresholds(probabilities, targets)
+        self.assertLess(float(thresholds[0]), 0.05)
+        self.assertEqual(reports[0]["validation_threshold_status"], "selected")
+        boundary_thresholds, boundary_reports = select_f1_thresholds(
+            np.array([[0.0002], [0.00005], [0.00015], [0.00002]]),
+            targets,
+        )
+        self.assertAlmostEqual(float(boundary_thresholds[0]), 1e-4, places=9)
+        self.assertEqual(
+            boundary_reports[0]["validation_threshold_status"],
+            "selected_at_lower_search_boundary",
+        )
+        upper_thresholds, upper_reports = select_f1_thresholds(
+            np.array([[0.95], [0.85], [0.10], [0.05]], dtype=np.float32),
+            np.array([[1], [0], [0], [0]], dtype=np.uint8),
+            candidates=(0.2, 0.9),
+        )
+        self.assertAlmostEqual(float(upper_thresholds[0]), 0.9)
+        self.assertEqual(
+            upper_reports[0]["validation_threshold_status"],
+            "selected_at_upper_search_boundary",
+        )
+        self.assertEqual(upper_reports[0]["threshold"], float(upper_thresholds[0]))
 
     def test_inference_outputs_thresholds_and_metrics(self):
         model = DownstreamModel(TinyEncoder(), 2, 1, freeze_encoder=True)

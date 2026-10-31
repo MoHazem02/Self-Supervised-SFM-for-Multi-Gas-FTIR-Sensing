@@ -1,0 +1,3240 @@
+{
+  "data_split": {
+    "seed": 42,
+    "train_groups": 800000,
+    "validation_groups": 100000,
+    "test_groups": 100000
+  },
+  "selected_training_groups": 79521,
+  "selected_training_rows": 238563,
+  "detection_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107
+  ],
+  "regression_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107
+  ],
+  "minimum_training_group_support": 20,
+  "common_regression_aggregate_component_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107
+  ],
+  "common_regression_aggregate_rule": "Only gases with at least 20 distinct usable-ppm training groups remaining after excluding every ODS-containing training row enter aggregate regression comparisons. Per-gas metrics are retained for all 108 supported classes.",
+  "pls_component_candidates": [
+    2,
+    4,
+    8,
+    12,
+    16
+  ],
+  "pls_validation_selection": {
+    "transmittance": {
+      "detection_components": 16,
+      "detection_validation_macro_f1": 0.14926168462555156,
+      "concentration_components": 16,
+      "effective_ods_free_training_ppm_group_support": {
+        "0": 2434,
+        "1": 2540,
+        "2": 2583,
+        "3": 2464,
+        "4": 2598,
+        "5": 2386,
+        "6": 2325,
+        "7": 2217,
+        "8": 2390,
+        "9": 2392,
+        "10": 2360,
+        "11": 2323,
+        "12": 2536,
+        "13": 2667,
+        "14": 2383,
+        "15": 36252,
+        "16": 2508,
+        "17": 2400,
+        "18": 2456,
+        "19": 2261,
+        "20": 2362,
+        "21": 2374,
+        "22": 2460,
+        "23": 2376,
+        "24": 2399,
+        "25": 2209,
+        "26": 2412,
+        "27": 2291,
+        "28": 2456,
+        "29": 2272,
+        "30": 2185,
+        "31": 2458,
+        "32": 2700,
+        "33": 2393,
+        "34": 2418,
+        "35": 2380,
+        "36": 2409,
+        "37": 2461,
+        "38": 2519,
+        "39": 2282,
+        "40": 2299,
+        "41": 2440,
+        "42": 2268,
+        "43": 2310,
+        "44": 2407,
+        "45": 2500,
+        "46": 2416,
+        "47": 2334,
+        "48": 2501,
+        "49": 2354,
+        "50": 2386,
+        "51": 2443,
+        "52": 2534,
+        "53": 2393,
+        "54": 2283,
+        "55": 2491,
+        "56": 2435,
+        "57": 2629,
+        "58": 2632,
+        "59": 2317,
+        "60": 2601,
+        "61": 2451,
+        "62": 32893,
+        "63": 2795,
+        "64": 2457,
+        "65": 2491,
+        "66": 2494,
+        "67": 2631,
+        "68": 2474,
+        "69": 2523,
+        "70": 2609,
+        "71": 2601,
+        "72": 2686,
+        "73": 2547,
+        "74": 2433,
+        "75": 2575,
+        "76": 2483,
+        "77": 2506,
+        "78": 2419,
+        "79": 2522,
+        "80": 2541,
+        "81": 2646,
+        "82": 2602,
+        "83": 2565,
+        "84": 2765,
+        "85": 2534,
+        "86": 2559,
+        "87": 2625,
+        "88": 2767,
+        "89": 2693,
+        "90": 2655,
+        "91": 2547,
+        "92": 2475,
+        "93": 2577,
+        "94": 2724,
+        "95": 2656,
+        "96": 2559,
+        "97": 2513,
+        "98": 2526,
+        "99": 2475,
+        "100": 2508,
+        "101": 2425,
+        "102": 2784,
+        "103": 2597,
+        "104": 2633,
+        "105": 2417,
+        "106": 2567,
+        "107": 2683
+      },
+      "concentration_validation_macro_log_rmse": 1.766819195890868,
+      "detection_thresholds": [
+        {
+          "component_id": 0,
+          "threshold": 0.04310775548219681,
+          "validation_f1": 0.09893035417161873,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 1,
+          "threshold": 0.04892605543136597,
+          "validation_f1": 0.10841525658109773,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 2,
+          "threshold": 0.04677537828683853,
+          "validation_f1": 0.13302181476496433,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 3,
+          "threshold": 0.07562792301177979,
+          "validation_f1": 0.3279302913894875,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 4,
+          "threshold": 0.05659549683332443,
+          "validation_f1": 0.2073668224994789,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 5,
+          "threshold": 0.04364607855677605,
+          "validation_f1": 0.08084776428017576,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 6,
+          "threshold": 0.04179801046848297,
+          "validation_f1": 0.07943279825665266,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 7,
+          "threshold": 0.041673850268125534,
+          "validation_f1": 0.23604252113501298,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 8,
+          "threshold": 0.05830082669854164,
+          "validation_f1": 0.11854666350035621,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 9,
+          "threshold": 0.05283716320991516,
+          "validation_f1": 0.15067838715841772,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 10,
+          "threshold": 0.05790294334292412,
+          "validation_f1": 0.26318973049264066,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 11,
+          "threshold": 0.06464577466249466,
+          "validation_f1": 0.17824016044121332,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 12,
+          "threshold": 0.06581734120845795,
+          "validation_f1": 0.14902541327411795,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 13,
+          "threshold": 0.05233343318104744,
+          "validation_f1": 0.12562568388703932,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 14,
+          "threshold": 0.05585556477308273,
+          "validation_f1": 0.18773971696865493,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 15,
+          "threshold": 0.4315052032470703,
+          "validation_f1": 0.9955657907911487,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 16,
+          "threshold": 0.060245245695114136,
+          "validation_f1": 0.17488772865018803,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 17,
+          "threshold": 0.046522870659828186,
+          "validation_f1": 0.19432268206414946,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 18,
+          "threshold": 0.0689641684293747,
+          "validation_f1": 0.1502961972100134,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 19,
+          "threshold": 0.04479935020208359,
+          "validation_f1": 0.13210589974465797,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 20,
+          "threshold": 0.04365592449903488,
+          "validation_f1": 0.10122207648908042,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 21,
+          "threshold": 0.04445281997323036,
+          "validation_f1": 0.09716425239381292,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 22,
+          "threshold": 0.06366444379091263,
+          "validation_f1": 0.22578905893575546,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 23,
+          "threshold": 0.0448625274002552,
+          "validation_f1": 0.11935876756970276,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 24,
+          "threshold": 0.04520764946937561,
+          "validation_f1": 0.11136975120166873,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 25,
+          "threshold": 0.03637324646115303,
+          "validation_f1": 0.08228988379425277,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 26,
+          "threshold": 0.028818054124712944,
+          "validation_f1": 0.0742168936441771,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 27,
+          "threshold": 0.04932289570569992,
+          "validation_f1": 0.10229677102818067,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 28,
+          "threshold": 0.03940273076295853,
+          "validation_f1": 0.08698268469905074,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 29,
+          "threshold": 0.04396964609622955,
+          "validation_f1": 0.1186814514910717,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 30,
+          "threshold": 0.027825400233268738,
+          "validation_f1": 0.0733978034745767,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 31,
+          "threshold": 0.042843759059906006,
+          "validation_f1": 0.10438128021463464,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 32,
+          "threshold": 0.05611211061477661,
+          "validation_f1": 0.21237627620606345,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 33,
+          "threshold": 0.047637566924095154,
+          "validation_f1": 0.10582284089650335,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 34,
+          "threshold": 0.04601127281785011,
+          "validation_f1": 0.11510472461305456,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 35,
+          "threshold": 0.05447521060705185,
+          "validation_f1": 0.1625773415831022,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 36,
+          "threshold": 0.0461893230676651,
+          "validation_f1": 0.23858654448363384,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 37,
+          "threshold": 0.035850148648023605,
+          "validation_f1": 0.07319136107458987,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 38,
+          "threshold": 0.045866310596466064,
+          "validation_f1": 0.09315934779017909,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 39,
+          "threshold": 0.04144557937979698,
+          "validation_f1": 0.16586381981512824,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 40,
+          "threshold": 0.04293760284781456,
+          "validation_f1": 0.11178140525195174,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 41,
+          "threshold": 0.04889969527721405,
+          "validation_f1": 0.10785524316109422,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 42,
+          "threshold": 0.04969317838549614,
+          "validation_f1": 0.11144357596482657,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 43,
+          "threshold": 0.03897497430443764,
+          "validation_f1": 0.08501174890902988,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 44,
+          "threshold": 0.039191845804452896,
+          "validation_f1": 0.08913734742024823,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 45,
+          "threshold": 0.04771468788385391,
+          "validation_f1": 0.12373695932481538,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 46,
+          "threshold": 0.04997679218649864,
+          "validation_f1": 0.12131311448091985,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 47,
+          "threshold": 0.0447598397731781,
+          "validation_f1": 0.1415823519655001,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 48,
+          "threshold": 0.03455336391925812,
+          "validation_f1": 0.07247443653300498,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 49,
+          "threshold": 0.03225007653236389,
+          "validation_f1": 0.069717945791343,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 50,
+          "threshold": 0.06012311577796936,
+          "validation_f1": 0.10651186269560828,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 51,
+          "threshold": 0.051504090428352356,
+          "validation_f1": 0.13344808383536677,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 52,
+          "threshold": 0.04295488819479942,
+          "validation_f1": 0.10230104059797743,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 53,
+          "threshold": 0.04260732978582382,
+          "validation_f1": 0.10113596245301434,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 54,
+          "threshold": 0.06015733629465103,
+          "validation_f1": 0.1235885463814379,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 55,
+          "threshold": 0.04648545756936073,
+          "validation_f1": 0.2078960014163231,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 56,
+          "threshold": 0.043624620884656906,
+          "validation_f1": 0.09856781802864364,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 57,
+          "threshold": 0.05982891842722893,
+          "validation_f1": 0.1773095623987034,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 58,
+          "threshold": 0.09003371000289917,
+          "validation_f1": 0.18465205831117631,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 59,
+          "threshold": 0.05041421577334404,
+          "validation_f1": 0.15798303216220103,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 60,
+          "threshold": 0.05991039052605629,
+          "validation_f1": 0.11923363698252666,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 61,
+          "threshold": 0.058471012860536575,
+          "validation_f1": 0.17505701913859784,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 62,
+          "threshold": 0.34714341163635254,
+          "validation_f1": 0.9530197125579204,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 63,
+          "threshold": 0.03537009283900261,
+          "validation_f1": 0.08485746974555651,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 64,
+          "threshold": 0.03893717750906944,
+          "validation_f1": 0.09531863391624125,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 65,
+          "threshold": 0.05240529403090477,
+          "validation_f1": 0.14427096359284006,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 66,
+          "threshold": 0.07587389647960663,
+          "validation_f1": 0.40684964780179744,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 67,
+          "threshold": 0.05119502171874046,
+          "validation_f1": 0.20688038445759832,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 68,
+          "threshold": 0.028464874252676964,
+          "validation_f1": 0.07561026424528629,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 69,
+          "threshold": 0.029609819874167442,
+          "validation_f1": 0.07261951515584276,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 70,
+          "threshold": 0.031654249876737595,
+          "validation_f1": 0.07695600028220022,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 71,
+          "threshold": 0.060902345925569534,
+          "validation_f1": 0.15204071035413855,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 72,
+          "threshold": 0.031191550195217133,
+          "validation_f1": 0.07975643140420455,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 73,
+          "threshold": 0.049572717398405075,
+          "validation_f1": 0.14461429079274796,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 74,
+          "threshold": 0.05159560590982437,
+          "validation_f1": 0.176605847045122,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 75,
+          "threshold": 0.03172627463936806,
+          "validation_f1": 0.07633056227255601,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 76,
+          "threshold": 0.04529523476958275,
+          "validation_f1": 0.11912681454721678,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 77,
+          "threshold": 0.03149125352501869,
+          "validation_f1": 0.0772886086772778,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 78,
+          "threshold": 0.030627096071839333,
+          "validation_f1": 0.07679118006868463,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 79,
+          "threshold": 0.02841797098517418,
+          "validation_f1": 0.07391973462171629,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 80,
+          "threshold": 0.04845285788178444,
+          "validation_f1": 0.12608047690014904,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 81,
+          "threshold": 0.05339309200644493,
+          "validation_f1": 0.2865664519207826,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 82,
+          "threshold": 0.047612514346838,
+          "validation_f1": 0.10616232738387643,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 83,
+          "threshold": 0.03096337430179119,
+          "validation_f1": 0.07357350388474784,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 84,
+          "threshold": 0.04916943982243538,
+          "validation_f1": 0.25047779000405396,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 85,
+          "threshold": 0.02753775753080845,
+          "validation_f1": 0.07665384452804666,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 86,
+          "threshold": 0.046581558883190155,
+          "validation_f1": 0.24508214440121054,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 87,
+          "threshold": 0.03280844911932945,
+          "validation_f1": 0.07848970251716247,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 88,
+          "threshold": 0.07368336617946625,
+          "validation_f1": 0.2595237039336556,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 89,
+          "threshold": 0.051056813448667526,
+          "validation_f1": 0.10612374489026472,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 90,
+          "threshold": 0.038993630558252335,
+          "validation_f1": 0.0793374856953168,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 91,
+          "threshold": 0.031748510897159576,
+          "validation_f1": 0.07481670231162492,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 92,
+          "threshold": 0.028559895232319832,
+          "validation_f1": 0.07271737092555063,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 93,
+          "threshold": 0.03648814931511879,
+          "validation_f1": 0.08037427642534295,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 94,
+          "threshold": 0.04671705141663551,
+          "validation_f1": 0.11661056636909117,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 95,
+          "threshold": 0.052056934684515,
+          "validation_f1": 0.2346061448982172,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 96,
+          "threshold": 0.053944289684295654,
+          "validation_f1": 0.21151655219556656,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 97,
+          "threshold": 0.028296900913119316,
+          "validation_f1": 0.07152298554605692,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 98,
+          "threshold": 0.04503156617283821,
+          "validation_f1": 0.08221845587970142,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 99,
+          "threshold": 0.04163900390267372,
+          "validation_f1": 0.07864086172169192,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 100,
+          "threshold": 0.029304422438144684,
+          "validation_f1": 0.07459666190149082,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 101,
+          "threshold": 0.04986777901649475,
+          "validation_f1": 0.2332541722242103,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 102,
+          "threshold": 0.061688054352998734,
+          "validation_f1": 0.1841508952222896,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 103,
+          "threshold": 0.03654048964381218,
+          "validation_f1": 0.07977674878827468,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 104,
+          "threshold": 0.033547233790159225,
+          "validation_f1": 0.07748826870832304,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 105,
+          "threshold": 0.04515543580055237,
+          "validation_f1": 0.110657506057287,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 106,
+          "threshold": 0.03571370616555214,
+          "validation_f1": 0.07517490695017073,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 107,
+          "threshold": 0.09213197976350784,
+          "validation_f1": 0.20342755397284665,
+          "validation_threshold_status": "selected"
+        }
+      ]
+    },
+    "absorbance": {
+      "detection_components": 16,
+      "detection_validation_macro_f1": 0.14175922245746392,
+      "concentration_components": 16,
+      "effective_ods_free_training_ppm_group_support": {
+        "0": 2434,
+        "1": 2540,
+        "2": 2583,
+        "3": 2464,
+        "4": 2598,
+        "5": 2386,
+        "6": 2325,
+        "7": 2217,
+        "8": 2390,
+        "9": 2392,
+        "10": 2360,
+        "11": 2323,
+        "12": 2536,
+        "13": 2667,
+        "14": 2383,
+        "15": 36252,
+        "16": 2508,
+        "17": 2400,
+        "18": 2456,
+        "19": 2261,
+        "20": 2362,
+        "21": 2374,
+        "22": 2460,
+        "23": 2376,
+        "24": 2399,
+        "25": 2209,
+        "26": 2412,
+        "27": 2291,
+        "28": 2456,
+        "29": 2272,
+        "30": 2185,
+        "31": 2458,
+        "32": 2700,
+        "33": 2393,
+        "34": 2418,
+        "35": 2380,
+        "36": 2409,
+        "37": 2461,
+        "38": 2519,
+        "39": 2282,
+        "40": 2299,
+        "41": 2440,
+        "42": 2268,
+        "43": 2310,
+        "44": 2407,
+        "45": 2500,
+        "46": 2416,
+        "47": 2334,
+        "48": 2501,
+        "49": 2354,
+        "50": 2386,
+        "51": 2443,
+        "52": 2534,
+        "53": 2393,
+        "54": 2283,
+        "55": 2491,
+        "56": 2435,
+        "57": 2629,
+        "58": 2632,
+        "59": 2317,
+        "60": 2601,
+        "61": 2451,
+        "62": 32893,
+        "63": 2795,
+        "64": 2457,
+        "65": 2491,
+        "66": 2494,
+        "67": 2631,
+        "68": 2474,
+        "69": 2523,
+        "70": 2609,
+        "71": 2601,
+        "72": 2686,
+        "73": 2547,
+        "74": 2433,
+        "75": 2575,
+        "76": 2483,
+        "77": 2506,
+        "78": 2419,
+        "79": 2522,
+        "80": 2541,
+        "81": 2646,
+        "82": 2602,
+        "83": 2565,
+        "84": 2765,
+        "85": 2534,
+        "86": 2559,
+        "87": 2625,
+        "88": 2767,
+        "89": 2693,
+        "90": 2655,
+        "91": 2547,
+        "92": 2475,
+        "93": 2577,
+        "94": 2724,
+        "95": 2656,
+        "96": 2559,
+        "97": 2513,
+        "98": 2526,
+        "99": 2475,
+        "100": 2508,
+        "101": 2425,
+        "102": 2784,
+        "103": 2597,
+        "104": 2633,
+        "105": 2417,
+        "106": 2567,
+        "107": 2683
+      },
+      "concentration_validation_macro_log_rmse": 1.7888839962305847,
+      "detection_thresholds": [
+        {
+          "component_id": 0,
+          "threshold": 0.04140912741422653,
+          "validation_f1": 0.08964158714727928,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 1,
+          "threshold": 0.04259577766060829,
+          "validation_f1": 0.10101451810390065,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 2,
+          "threshold": 0.045195627957582474,
+          "validation_f1": 0.12451917793164084,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 3,
+          "threshold": 0.050506312400102615,
+          "validation_f1": 0.3190693468162947,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 4,
+          "threshold": 0.050195399671792984,
+          "validation_f1": 0.203495816335646,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 5,
+          "threshold": 0.0435725674033165,
+          "validation_f1": 0.08317230950180626,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 6,
+          "threshold": 0.04356608912348747,
+          "validation_f1": 0.07859343301525283,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 7,
+          "threshold": 0.03931204602122307,
+          "validation_f1": 0.2107121119902617,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 8,
+          "threshold": 0.05040945112705231,
+          "validation_f1": 0.11807289066400399,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 9,
+          "threshold": 0.05330276116728783,
+          "validation_f1": 0.14763231197771587,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 10,
+          "threshold": 0.05028307065367699,
+          "validation_f1": 0.2499159726631064,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 11,
+          "threshold": 0.05046231299638748,
+          "validation_f1": 0.17425227568270482,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 12,
+          "threshold": 0.05651339888572693,
+          "validation_f1": 0.14359733530717986,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 13,
+          "threshold": 0.047320567071437836,
+          "validation_f1": 0.10714036272204502,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 14,
+          "threshold": 0.047010671347379684,
+          "validation_f1": 0.1719135616685728,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 15,
+          "threshold": 0.40628358721733093,
+          "validation_f1": 0.9942355280284934,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 16,
+          "threshold": 0.047846149653196335,
+          "validation_f1": 0.17062891010865985,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 17,
+          "threshold": 0.04290182143449783,
+          "validation_f1": 0.17131275542412866,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 18,
+          "threshold": 0.05544686317443848,
+          "validation_f1": 0.12754568644670264,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 19,
+          "threshold": 0.04427488148212433,
+          "validation_f1": 0.1281409849531419,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 20,
+          "threshold": 0.04042063280940056,
+          "validation_f1": 0.09742423648410241,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 21,
+          "threshold": 0.040102239698171616,
+          "validation_f1": 0.09013907299647263,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 22,
+          "threshold": 0.05426988750696182,
+          "validation_f1": 0.2121853096097217,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 23,
+          "threshold": 0.04484840855002403,
+          "validation_f1": 0.1125445386411107,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 24,
+          "threshold": 0.040005408227443695,
+          "validation_f1": 0.0792985838214577,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 25,
+          "threshold": 0.0383370965719223,
+          "validation_f1": 0.0834632856464845,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 26,
+          "threshold": 0.029565855860710144,
+          "validation_f1": 0.07390912752832127,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 27,
+          "threshold": 0.04619193449616432,
+          "validation_f1": 0.09517702251172837,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 28,
+          "threshold": 0.03876897320151329,
+          "validation_f1": 0.08598980037007507,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 29,
+          "threshold": 0.04096900671720505,
+          "validation_f1": 0.10562890896455872,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 30,
+          "threshold": 0.027324341237545013,
+          "validation_f1": 0.07226432368434928,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 31,
+          "threshold": 0.0415225587785244,
+          "validation_f1": 0.09882829610162068,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 32,
+          "threshold": 0.05444443225860596,
+          "validation_f1": 0.21877342268859398,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 33,
+          "threshold": 0.04550236836075783,
+          "validation_f1": 0.1012443230070524,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 34,
+          "threshold": 0.042425207793712616,
+          "validation_f1": 0.11318384987625134,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 35,
+          "threshold": 0.04647151380777359,
+          "validation_f1": 0.1533115913316468,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 36,
+          "threshold": 0.04206332564353943,
+          "validation_f1": 0.22441243366186506,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 37,
+          "threshold": 0.03508448228240013,
+          "validation_f1": 0.0732649817694537,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 38,
+          "threshold": 0.038838356733322144,
+          "validation_f1": 0.08565864720962335,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 39,
+          "threshold": 0.042494069784879684,
+          "validation_f1": 0.14924637055759332,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 40,
+          "threshold": 0.03942364826798439,
+          "validation_f1": 0.10175656493967353,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 41,
+          "threshold": 0.045201923698186874,
+          "validation_f1": 0.09886583679114799,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 42,
+          "threshold": 0.04227732494473457,
+          "validation_f1": 0.10481996177093558,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 43,
+          "threshold": 0.03855659440159798,
+          "validation_f1": 0.08643108117181031,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 44,
+          "threshold": 0.03823236748576164,
+          "validation_f1": 0.08508564981023695,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 45,
+          "threshold": 0.04331010952591896,
+          "validation_f1": 0.10918989766597771,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 46,
+          "threshold": 0.043813128024339676,
+          "validation_f1": 0.10782555219597191,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 47,
+          "threshold": 0.040391579270362854,
+          "validation_f1": 0.11829490794493283,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 48,
+          "threshold": 0.03387650474905968,
+          "validation_f1": 0.07242189259628688,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 49,
+          "threshold": 0.02768911048769951,
+          "validation_f1": 0.06880290100157777,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 50,
+          "threshold": 0.04360122233629227,
+          "validation_f1": 0.09788510264232897,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 51,
+          "threshold": 0.04301801696419716,
+          "validation_f1": 0.11689363640965929,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 52,
+          "threshold": 0.042769189924001694,
+          "validation_f1": 0.09311048078951686,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 53,
+          "threshold": 0.038541797548532486,
+          "validation_f1": 0.08952014657561212,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 54,
+          "threshold": 0.043996721506118774,
+          "validation_f1": 0.11452625952158225,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 55,
+          "threshold": 0.044252969324588776,
+          "validation_f1": 0.1905460431472723,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 56,
+          "threshold": 0.04152718558907509,
+          "validation_f1": 0.09486053412462908,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 57,
+          "threshold": 0.051381006836891174,
+          "validation_f1": 0.16427876823338736,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 58,
+          "threshold": 0.052832573652267456,
+          "validation_f1": 0.17795429621506267,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 59,
+          "threshold": 0.04582821950316429,
+          "validation_f1": 0.12893639457412645,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 60,
+          "threshold": 0.047950319945812225,
+          "validation_f1": 0.11459877861828052,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 61,
+          "threshold": 0.047497063875198364,
+          "validation_f1": 0.1625996690236197,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 62,
+          "threshold": 0.3435814678668976,
+          "validation_f1": 0.9381449776172152,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 63,
+          "threshold": 0.03423885628581047,
+          "validation_f1": 0.08358986855781617,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 64,
+          "threshold": 0.034141868352890015,
+          "validation_f1": 0.0907881872119221,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 65,
+          "threshold": 0.04486306384205818,
+          "validation_f1": 0.12623704052780396,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 66,
+          "threshold": 0.05986926704645157,
+          "validation_f1": 0.3971338353169784,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 67,
+          "threshold": 0.04743052273988724,
+          "validation_f1": 0.1729386077575135,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 68,
+          "threshold": 0.02990804612636566,
+          "validation_f1": 0.07618576803713163,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 69,
+          "threshold": 0.028348742052912712,
+          "validation_f1": 0.07219697804777477,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 70,
+          "threshold": 0.03162272274494171,
+          "validation_f1": 0.07682829404357304,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 71,
+          "threshold": 0.05354173481464386,
+          "validation_f1": 0.13033544500986602,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 72,
+          "threshold": 0.03218173608183861,
+          "validation_f1": 0.079159446357674,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 73,
+          "threshold": 0.049247514456510544,
+          "validation_f1": 0.14115869418267127,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 74,
+          "threshold": 0.04734566807746887,
+          "validation_f1": 0.16384199311588266,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 75,
+          "threshold": 0.031890612095594406,
+          "validation_f1": 0.07636093450208796,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 76,
+          "threshold": 0.045323461294174194,
+          "validation_f1": 0.17281616925369878,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 77,
+          "threshold": 0.030946873128414154,
+          "validation_f1": 0.07665187040166446,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 78,
+          "threshold": 0.029961014166474342,
+          "validation_f1": 0.07569989206375013,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 79,
+          "threshold": 0.028222033753991127,
+          "validation_f1": 0.07375580369906537,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 80,
+          "threshold": 0.05069490149617195,
+          "validation_f1": 0.12314069739088028,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 81,
+          "threshold": 0.04901329427957535,
+          "validation_f1": 0.23803293480712837,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 82,
+          "threshold": 0.04440866783261299,
+          "validation_f1": 0.1018600307901976,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 83,
+          "threshold": 0.029667457565665245,
+          "validation_f1": 0.07320273455128955,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 84,
+          "threshold": 0.048214271664619446,
+          "validation_f1": 0.2237576064908722,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 85,
+          "threshold": 0.026601821184158325,
+          "validation_f1": 0.07602315926768359,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 86,
+          "threshold": 0.04403490573167801,
+          "validation_f1": 0.2237047050871367,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 87,
+          "threshold": 0.03280138969421387,
+          "validation_f1": 0.0785177218827936,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 88,
+          "threshold": 0.06585158407688141,
+          "validation_f1": 0.2297746205345735,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 89,
+          "threshold": 0.04719581827521324,
+          "validation_f1": 0.09794527839880762,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 90,
+          "threshold": 0.03643472120165825,
+          "validation_f1": 0.07881635695649859,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 91,
+          "threshold": 0.03117470256984234,
+          "validation_f1": 0.07442013455242559,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 92,
+          "threshold": 0.027855364605784416,
+          "validation_f1": 0.07214009475816578,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 93,
+          "threshold": 0.03411751985549927,
+          "validation_f1": 0.0770794082218859,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 94,
+          "threshold": 0.045106191188097,
+          "validation_f1": 0.09969266793502123,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 95,
+          "threshold": 0.04706362262368202,
+          "validation_f1": 0.23852573018080667,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 96,
+          "threshold": 0.04719727858901024,
+          "validation_f1": 0.2173106344194525,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 97,
+          "threshold": 0.028588425368070602,
+          "validation_f1": 0.07128265870154839,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 98,
+          "threshold": 0.02982449345290661,
+          "validation_f1": 0.07496384968791756,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 99,
+          "threshold": 0.03054194338619709,
+          "validation_f1": 0.07646227693260559,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 100,
+          "threshold": 0.02977549098432064,
+          "validation_f1": 0.07430889478863041,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 101,
+          "threshold": 0.043678026646375656,
+          "validation_f1": 0.1955170955463743,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 102,
+          "threshold": 0.055894505232572556,
+          "validation_f1": 0.17818220294148768,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 103,
+          "threshold": 0.03542083129286766,
+          "validation_f1": 0.0788867836114337,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 104,
+          "threshold": 0.03189829736948013,
+          "validation_f1": 0.07698440070787654,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 105,
+          "threshold": 0.04506358876824379,
+          "validation_f1": 0.11684245220830587,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 106,
+          "threshold": 0.03092864714562893,
+          "validation_f1": 0.07427476502434573,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 107,
+          "threshold": 0.08610386401414871,
+          "validation_f1": 0.20476296461161808,
+          "validation_threshold_status": "selected"
+        }
+      ]
+    }
+  },
+  "neural_threshold_search": {
+    "candidates": [
+      0.0001,
+      0.00015848931924611142,
+      0.00025118864315095795,
+      0.00039810717055349735,
+      0.000630957344480193,
+      0.001,
+      0.001584893192461114,
+      0.002511886431509582,
+      0.003981071705534973,
+      0.00630957344480193,
+      0.01,
+      0.01584893192461114,
+      0.025118864315095822,
+      0.039810717055349734,
+      0.06309573444801936,
+      0.1,
+      0.15,
+      0.19999999999999998,
+      0.25,
+      0.3,
+      0.35,
+      0.39999999999999997,
+      0.44999999999999996,
+      0.5,
+      0.5499999999999999,
+      0.6,
+      0.6499999999999999,
+      0.7,
+      0.75,
+      0.7999999999999999,
+      0.85,
+      0.8999999999999999,
+      0.95,
+      0.9669601040687692,
+      0.9781673055370688,
+      0.9855730009409278,
+      0.9904666690497659,
+      0.9937003947505256,
+      0.9958372339629906,
+      0.9972492528670229,
+      0.9981823120198662,
+      0.9987988755660185,
+      0.9992062994740158,
+      0.9994755243444184,
+      0.9996534275784225,
+      0.9997709856651689,
+      0.9998486678042083,
+      0.9999
+    ],
+    "selected_using": "full validation only",
+    "models": {
+      "pretrained_frozen": [
+        {
+          "component_id": 0,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08225339708102668,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 1,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08965917893106119,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 2,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08305898601230147,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 3,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08830490492124378,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 4,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07731873919841989,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 5,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07250779123436822,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 6,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.0686946125965425,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 7,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07742020575046162,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 8,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.0817371074059713,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 9,
+          "threshold": 0.015848932787775993,
+          "validation_f1": 0.0682542775850645,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 10,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.06805130130624666,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 11,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.0766091501396148,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 12,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07979608148100145,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 13,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08590463581815463,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 14,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08620465140505769,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 15,
+          "threshold": 0.44999998807907104,
+          "validation_f1": 0.8009636581218115,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 16,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.07230367700862025,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 17,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.07184564196242171,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 18,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.06876397442435178,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 19,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.06801200537082379,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 20,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08783280265564664,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 21,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07836225596529284,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 22,
+          "threshold": 0.015848932787775993,
+          "validation_f1": 0.07002759631425498,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 23,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.0722869010706137,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 24,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.07043216847730996,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 25,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.06599011314774368,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 26,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.07167195677798026,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 27,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08374338501531892,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 28,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07662905656216693,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 29,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.0914337870124292,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 30,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.06884205056590292,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 31,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.07346980137819213,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 32,
+          "threshold": 0.10000000149011612,
+          "validation_f1": 0.9471438269808942,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 33,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08099667700241167,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 34,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.0819515740698678,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 35,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08917540422094919,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 36,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.07257118674808052,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 37,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.06963895872575522,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 38,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08570094912089622,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 39,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07163479643499727,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 40,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07696878604634905,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 41,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08563549514945586,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 42,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.0983950802459877,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 43,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.0845667189041732,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 44,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.070251548676945,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 45,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08624503907596189,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 46,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.0932821940300422,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 47,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07411516698102741,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 48,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.0735182420575679,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 49,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.06761101662325511,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 50,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.09256777651788475,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 51,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.10113844878953496,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 52,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.09550163891222349,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 53,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07482550441008147,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 54,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.09028216333644884,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 55,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08232118758434548,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 56,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07820271379593413,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 57,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08034063614527986,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 58,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08594690518017817,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 59,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.0684637715504473,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 60,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08525690988668386,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 61,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08800992670103489,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 62,
+          "threshold": 0.4000000059604645,
+          "validation_f1": 0.8817001238549548,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 63,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08625434203996932,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 64,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.09031218391592806,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 65,
+          "threshold": 0.015848932787775993,
+          "validation_f1": 0.0766127623226107,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 66,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.07470705422830162,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 67,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08439097701108099,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 68,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.07380797377110901,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 69,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.07176745266490017,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 70,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07932466347250741,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 71,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08095559244656568,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 72,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07829412054674902,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 73,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.0775630807511372,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 74,
+          "threshold": 0.015848932787775993,
+          "validation_f1": 0.07270278056794911,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 75,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.07540246538344941,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 76,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.09706650614324565,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 77,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07747826432172773,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 78,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.07384935357381613,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 79,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.0745760599474992,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 80,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.0735455586250552,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 81,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.09015961568262823,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 82,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07623257812979677,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 83,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07774542807751797,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 84,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08642725255161879,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 85,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07920310981535471,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 86,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08939479270458779,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 87,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.0763292471544779,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 88,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.11468063279520545,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 89,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.0812959098749201,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 90,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07847714824459011,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 91,
+          "threshold": 0.015848932787775993,
+          "validation_f1": 0.07342960597704547,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 92,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.07232437876945376,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 93,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.07472302763284723,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 94,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08060725653713051,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 95,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.0818554956761499,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 96,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08207506224729881,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 97,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.07131528489028115,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 98,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.0747239080296912,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 99,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.0752610277327202,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 100,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.07350727448320085,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 101,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.09079334656718462,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 102,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08041237113402062,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 103,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07701575783830616,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 104,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07708313478827154,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 105,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.1001684932989133,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 106,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.0724040838929577,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 107,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.09240194585374768,
+          "validation_threshold_status": "selected"
+        }
+      ],
+      "from_scratch": [
+        {
+          "component_id": 0,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.1127778509721255,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 1,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.13573703866432338,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 2,
+          "threshold": 0.10000000149011612,
+          "validation_f1": 0.2010559662090813,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 3,
+          "threshold": 0.10000000149011612,
+          "validation_f1": 0.3531202435312024,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 4,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.17640479771684214,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 5,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.09908081155075316,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 6,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07531061631196949,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 7,
+          "threshold": 0.15000000596046448,
+          "validation_f1": 0.2673421667965705,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 8,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.10000523404923496,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 9,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08507811669677968,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 10,
+          "threshold": 0.10000000149011612,
+          "validation_f1": 0.2532779542308006,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 11,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.2067869347532385,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 12,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.17714401842568758,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 13,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.1743069396629824,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 14,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.11706171931115432,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 15,
+          "threshold": 0.4000000059604645,
+          "validation_f1": 0.9849045651776661,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 16,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08979170893352269,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 17,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.1277325005712545,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 18,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.12761109001139384,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 19,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08445786708098389,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 20,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.13429838053017282,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 21,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.1210242178522646,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 22,
+          "threshold": 0.10000000149011612,
+          "validation_f1": 0.17332894922260322,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 23,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07301622894301651,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 24,
+          "threshold": 0.10000000149011612,
+          "validation_f1": 0.22540576349784697,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 25,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.07293316000566806,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 26,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.11260533243883349,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 27,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.1106272560278495,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 28,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.11641476274165202,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 29,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.11874668312917655,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 30,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.09285660745071583,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 31,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.16963405820905328,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 32,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.2442697480583444,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 33,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08880550343964978,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 34,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.09242110112877218,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 35,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.14271693515635575,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 36,
+          "threshold": 0.10000000149011612,
+          "validation_f1": 0.22618187655510072,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 37,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07301455084988416,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 38,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.11670815060645569,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 39,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.10437244037581306,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 40,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.16539245109421893,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 41,
+          "threshold": 0.10000000149011612,
+          "validation_f1": 0.1750994187825023,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 42,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.11226179018286814,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 43,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.09843258770045009,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 44,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.09283597963989972,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 45,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.16303617551769958,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 46,
+          "threshold": 0.10000000149011612,
+          "validation_f1": 0.2307889344262295,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 47,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.13248497150441096,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 48,
+          "threshold": 0.025118865072727203,
+          "validation_f1": 0.07473643639331626,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 49,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08093401885175665,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 50,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.11849575498723892,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 51,
+          "threshold": 0.10000000149011612,
+          "validation_f1": 0.25110684153370644,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 52,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.12882633674803173,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 53,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.13025097990929427,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 54,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.15456847436167967,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 55,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.12510278222129198,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 56,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.11874219753577826,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 57,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.2108646135604855,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 58,
+          "threshold": 0.10000000149011612,
+          "validation_f1": 0.25595576876168796,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 59,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.14100258074607022,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 60,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.14783949437414784,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 61,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.12926689210744594,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 62,
+          "threshold": 0.3499999940395355,
+          "validation_f1": 0.9624714759364241,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 63,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.09189312368256139,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 64,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.14412718686452783,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 65,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.09565251175259334,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 66,
+          "threshold": 0.25,
+          "validation_f1": 0.40464461646727656,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 67,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.1336096746282472,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 68,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.12763791188448723,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 69,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07704962983273923,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 70,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08256449764181965,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 71,
+          "threshold": 0.10000000149011612,
+          "validation_f1": 0.15135528470074586,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 72,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.082602640131043,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 73,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.09359169338162084,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 74,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07830897122902439,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 75,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08113926556468376,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 76,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.10862371355769548,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 77,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.09518783937903212,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 78,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08281991453215531,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 79,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07986081237393292,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 80,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08656150070813329,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 81,
+          "threshold": 0.15000000596046448,
+          "validation_f1": 0.4119609539107871,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 82,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08292071679704133,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 83,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08231058527510472,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 84,
+          "threshold": 0.10000000149011612,
+          "validation_f1": 0.24152542372881355,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 85,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.10371644358034847,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 86,
+          "threshold": 0.10000000149011612,
+          "validation_f1": 0.2628214135169313,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 87,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.10903020015295939,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 88,
+          "threshold": 0.10000000149011612,
+          "validation_f1": 0.18588592735809972,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 89,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.09132538728849339,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 90,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08271572107435628,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 91,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07928039155165571,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 92,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08122968746806206,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 93,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.15059065228556753,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 94,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.1138180067404911,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 95,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.2044402561046592,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 96,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.19760444724626053,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 97,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.07676351515671717,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 98,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.0945658749980609,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 99,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.09396512525511014,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 100,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08001149653998364,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 101,
+          "threshold": 0.10000000149011612,
+          "validation_f1": 0.18859564631092274,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 102,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.1094268337633616,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 103,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.09002561261375815,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 104,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08191422345687938,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 105,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.19227865847082928,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 106,
+          "threshold": 0.03981071710586548,
+          "validation_f1": 0.08307130236875993,
+          "validation_threshold_status": "selected"
+        },
+        {
+          "component_id": 107,
+          "threshold": 0.06309573352336884,
+          "validation_f1": 0.16493449607772867,
+          "validation_threshold_status": "selected"
+        }
+      ]
+    }
+  },
+  "concentration_target": "PLSR uses spec-aligned log10(ppm + 1); concentration scores are evaluated only for usable positive ppm labels in actual ppm units. Existing M3 checkpoints use log10(ppm).",
+  "robustness_scenarios": "clean; noise SNR 500/1000/2000/3000; polynomial drift degrees 1/2/3 crossed with amplitudes 0.01/0.03/0.05; cubic-interpolated shifts +/-1/2/3 channels; random channel dropout 5%/10%/20%"
+}

@@ -6,3 +6,8 @@ Technical Task_ Self-Supervised Spectral Foundation Modeling for Multi-Gas FTIR 
 __pycache__/
 *.py[cod]
 .matplotlib_cache/fontlist-v390.json
+*.npz
+outputs/m3/diagnostics/
+outputs/m3/downstream_10pct/
+# Generated classical model artifacts
+outputs/m5/classical_benchmark_10pct/*.pkl

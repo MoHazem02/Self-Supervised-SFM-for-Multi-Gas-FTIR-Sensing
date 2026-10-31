@@ -536,6 +536,7 @@ def train_mae(
             "cuda_rng_state": torch.cuda.get_rng_state_all(),
         }
         _atomic_torch_save(state, checkpoint_dir / "latest.pt")
+        _atomic_torch_save(state, checkpoint_dir / "last.pt")
         if improved:
             _atomic_torch_save(state, checkpoint_dir / "best.pt")
         (checkpoint_dir / "history.json").write_text(

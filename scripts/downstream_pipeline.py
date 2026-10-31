@@ -17,6 +17,19 @@ from scripts.pretrain_pipeline import ChannelStats, normalize_batch
 from src.models.encoder import SpectralTransformerEncoder
 
 
+DEFAULT_F1_THRESHOLD_CANDIDATES = tuple(
+    np.unique(
+        np.concatenate(
+            (
+                np.geomspace(1e-4, 0.1, 16),
+                np.linspace(0.15, 0.95, 17),
+                1.0 - np.geomspace(1e-4, 0.05, 16),
+            )
+        )
+    ).tolist()
+)
+
+
 def read_component_names(path: Path) -> dict[int, str]:
     records = json.loads(Path(path).read_text(encoding="utf-8"))
     if not isinstance(records, list):
@@ -121,6 +134,16 @@ def sample_labeled_groups(
     return np.sort(rng.choice(eligible, size=sample_count, replace=False))
 
 
+def sample_validation_groups(
+    validation_group_ids: Sequence[int], fraction: float = 0.1, seed: int = 2028
+) -> np.ndarray:
+    """Deterministically sample validation groups for inexpensive epoch monitoring."""
+    groups = np.unique(np.asarray(validation_group_ids, dtype=np.int64))
+    if groups.size == 0:
+        raise ValueError("validation_group_ids must not be empty.")
+    return sample_labeled_groups(groups, fraction=fraction, seed=seed)
+
+
 def summarize_training_support(
     files: Sequence[Path],
     selected_group_ids: Sequence[int],
@@ -135,30 +158,47 @@ def summarize_training_support(
     for path in files:
         with h5py.File(path, "r") as handle:
             group_ids = np.asarray(handle["group_id"][:], dtype=np.int64)
-            offsets = np.asarray(handle["component_offsets"][:], dtype=np.int64)
-            label_ids = np.asarray(handle["component_ids"][:], dtype=np.int64)
-            label_ppm = np.asarray(handle["component_ppm"][:], dtype=np.float64)
-            label_ods = np.asarray(handle["optical_depth_scale"][:], dtype=np.float64)
         rows = np.flatnonzero(np.isin(group_ids, selected))
-        for row in rows.tolist():
-            start, end = int(offsets[row]), int(offsets[row + 1])
-            if start == end:
-                continue
-            group_id = int(group_ids[row])
-            ids = label_ids[start:end]
-            ppm = label_ppm[start:end]
-            ods = label_ods[start:end]
-            if np.any(np.isfinite(ppm) & np.isfinite(ods)):
-                raise ValueError(f"Found overlapping ppm/ODS labels in group {group_id}.")
-            for gas_id in np.unique(ids):
-                gas_id = int(gas_id)
-                if gas_id not in detection_groups:
-                    raise ValueError(f"Unknown component_id {gas_id} in selected training labels.")
-                detection_groups[gas_id].add(group_id)
-                entries = ids == gas_id
-                if np.all(np.isfinite(ppm[entries])) and np.all(np.isnan(ods[entries])):
-                    if np.all(ppm[entries] > 0):
-                        ppm_groups[gas_id].add(group_id)
+        if rows.size == 0:
+            continue
+        run_starts = np.r_[0, np.flatnonzero(np.diff(rows) > 1) + 1]
+        run_ends = np.r_[run_starts[1:], rows.size]
+        with h5py.File(path, "r") as handle:
+            offsets_dataset = handle["component_offsets"]
+            ids_dataset = handle["component_ids"]
+            ppm_dataset = handle["component_ppm"]
+            ods_dataset = handle["optical_depth_scale"]
+            for run_start, run_end in zip(run_starts.tolist(), run_ends.tolist()):
+                first_row = int(rows[run_start])
+                stop_row = int(rows[run_end - 1]) + 1
+                offsets = np.asarray(
+                    offsets_dataset[first_row : stop_row + 1], dtype=np.int64
+                )
+                label_start, label_end = int(offsets[0]), int(offsets[-1])
+                label_ids = np.asarray(ids_dataset[label_start:label_end], dtype=np.int64)
+                label_ppm = np.asarray(ppm_dataset[label_start:label_end], dtype=np.float64)
+                label_ods = np.asarray(ods_dataset[label_start:label_end], dtype=np.float64)
+                for row in rows[run_start:run_end].tolist():
+                    local_index = int(row) - first_row
+                    start = int(offsets[local_index]) - label_start
+                    end = int(offsets[local_index + 1]) - label_start
+                    if start == end:
+                        continue
+                    group_id = int(group_ids[row])
+                    ids = label_ids[start:end]
+                    ppm = label_ppm[start:end]
+                    ods = label_ods[start:end]
+                    if np.any(np.isfinite(ppm) & np.isfinite(ods)):
+                        raise ValueError(f"Found overlapping ppm/ODS labels in group {group_id}.")
+                    for gas_id in np.unique(ids):
+                        gas_id = int(gas_id)
+                        if gas_id not in detection_groups:
+                            raise ValueError(f"Unknown component_id {gas_id} in selected training labels.")
+                        detection_groups[gas_id].add(group_id)
+                        entries = ids == gas_id
+                        if np.all(np.isfinite(ppm[entries])) and np.all(np.isnan(ods[entries])):
+                            if np.all(ppm[entries] > 0):
+                                ppm_groups[gas_id].add(group_id)
     return {
         "detection_group_counts": {gas_id: len(groups) for gas_id, groups in detection_groups.items()},
         "ppm_group_counts": {gas_id: len(groups) for gas_id, groups in ppm_groups.items()},
@@ -215,6 +255,7 @@ class LabeledSpectraDataset(Dataset[dict[str, torch.Tensor]]):
             raise ValueError("group_ids must not be empty.")
         file_indices: list[np.ndarray] = []
         row_indices: list[np.ndarray] = []
+        indexed_group_ids: list[np.ndarray] = []
         group_array = np.asarray(sorted(self.selected_groups), dtype=np.int64)
         for file_index, path in enumerate(self.files):
             with h5py.File(path, "r") as handle:
@@ -224,14 +265,35 @@ class LabeledSpectraDataset(Dataset[dict[str, torch.Tensor]]):
             if selected_rows.size:
                 file_indices.append(np.full(selected_rows.size, file_index, dtype=np.uint16))
                 row_indices.append(selected_rows.astype(np.uint32, copy=False))
+                indexed_group_ids.append(groups[selected_rows])
         if not row_indices:
             raise ValueError("No labeled rows match the requested groups.")
         self.file_indices = np.concatenate(file_indices)
         self.row_indices = np.concatenate(row_indices)
+        self.group_ids = np.concatenate(indexed_group_ids)
         self._handles: dict[int, h5py.File] = {}
 
     def __len__(self) -> int:
         return int(self.row_indices.size)
+
+    def subset_groups(self, group_ids: Sequence[int] | set[int]) -> "LabeledSpectraDataset":
+        """Create a row-index subset without rescanning HDF5 metadata."""
+        selected = set(int(value) for value in group_ids)
+        if not selected or not selected.issubset(self.selected_groups):
+            raise ValueError("Subset groups must be a non-empty subset of this dataset.")
+        row_mask = np.isin(self.group_ids, np.asarray(sorted(selected), dtype=np.int64))
+        if not row_mask.any():
+            raise ValueError("No labeled rows match the requested subset groups.")
+        subset = object.__new__(type(self))
+        subset.files = self.files
+        subset.detection_ids = self.detection_ids
+        subset.regression_ids = self.regression_ids
+        subset.selected_groups = selected
+        subset.file_indices = self.file_indices[row_mask]
+        subset.row_indices = self.row_indices[row_mask]
+        subset.group_ids = self.group_ids[row_mask]
+        subset._handles = {}
+        return subset
 
     def __getstate__(self) -> dict[str, Any]:
         state = self.__dict__.copy()
@@ -618,13 +680,13 @@ def collect_predictions(
 def select_f1_thresholds(
     probabilities: np.ndarray,
     targets: np.ndarray,
-    candidates: Sequence[float] = tuple(np.arange(0.05, 1.0, 0.05)),
+    candidates: Sequence[float] = DEFAULT_F1_THRESHOLD_CANDIDATES,
 ) -> tuple[np.ndarray, list[dict[str, Any]]]:
-    probabilities = np.asarray(probabilities, dtype=np.float64)
+    probabilities = np.asarray(probabilities, dtype=np.float32)
     targets = np.asarray(targets, dtype=np.uint8)
     if probabilities.shape != targets.shape or probabilities.ndim != 2:
         raise ValueError("Validation probabilities and targets must have matching 2D shapes.")
-    candidate_values = np.asarray(candidates, dtype=np.float64)
+    candidate_values = np.unique(np.asarray(candidates, dtype=np.float32))
     if candidate_values.size == 0 or np.any((candidate_values <= 0) | (candidate_values >= 1)):
         raise ValueError("Threshold candidates must be non-empty values strictly between 0 and 1.")
     thresholds = np.full(probabilities.shape[1], 0.5, dtype=np.float32)
@@ -644,9 +706,19 @@ def select_f1_thresholds(
             f1 = 2 * tp / max(2 * tp + fp + fn, 1)
             if f1 > best_f1 or (f1 == best_f1 and abs(threshold - 0.5) < abs(best_threshold - 0.5)):
                 best_f1, best_threshold = float(f1), float(threshold)
-        thresholds[index] = best_threshold
+        thresholds[index] = np.float32(best_threshold)
         reports.append(
-            {"threshold": best_threshold, "validation_f1": best_f1, "validation_threshold_status": "selected"}
+            {
+                "threshold": float(thresholds[index]),
+                "validation_f1": best_f1,
+                "validation_threshold_status": (
+                    "selected_at_lower_search_boundary"
+                    if best_threshold == float(candidate_values.min())
+                    else "selected_at_upper_search_boundary"
+                    if best_threshold == float(candidate_values.max())
+                    else "selected"
+                ),
+            }
         )
     return thresholds, reports
 
@@ -656,10 +728,10 @@ def select_f1_thresholds_streaming(
     loader: DataLoader,
     stats: ChannelStats,
     device: torch.device,
-    candidates: Sequence[float] = tuple(np.arange(0.05, 1.0, 0.05)),
+    candidates: Sequence[float] = DEFAULT_F1_THRESHOLD_CANDIDATES,
 ) -> tuple[np.ndarray, list[dict[str, Any]]]:
     """Choose per-gas F1 thresholds on validation batches without retaining logits."""
-    candidate_values = np.asarray(candidates, dtype=np.float64)
+    candidate_values = np.unique(np.asarray(candidates, dtype=np.float32))
     if candidate_values.size == 0 or np.any((candidate_values <= 0) | (candidate_values >= 1)):
         raise ValueError("Threshold candidates must be non-empty values strictly between 0 and 1.")
     model.eval()
@@ -707,7 +779,13 @@ def select_f1_thresholds_streaming(
             {
                 "threshold": float(candidate_values[best]),
                 "validation_f1": best_score,
-                "validation_threshold_status": "selected",
+                "validation_threshold_status": (
+                    "selected_at_lower_search_boundary"
+                    if candidate_values[best] == candidate_values.min()
+                    else "selected_at_upper_search_boundary"
+                    if candidate_values[best] == candidate_values.max()
+                    else "selected"
+                ),
             }
         )
     return thresholds, reports
@@ -1022,6 +1100,20 @@ def evaluate_test_and_save_predictions(
 def save_json(path: Path, payload: Any) -> None:
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text(json.dumps(payload, indent=2, allow_nan=False), encoding="utf-8")
+
+
+def save_json_once(path: Path, payload: Any) -> None:
+    """Persist a JSON artifact once, allowing only an identical deterministic rerun."""
+    path = Path(path)
+    normalized = json.loads(json.dumps(payload, allow_nan=False))
+    if path.exists():
+        existing = json.loads(path.read_text(encoding="utf-8"))
+        if existing != normalized:
+            raise FileExistsError(
+                f"Refusing to overwrite an existing, different result: {path}"
+            )
+        return
+    save_json(path, normalized)
 
 
 def save_predictions(path: Path, predictions: dict[str, np.ndarray]) -> None:
