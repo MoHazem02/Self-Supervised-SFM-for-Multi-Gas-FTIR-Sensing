@@ -1,0 +1,1866 @@
+{
+  "sample_count": 298179,
+  "label_eligibility": {
+    "detection_labeled_sample_count": 298179,
+    "samples_with_any_ppm_entry": 252927,
+    "samples_with_any_ods_entry": 51318,
+    "ppm_label_entry_count": 1279455,
+    "ods_label_entry_count": 106335
+  },
+  "detection": {
+    "evaluated_class_count": 108,
+    "macro_f1": 0.11785034210896625,
+    "micro_f1": 0.12124016339894228,
+    "per_gas": [
+      {
+        "component_id": 0,
+        "name": "1Butene_C4H8",
+        "sample_count": 298179,
+        "positive_count": 9327,
+        "precision": 0.060660211389546886,
+        "recall": 0.4694971587863193,
+        "f1": 0.10743903037440503
+      },
+      {
+        "component_id": 1,
+        "name": "1Pentene_C5H10",
+        "sample_count": 298179,
+        "positive_count": 9651,
+        "precision": 0.08222466333048538,
+        "recall": 0.20940835146616932,
+        "f1": 0.11808355243938067
+      },
+      {
+        "component_id": 2,
+        "name": "1_3_Butadiene_C4H6",
+        "sample_count": 298179,
+        "positive_count": 9510,
+        "precision": 0.04917953551318301,
+        "recall": 0.42797055730809674,
+        "f1": 0.0882212684787792
+      },
+      {
+        "component_id": 3,
+        "name": "Acetaldehyde_C2H4O",
+        "sample_count": 298179,
+        "positive_count": 9348,
+        "precision": 0.1478593386818625,
+        "recall": 0.21095421480530593,
+        "f1": 0.17385937844390567
+      },
+      {
+        "component_id": 4,
+        "name": "AceticAcid_C2H4O2",
+        "sample_count": 298179,
+        "positive_count": 9777,
+        "precision": 0.051904626872725554,
+        "recall": 0.44931983225938427,
+        "f1": 0.09305921853981973
+      },
+      {
+        "component_id": 5,
+        "name": "Acetone_C3H6O",
+        "sample_count": 298179,
+        "positive_count": 8967,
+        "precision": 0.051011833422876116,
+        "recall": 0.4129586260733802,
+        "f1": 0.09080654258319233
+      },
+      {
+        "component_id": 6,
+        "name": "Acetonitrile_C2H3N",
+        "sample_count": 298179,
+        "positive_count": 8499,
+        "precision": 0.03818635723351139,
+        "recall": 0.32215554771149546,
+        "f1": 0.06827930174563591
+      },
+      {
+        "component_id": 7,
+        "name": "Acetylene_C2H2",
+        "sample_count": 298179,
+        "positive_count": 9105,
+        "precision": 0.05188118811881188,
+        "recall": 0.24459088412959912,
+        "f1": 0.08560445896598116
+      },
+      {
+        "component_id": 8,
+        "name": "Acrylonitrile_C3H3N",
+        "sample_count": 298179,
+        "positive_count": 9492,
+        "precision": 0.043150397989107664,
+        "recall": 0.2712810788032027,
+        "f1": 0.07445747249410846
+      },
+      {
+        "component_id": 9,
+        "name": "Ammonia_NH3",
+        "sample_count": 298179,
+        "positive_count": 9111,
+        "precision": 0.04396915270753877,
+        "recall": 0.2872352101854901,
+        "f1": 0.07626402447909078
+      },
+      {
+        "component_id": 10,
+        "name": "Arsine_ASH3",
+        "sample_count": 298179,
+        "positive_count": 8874,
+        "precision": 0.055183366252068544,
+        "recall": 0.46596799639395986,
+        "f1": 0.09868028542109157
+      },
+      {
+        "component_id": 11,
+        "name": "Benzene_C6H6",
+        "sample_count": 298179,
+        "positive_count": 9318,
+        "precision": 0.04935732063506495,
+        "recall": 0.46608714316376904,
+        "f1": 0.08926204153778171
+      },
+      {
+        "component_id": 12,
+        "name": "BenzylBromide_C7H7Br",
+        "sample_count": 298179,
+        "positive_count": 9657,
+        "precision": 0.04826087831177453,
+        "recall": 0.49684166925546236,
+        "f1": 0.08797616319046528
+      },
+      {
+        "component_id": 13,
+        "name": "Butane_C4H10",
+        "sample_count": 298179,
+        "positive_count": 9741,
+        "precision": 0.09354134165366615,
+        "recall": 0.15388563802484345,
+        "f1": 0.11635488628425056
+      },
+      {
+        "component_id": 14,
+        "name": "ButyricAcid_C4H8O2",
+        "sample_count": 298179,
+        "positive_count": 9372,
+        "precision": 0.12549040683613694,
+        "recall": 0.24914639351259069,
+        "f1": 0.16691089745880838
+      },
+      {
+        "component_id": 15,
+        "name": "CarbonDioxide_CO2",
+        "sample_count": 298179,
+        "positive_count": 139053,
+        "precision": 0.8780128586399297,
+        "recall": 0.8917463125570826,
+        "f1": 0.8848262993210385
+      },
+      {
+        "component_id": 16,
+        "name": "CarbonDisulfide_CS2",
+        "sample_count": 298179,
+        "positive_count": 9417,
+        "precision": 0.03779687338233772,
+        "recall": 0.9692046299246044,
+        "f1": 0.07275640514643751
+      },
+      {
+        "component_id": 17,
+        "name": "CarbonMonoxide_CO",
+        "sample_count": 298179,
+        "positive_count": 9231,
+        "precision": 0.04533336507105282,
+        "recall": 0.4126313508828946,
+        "f1": 0.08169174182063847
+      },
+      {
+        "component_id": 18,
+        "name": "CarbonyFluoride_COF2",
+        "sample_count": 298179,
+        "positive_count": 9135,
+        "precision": 0.03626605884790717,
+        "recall": 0.9579638752052545,
+        "f1": 0.06988639766805758
+      },
+      {
+        "component_id": 19,
+        "name": "CarbonylSulfide_OCS",
+        "sample_count": 298179,
+        "positive_count": 8952,
+        "precision": 0.06276400054503338,
+        "recall": 0.4116398570151921,
+        "f1": 0.108920548593048
+      },
+      {
+        "component_id": 20,
+        "name": "Cis2Pentene_C5H10",
+        "sample_count": 298179,
+        "positive_count": 9303,
+        "precision": 0.09493124294160632,
+        "recall": 0.15360636353864346,
+        "f1": 0.11734274921990474
+      },
+      {
+        "component_id": 21,
+        "name": "Cumene_C9H12",
+        "sample_count": 298179,
+        "positive_count": 9174,
+        "precision": 0.05164373679600144,
+        "recall": 0.4369958578591672,
+        "f1": 0.09237114352203867
+      },
+      {
+        "component_id": 22,
+        "name": "CyanogenChloride_CNCL",
+        "sample_count": 298179,
+        "positive_count": 9405,
+        "precision": 0.08870546442378018,
+        "recall": 0.09027113237639553,
+        "f1": 0.0894814502529511
+      },
+      {
+        "component_id": 23,
+        "name": "Cyanogen_NCCN",
+        "sample_count": 298179,
+        "positive_count": 9054,
+        "precision": 0.036099920094046375,
+        "recall": 0.9530594212502761,
+        "f1": 0.06956486688030313
+      },
+      {
+        "component_id": 24,
+        "name": "CycloHeptane_C7H14",
+        "sample_count": 298179,
+        "positive_count": 9006,
+        "precision": 0.05227912944974086,
+        "recall": 0.5790584055074395,
+        "f1": 0.09590010941623223
+      },
+      {
+        "component_id": 25,
+        "name": "DichloroMethane_DCLM",
+        "sample_count": 298179,
+        "positive_count": 8844,
+        "precision": 0.04166183350732707,
+        "recall": 0.2436680235187698,
+        "f1": 0.0711573386164768
+      },
+      {
+        "component_id": 26,
+        "name": "Ethane_C2H6",
+        "sample_count": 298179,
+        "positive_count": 9222,
+        "precision": 0.04561710578355226,
+        "recall": 0.5878334417696812,
+        "f1": 0.0846641001413411
+      },
+      {
+        "component_id": 27,
+        "name": "Ethanol_ETOH",
+        "sample_count": 298179,
+        "positive_count": 8571,
+        "precision": 0.0582048631399164,
+        "recall": 0.45327266363318164,
+        "f1": 0.10316259061578906
+      },
+      {
+        "component_id": 28,
+        "name": "EthylAcetate_C4H8O2",
+        "sample_count": 298179,
+        "positive_count": 9207,
+        "precision": 0.05443569553805774,
+        "recall": 0.4505267731074183,
+        "f1": 0.09713489526619598
+      },
+      {
+        "component_id": 29,
+        "name": "EthylBenzene_C8H10",
+        "sample_count": 298179,
+        "positive_count": 8913,
+        "precision": 0.05733727186412069,
+        "recall": 0.36587007741501176,
+        "f1": 0.09913812759359752
+      },
+      {
+        "component_id": 30,
+        "name": "EthyleneOxide_C2H4O",
+        "sample_count": 298179,
+        "positive_count": 8634,
+        "precision": 0.042593333714481735,
+        "recall": 0.258860319666435,
+        "f1": 0.07315037557072021
+      },
+      {
+        "component_id": 31,
+        "name": "Ethylene_C2H4",
+        "sample_count": 298179,
+        "positive_count": 9672,
+        "precision": 0.04270527859237536,
+        "recall": 0.48180314309346567,
+        "f1": 0.07845646171459357
+      },
+      {
+        "component_id": 32,
+        "name": "Freon_F113",
+        "sample_count": 298179,
+        "positive_count": 9906,
+        "precision": 0.988621997471555,
+        "recall": 0.9473046638400969,
+        "f1": 0.9675224249922673
+      },
+      {
+        "component_id": 33,
+        "name": "HeptaFluoroPropane_C3HF7",
+        "sample_count": 298179,
+        "positive_count": 9264,
+        "precision": 0.043630707941662,
+        "recall": 0.34520725388601037,
+        "f1": 0.07746999188478822
+      },
+      {
+        "component_id": 34,
+        "name": "HexaFluoroAcetone_C3F6O",
+        "sample_count": 298179,
+        "positive_count": 9195,
+        "precision": 0.047609525237880986,
+        "recall": 0.31071234366503536,
+        "f1": 0.08256748164845963
+      },
+      {
+        "component_id": 35,
+        "name": "HexanoicAcid_C6H12O2",
+        "sample_count": 298179,
+        "positive_count": 9093,
+        "precision": 0.13833750687106822,
+        "recall": 0.24909270867700428,
+        "f1": 0.17788423780727244
+      },
+      {
+        "component_id": 36,
+        "name": "HydrogenCyanide_HCN",
+        "sample_count": 298179,
+        "positive_count": 9252,
+        "precision": 0.04462607060789638,
+        "recall": 0.36943363597060097,
+        "f1": 0.07963282232887564
+      },
+      {
+        "component_id": 37,
+        "name": "HydrogenSulfide_H2S",
+        "sample_count": 298179,
+        "positive_count": 9099,
+        "precision": 0.036701058896340066,
+        "recall": 0.9515331355093967,
+        "f1": 0.07067610865084387
+      },
+      {
+        "component_id": 38,
+        "name": "IsoButene_C4H8",
+        "sample_count": 298179,
+        "positive_count": 9852,
+        "precision": 0.058523694873451174,
+        "recall": 0.5057856272838003,
+        "f1": 0.10490857606029665
+      },
+      {
+        "component_id": 39,
+        "name": "IsoButyricAcid_C4H8O2",
+        "sample_count": 298179,
+        "positive_count": 8844,
+        "precision": 0.1267127041543352,
+        "recall": 0.13071008593396652,
+        "f1": 0.12868035843490844
+      },
+      {
+        "component_id": 40,
+        "name": "IsoPentane_C5H12",
+        "sample_count": 298179,
+        "positive_count": 9189,
+        "precision": 0.05923266349606181,
+        "recall": 0.3429100010882577,
+        "f1": 0.1010162536466515
+      },
+      {
+        "component_id": 41,
+        "name": "Limonene_C10H16",
+        "sample_count": 298179,
+        "positive_count": 9222,
+        "precision": 0.12596346742688205,
+        "recall": 0.1293645630015181,
+        "f1": 0.12764136307708768
+      },
+      {
+        "component_id": 42,
+        "name": "M_Xylene_C8H10",
+        "sample_count": 298179,
+        "positive_count": 8937,
+        "precision": 0.09956425224040122,
+        "recall": 0.13550408414456752,
+        "f1": 0.1147867298578199
+      },
+      {
+        "component_id": 43,
+        "name": "MethylAcetate_C3H6O2",
+        "sample_count": 298179,
+        "positive_count": 8883,
+        "precision": 0.05673637883388489,
+        "recall": 0.3744230552741191,
+        "f1": 0.09854084882601288
+      },
+      {
+        "component_id": 44,
+        "name": "MethylBromide_CH3BR",
+        "sample_count": 298179,
+        "positive_count": 9141,
+        "precision": 0.04509381405371315,
+        "recall": 0.37545126353790614,
+        "f1": 0.08051707351405882
+      },
+      {
+        "component_id": 45,
+        "name": "N_Butane_C4H10",
+        "sample_count": 298179,
+        "positive_count": 9852,
+        "precision": 0.0567059860212685,
+        "recall": 0.5748071457572067,
+        "f1": 0.10322827612606865
+      },
+      {
+        "component_id": 46,
+        "name": "N_Heptane_C7H16",
+        "sample_count": 298179,
+        "positive_count": 9321,
+        "precision": 0.06216766047001052,
+        "recall": 0.4753781783070486,
+        "f1": 0.10995582907340315
+      },
+      {
+        "component_id": 47,
+        "name": "Naphtalene_C10H8",
+        "sample_count": 298179,
+        "positive_count": 9063,
+        "precision": 0.05603799455517358,
+        "recall": 0.31115524660708377,
+        "f1": 0.09497187889401543
+      },
+      {
+        "component_id": 48,
+        "name": "NitricOxide_NO",
+        "sample_count": 298179,
+        "positive_count": 9261,
+        "precision": 0.03768105981202426,
+        "recall": 0.9471979267897636,
+        "f1": 0.07247879631657006
+      },
+      {
+        "component_id": 49,
+        "name": "NitrogenDioxide_NO2",
+        "sample_count": 298179,
+        "positive_count": 9096,
+        "precision": 0.039462797991264696,
+        "recall": 0.4509674582233949,
+        "f1": 0.07257479520886043
+      },
+      {
+        "component_id": 50,
+        "name": "O_Xylene_C8H10",
+        "sample_count": 298179,
+        "positive_count": 9099,
+        "precision": 0.10807871057055275,
+        "recall": 0.12012309044949994,
+        "f1": 0.11378305225900479
+      },
+      {
+        "component_id": 51,
+        "name": "Octane_C8H18",
+        "sample_count": 298179,
+        "positive_count": 9432,
+        "precision": 0.06203782794386821,
+        "recall": 0.5390161153519932,
+        "f1": 0.11126917773740999
+      },
+      {
+        "component_id": 52,
+        "name": "Pentene_C5H10",
+        "sample_count": 298179,
+        "positive_count": 9630,
+        "precision": 0.06160282389854883,
+        "recall": 0.4893042575285566,
+        "f1": 0.10942870413376683
+      },
+      {
+        "component_id": 53,
+        "name": "Propane_C3H8",
+        "sample_count": 298179,
+        "positive_count": 9369,
+        "precision": 0.05762022489831725,
+        "recall": 0.462696125520333,
+        "f1": 0.1024786355093791
+      },
+      {
+        "component_id": 54,
+        "name": "Propanol_C3H8O",
+        "sample_count": 298179,
+        "positive_count": 9174,
+        "precision": 0.05825728697393246,
+        "recall": 0.4947678221059516,
+        "f1": 0.10424058699920769
+      },
+      {
+        "component_id": 55,
+        "name": "PropionicAcid_C3H6O2",
+        "sample_count": 298179,
+        "positive_count": 9585,
+        "precision": 0.09887157442235357,
+        "recall": 0.1535732916014606,
+        "f1": 0.12029583622767949
+      },
+      {
+        "component_id": 56,
+        "name": "PropylAcetate_C5H10O2",
+        "sample_count": 298179,
+        "positive_count": 9309,
+        "precision": 0.05676881617506296,
+        "recall": 0.4141153722204318,
+        "f1": 0.09984977206796519
+      },
+      {
+        "component_id": 57,
+        "name": "Quinoline_C9H7N",
+        "sample_count": 298179,
+        "positive_count": 10287,
+        "precision": 0.04994193820817792,
+        "recall": 0.5518615728589482,
+        "f1": 0.09159480150694987
+      },
+      {
+        "component_id": 58,
+        "name": "Styrene_C8H8",
+        "sample_count": 298179,
+        "positive_count": 10044,
+        "precision": 0.057325817255530924,
+        "recall": 0.4839705296694544,
+        "f1": 0.10250948966680726
+      },
+      {
+        "component_id": 59,
+        "name": "SulfurDioxide_SO2",
+        "sample_count": 298179,
+        "positive_count": 9165,
+        "precision": 0.036145062559535056,
+        "recall": 0.9812329514457174,
+        "f1": 0.06972182596291013
+      },
+      {
+        "component_id": 60,
+        "name": "Trans2Pentene_C5H10",
+        "sample_count": 298179,
+        "positive_count": 9984,
+        "precision": 0.08745695124161681,
+        "recall": 0.19330929487179488,
+        "f1": 0.1204293023836266
+      },
+      {
+        "component_id": 61,
+        "name": "ValericAcid_C5H10O2",
+        "sample_count": 298179,
+        "positive_count": 9354,
+        "precision": 0.13977770293027955,
+        "recall": 0.2661962796664529,
+        "f1": 0.18330388692579505
+      },
+      {
+        "component_id": 62,
+        "name": "Water_H2O",
+        "sample_count": 298179,
+        "positive_count": 125796,
+        "precision": 0.9153333717607727,
+        "recall": 0.8836449489649909,
+        "f1": 0.8992100696902162
+      },
+      {
+        "component_id": 63,
+        "name": "Water_H2O",
+        "sample_count": 298179,
+        "positive_count": 10494,
+        "precision": 0.04619190274342114,
+        "recall": 0.7082142176481799,
+        "f1": 0.08672719210213084
+      },
+      {
+        "component_id": 64,
+        "name": "CarbonDioxide_CO2",
+        "sample_count": 298179,
+        "positive_count": 9609,
+        "precision": 0.05139398217053074,
+        "recall": 0.6971589135185763,
+        "f1": 0.09573077060483727
+      },
+      {
+        "component_id": 65,
+        "name": "Ozone_O3",
+        "sample_count": 298179,
+        "positive_count": 10140,
+        "precision": 0.04493892177976964,
+        "recall": 0.508284023668639,
+        "f1": 0.08257696528851469
+      },
+      {
+        "component_id": 66,
+        "name": "NitrousOxide_N2O",
+        "sample_count": 298179,
+        "positive_count": 9852,
+        "precision": 0.040528148814014106,
+        "recall": 0.9106780349167681,
+        "f1": 0.07760272284185807
+      },
+      {
+        "component_id": 67,
+        "name": "CarbonMonoxide_CO",
+        "sample_count": 298179,
+        "positive_count": 10329,
+        "precision": 0.04844968661841484,
+        "recall": 0.7349210959434601,
+        "f1": 0.09090636919410564
+      },
+      {
+        "component_id": 68,
+        "name": "Methane_CH4",
+        "sample_count": 298179,
+        "positive_count": 9768,
+        "precision": 0.045252132200632324,
+        "recall": 0.5524160524160524,
+        "f1": 0.08365178163102371
+      },
+      {
+        "component_id": 69,
+        "name": "Oxygen_O2",
+        "sample_count": 298179,
+        "positive_count": 9708,
+        "precision": 0.041390819563901775,
+        "recall": 0.4649773382777091,
+        "f1": 0.07601502113399458
+      },
+      {
+        "component_id": 70,
+        "name": "NitricOxide_NO",
+        "sample_count": 298179,
+        "positive_count": 9780,
+        "precision": 0.04080327247457199,
+        "recall": 0.5283231083844581,
+        "f1": 0.07575579861009295
+      },
+      {
+        "component_id": 71,
+        "name": "SulfurDioxide_SO2",
+        "sample_count": 298179,
+        "positive_count": 10209,
+        "precision": 0.040105762874827235,
+        "recall": 0.980605348222157,
+        "f1": 0.07705985590245705
+      },
+      {
+        "component_id": 72,
+        "name": "NitrogenDioxide_NO2",
+        "sample_count": 298179,
+        "positive_count": 10032,
+        "precision": 0.04123743571305748,
+        "recall": 0.5259170653907496,
+        "f1": 0.0764781770478496
+      },
+      {
+        "component_id": 73,
+        "name": "Ammonia_NH3",
+        "sample_count": 298179,
+        "positive_count": 10122,
+        "precision": 0.04497271350610017,
+        "recall": 0.46650859513930054,
+        "f1": 0.08203684882599745
+      },
+      {
+        "component_id": 74,
+        "name": "NitricAcid_HNO3",
+        "sample_count": 298179,
+        "positive_count": 9828,
+        "precision": 0.03964176646769471,
+        "recall": 0.9602157102157102,
+        "f1": 0.07614014563204712
+      },
+      {
+        "component_id": 75,
+        "name": "Hydroxyl_OH",
+        "sample_count": 298179,
+        "positive_count": 9795,
+        "precision": 0.04105259710486671,
+        "recall": 0.5118938233792751,
+        "f1": 0.07600942917130925
+      },
+      {
+        "component_id": 76,
+        "name": "HydrogenFluoride_HF",
+        "sample_count": 298179,
+        "positive_count": 9507,
+        "precision": 0.04893393918210416,
+        "recall": 0.7510255601136006,
+        "f1": 0.09188124927614562
+      },
+      {
+        "component_id": 77,
+        "name": "HydrogenChloride_HCl",
+        "sample_count": 298179,
+        "positive_count": 9678,
+        "precision": 0.04848914966564377,
+        "recall": 0.5012399256044637,
+        "f1": 0.08842427611851879
+      },
+      {
+        "component_id": 78,
+        "name": "HydrogenBromide_HBr",
+        "sample_count": 298179,
+        "positive_count": 9663,
+        "precision": 0.03820420262882885,
+        "recall": 0.9496015730104522,
+        "f1": 0.07345324720027537
+      },
+      {
+        "component_id": 79,
+        "name": "HydrogenIodide_HI",
+        "sample_count": 298179,
+        "positive_count": 9564,
+        "precision": 0.0399973436299297,
+        "recall": 0.44081974069427016,
+        "f1": 0.0733402336241313
+      },
+      {
+        "component_id": 80,
+        "name": "CarbonylSulfide_OCS",
+        "sample_count": 298179,
+        "positive_count": 10011,
+        "precision": 0.12608962553713934,
+        "recall": 0.10258715413045649,
+        "f1": 0.11313064551663363
+      },
+      {
+        "component_id": 81,
+        "name": "Formaldehyde_H2CO",
+        "sample_count": 298179,
+        "positive_count": 10296,
+        "precision": 0.19522776572668113,
+        "recall": 0.09615384615384616,
+        "f1": 0.12884753042233357
+      },
+      {
+        "component_id": 82,
+        "name": "HypochlorousAcid_HOCl",
+        "sample_count": 298179,
+        "positive_count": 9882,
+        "precision": 0.03935843241951565,
+        "recall": 0.9667071443027727,
+        "f1": 0.07563737133808393
+      },
+      {
+        "component_id": 83,
+        "name": "Nitrogen_N2",
+        "sample_count": 298179,
+        "positive_count": 9606,
+        "precision": 0.04145175324500579,
+        "recall": 0.48105350822402665,
+        "f1": 0.07632654746665565
+      },
+      {
+        "component_id": 84,
+        "name": "HydrogenCyanide_HCN",
+        "sample_count": 298179,
+        "positive_count": 10929,
+        "precision": 0.04887222887763909,
+        "recall": 0.6942995699515052,
+        "f1": 0.09131661762670662
+      },
+      {
+        "component_id": 85,
+        "name": "MethylChloride_CH3Cl",
+        "sample_count": 298179,
+        "positive_count": 10026,
+        "precision": 0.051419480050550644,
+        "recall": 0.4545182525433872,
+        "f1": 0.09238722757222503
+      },
+      {
+        "component_id": 86,
+        "name": "Acetylene_C2H2",
+        "sample_count": 298179,
+        "positive_count": 10146,
+        "precision": 0.0493490130197396,
+        "recall": 0.4400749063670412,
+        "f1": 0.08874622356495468
+      },
+      {
+        "component_id": 87,
+        "name": "Ethane_C2H6",
+        "sample_count": 298179,
+        "positive_count": 9915,
+        "precision": 0.04808857756857846,
+        "recall": 0.6522440746343924,
+        "f1": 0.0895731183689299
+      },
+      {
+        "component_id": 88,
+        "name": "Phosphine_PH3",
+        "sample_count": 298179,
+        "positive_count": 10821,
+        "precision": 0.154305366296801,
+        "recall": 0.2197578781997967,
+        "f1": 0.1813052759987801
+      },
+      {
+        "component_id": 89,
+        "name": "SulfurHexafluoride_SF6",
+        "sample_count": 298179,
+        "positive_count": 10047,
+        "precision": 0.04224312074555671,
+        "recall": 0.4953717527620185,
+        "f1": 0.07784773002776366
+      },
+      {
+        "component_id": 90,
+        "name": "HydrogenSulfide_H2S",
+        "sample_count": 298179,
+        "positive_count": 10122,
+        "precision": 0.041761127835383605,
+        "recall": 0.6660738984390436,
+        "f1": 0.07859457695087547
+      },
+      {
+        "component_id": 91,
+        "name": "Hydroperoxyl_HO2",
+        "sample_count": 298179,
+        "positive_count": 9447,
+        "precision": 0.03730770514232322,
+        "recall": 0.9467555837832116,
+        "f1": 0.07178659860423865
+      },
+      {
+        "component_id": 92,
+        "name": "NitricOxideCation_NO",
+        "sample_count": 298179,
+        "positive_count": 9477,
+        "precision": 0.04183347620079315,
+        "recall": 0.4686082093489501,
+        "f1": 0.07680998996852191
+      },
+      {
+        "component_id": 93,
+        "name": "Ethylene_C2H4",
+        "sample_count": 298179,
+        "positive_count": 10302,
+        "precision": 0.043842072585652196,
+        "recall": 0.6031838477965443,
+        "f1": 0.0817427222141833
+      },
+      {
+        "component_id": 94,
+        "name": "PFC14_CF4",
+        "sample_count": 298179,
+        "positive_count": 10296,
+        "precision": 0.04108455995819119,
+        "recall": 0.9696969696969697,
+        "f1": 0.07882924672433056
+      },
+      {
+        "component_id": 95,
+        "name": "Diacetylene_C4H2",
+        "sample_count": 298179,
+        "positive_count": 10095,
+        "precision": 0.04668939607809073,
+        "recall": 0.6389301634472511,
+        "f1": 0.08701987291051119
+      },
+      {
+        "component_id": 96,
+        "name": "Cyanoacetylene_HC3N",
+        "sample_count": 298179,
+        "positive_count": 10077,
+        "precision": 0.04585180493983534,
+        "recall": 0.4670040686712315,
+        "f1": 0.08350486194903825
+      },
+      {
+        "component_id": 97,
+        "name": "Hydrogen_H2",
+        "sample_count": 298179,
+        "positive_count": 9789,
+        "precision": 0.0414790062472759,
+        "recall": 0.3499846766779038,
+        "f1": 0.07416788439681767
+      },
+      {
+        "component_id": 98,
+        "name": "CarbonMonosulfide_CS",
+        "sample_count": 298179,
+        "positive_count": 9759,
+        "precision": 0.038348332365653826,
+        "recall": 0.9745875602008403,
+        "f1": 0.073793036562894
+      },
+      {
+        "component_id": 99,
+        "name": "SulfurTrioxide_SO3",
+        "sample_count": 298179,
+        "positive_count": 9555,
+        "precision": 0.042151321786690975,
+        "recall": 0.3629513343799058,
+        "f1": 0.07553087226396603
+      },
+      {
+        "component_id": 100,
+        "name": "SulfurMonoxide_SO",
+        "sample_count": 298179,
+        "positive_count": 9750,
+        "precision": 0.04013851570911701,
+        "recall": 0.4244102564102564,
+        "f1": 0.0733408363832936
+      },
+      {
+        "component_id": 101,
+        "name": "Germane_GeH4",
+        "sample_count": 298179,
+        "positive_count": 9552,
+        "precision": 0.05008241800563831,
+        "recall": 0.6806951423785594,
+        "f1": 0.09330023389631076
+      },
+      {
+        "component_id": 102,
+        "name": "CarbonDisulfide_CS2",
+        "sample_count": 298179,
+        "positive_count": 10707,
+        "precision": 0.0447504207941282,
+        "recall": 0.7573550014009527,
+        "f1": 0.08450748259618993
+      },
+      {
+        "component_id": 103,
+        "name": "MethylIodide_CH3I",
+        "sample_count": 298179,
+        "positive_count": 10116,
+        "precision": 0.04279461032450542,
+        "recall": 0.5189798339264532,
+        "f1": 0.07906924206483677
+      },
+      {
+        "component_id": 104,
+        "name": "NitrogenTrifluoride_NF3",
+        "sample_count": 298179,
+        "positive_count": 9915,
+        "precision": 0.04215862515280075,
+        "recall": 0.5913262733232476,
+        "f1": 0.07870590999093868
+      },
+      {
+        "component_id": 105,
+        "name": "TrihydrogenCation_H3",
+        "sample_count": 298179,
+        "positive_count": 9654,
+        "precision": 0.16784466019417477,
+        "recall": 0.22384503832608246,
+        "f1": 0.19184162634826224
+      },
+      {
+        "component_id": 106,
+        "name": "MethylRadical_CH3",
+        "sample_count": 298179,
+        "positive_count": 9687,
+        "precision": 0.04114189756507137,
+        "recall": 0.5968824197377929,
+        "f1": 0.07697786653353303
+      },
+      {
+        "component_id": 107,
+        "name": "NitrousAcid_HONO",
+        "sample_count": 298179,
+        "positive_count": 10158,
+        "precision": 0.11763422086425142,
+        "recall": 0.21224650521756253,
+        "f1": 0.1513726040862178
+      }
+    ]
+  },
+  "concentration": {
+    "evaluated_class_count": 108,
+    "ppm_eligible_sample_count": 252927,
+    "ppm_target_count": 1279455,
+    "prediction_ppm_range": [
+      0.001,
+      100000.0
+    ],
+    "prediction_range_note": "Reported ppm estimates are clipped to the dataset's observed label range.",
+    "per_gas": [
+      {
+        "component_id": 0,
+        "name": "1Butene_C4H8",
+        "ppm_sample_count": 9327,
+        "mae_ppm": 198.49858005827807,
+        "r2": 0.4054602500802582,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 1,
+        "name": "1Pentene_C5H10",
+        "ppm_sample_count": 9651,
+        "mae_ppm": 205.27703936913733,
+        "r2": 0.4422141493545523,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 2,
+        "name": "1_3_Butadiene_C4H6",
+        "ppm_sample_count": 9510,
+        "mae_ppm": 382.386087597622,
+        "r2": 0.48496577236497806,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 3,
+        "name": "Acetaldehyde_C2H4O",
+        "ppm_sample_count": 9348,
+        "mae_ppm": 334.85297930994614,
+        "r2": 0.4454491932485254,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 4,
+        "name": "AceticAcid_C2H4O2",
+        "ppm_sample_count": 9777,
+        "mae_ppm": 192.50900826034731,
+        "r2": 0.5273103287916121,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 5,
+        "name": "Acetone_C3H6O",
+        "ppm_sample_count": 8967,
+        "mae_ppm": 364.6818789672965,
+        "r2": 0.3370464199657347,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 6,
+        "name": "Acetonitrile_C2H3N",
+        "ppm_sample_count": 8499,
+        "mae_ppm": 791.8970100322559,
+        "r2": 0.3021581831992075,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 7,
+        "name": "Acetylene_C2H2",
+        "ppm_sample_count": 9105,
+        "mae_ppm": 116.49447186829961,
+        "r2": 0.44140535859227514,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 8,
+        "name": "Acrylonitrile_C3H3N",
+        "ppm_sample_count": 9492,
+        "mae_ppm": 1150.4041815716178,
+        "r2": 0.7663681499738138,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 9,
+        "name": "Ammonia_NH3",
+        "ppm_sample_count": 9111,
+        "mae_ppm": 436.21200322218897,
+        "r2": 0.392595186375731,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 10,
+        "name": "Arsine_ASH3",
+        "ppm_sample_count": 8874,
+        "mae_ppm": 48.71714366816432,
+        "r2": 0.545560770118831,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 11,
+        "name": "Benzene_C6H6",
+        "ppm_sample_count": 9318,
+        "mae_ppm": 296.43774489875364,
+        "r2": 0.4614087774207225,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 12,
+        "name": "BenzylBromide_C7H7Br",
+        "ppm_sample_count": 9657,
+        "mae_ppm": 372.27978086150597,
+        "r2": 0.3649807101678896,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 13,
+        "name": "Butane_C4H10",
+        "ppm_sample_count": 9741,
+        "mae_ppm": 109.65787932742215,
+        "r2": 0.4833526431162046,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 14,
+        "name": "ButyricAcid_C4H8O2",
+        "ppm_sample_count": 9372,
+        "mae_ppm": 159.30830514364536,
+        "r2": 0.5194739729920628,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 15,
+        "name": "CarbonDioxide_CO2",
+        "ppm_sample_count": 139053,
+        "mae_ppm": 348.37811099959896,
+        "r2": 0.07570502164167126,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 16,
+        "name": "CarbonDisulfide_CS2",
+        "ppm_sample_count": 9417,
+        "mae_ppm": 512.8839751935984,
+        "r2": 0.28741102104898253,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 17,
+        "name": "CarbonMonoxide_CO",
+        "ppm_sample_count": 9231,
+        "mae_ppm": 90.50531141212696,
+        "r2": 0.2892802945034886,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 18,
+        "name": "CarbonyFluoride_COF2",
+        "ppm_sample_count": 9135,
+        "mae_ppm": 886.2222742094423,
+        "r2": 0.6917776956765946,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 19,
+        "name": "CarbonylSulfide_OCS",
+        "ppm_sample_count": 8952,
+        "mae_ppm": 193.37062027660335,
+        "r2": 0.2868692712636699,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 20,
+        "name": "Cis2Pentene_C5H10",
+        "ppm_sample_count": 9303,
+        "mae_ppm": 170.79711154568926,
+        "r2": 0.4610589350171651,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 21,
+        "name": "Cumene_C9H12",
+        "ppm_sample_count": 9174,
+        "mae_ppm": 113.07073278276262,
+        "r2": 0.47638484731071284,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 22,
+        "name": "CyanogenChloride_CNCL",
+        "ppm_sample_count": 9405,
+        "mae_ppm": 562.8558651524352,
+        "r2": -0.5410363686396582,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 23,
+        "name": "Cyanogen_NCCN",
+        "ppm_sample_count": 9054,
+        "mae_ppm": 723.3272319960552,
+        "r2": 0.12945912593402475,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 24,
+        "name": "CycloHeptane_C7H14",
+        "ppm_sample_count": 9006,
+        "mae_ppm": 69.21484855789765,
+        "r2": 0.28039020134677894,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 25,
+        "name": "DichloroMethane_DCLM",
+        "ppm_sample_count": 8844,
+        "mae_ppm": 670.1968866697068,
+        "r2": 0.5894707302999778,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 26,
+        "name": "Ethane_C2H6",
+        "ppm_sample_count": 9222,
+        "mae_ppm": 66.26618250749759,
+        "r2": 0.3924981539541268,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 27,
+        "name": "Ethanol_ETOH",
+        "ppm_sample_count": 8571,
+        "mae_ppm": 286.69412121748894,
+        "r2": 0.2512618219429408,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 28,
+        "name": "EthylAcetate_C4H8O2",
+        "ppm_sample_count": 9207,
+        "mae_ppm": 197.75700653197813,
+        "r2": 0.5238216837112655,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 29,
+        "name": "EthylBenzene_C8H10",
+        "ppm_sample_count": 8913,
+        "mae_ppm": 169.63713191688572,
+        "r2": 0.4625547617463779,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 30,
+        "name": "EthyleneOxide_C2H4O",
+        "ppm_sample_count": 8634,
+        "mae_ppm": 51.68180191584743,
+        "r2": 0.24464478546977397,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 31,
+        "name": "Ethylene_C2H4",
+        "ppm_sample_count": 9672,
+        "mae_ppm": 190.73649534648357,
+        "r2": 0.6704791804440107,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 32,
+        "name": "Freon_F113",
+        "ppm_sample_count": 9906,
+        "mae_ppm": 1759.500008722314,
+        "r2": 0.2717493783905788,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 33,
+        "name": "HeptaFluoroPropane_C3HF7",
+        "ppm_sample_count": 9264,
+        "mae_ppm": 784.8026546046597,
+        "r2": 0.42465396306997494,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 34,
+        "name": "HexaFluoroAcetone_C3F6O",
+        "ppm_sample_count": 9195,
+        "mae_ppm": 1469.2993654725692,
+        "r2": 0.2178213184900284,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 35,
+        "name": "HexanoicAcid_C6H12O2",
+        "ppm_sample_count": 9093,
+        "mae_ppm": 108.5741551820475,
+        "r2": 0.6542345134323211,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 36,
+        "name": "HydrogenCyanide_HCN",
+        "ppm_sample_count": 9252,
+        "mae_ppm": 160.71931668276073,
+        "r2": -0.09415220860547313,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 37,
+        "name": "HydrogenSulfide_H2S",
+        "ppm_sample_count": 9099,
+        "mae_ppm": 2105.905355189509,
+        "r2": 0.020329788529081738,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 38,
+        "name": "IsoButene_C4H8",
+        "ppm_sample_count": 9852,
+        "mae_ppm": 180.08268223654244,
+        "r2": 0.5315887743521615,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 39,
+        "name": "IsoButyricAcid_C4H8O2",
+        "ppm_sample_count": 8844,
+        "mae_ppm": 138.1667910729979,
+        "r2": 0.5460670973046939,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 40,
+        "name": "IsoPentane_C5H12",
+        "ppm_sample_count": 9189,
+        "mae_ppm": 86.3918842424835,
+        "r2": 0.3794917108506267,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 41,
+        "name": "Limonene_C10H16",
+        "ppm_sample_count": 9222,
+        "mae_ppm": 118.26832280085317,
+        "r2": 0.5489697311523998,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 42,
+        "name": "M_Xylene_C8H10",
+        "ppm_sample_count": 8937,
+        "mae_ppm": 241.47437719024293,
+        "r2": 0.4269230767166421,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 43,
+        "name": "MethylAcetate_C3H6O2",
+        "ppm_sample_count": 8883,
+        "mae_ppm": 227.52457672163717,
+        "r2": 0.5491538095356058,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 44,
+        "name": "MethylBromide_CH3BR",
+        "ppm_sample_count": 9141,
+        "mae_ppm": 368.85744849785436,
+        "r2": 0.5755569968925157,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 45,
+        "name": "N_Butane_C4H10",
+        "ppm_sample_count": 9852,
+        "mae_ppm": 111.83315957693347,
+        "r2": 0.42815403307446365,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 46,
+        "name": "N_Heptane_C7H16",
+        "ppm_sample_count": 9321,
+        "mae_ppm": 91.47014666339729,
+        "r2": 0.4596108762760256,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 47,
+        "name": "Naphtalene_C10H8",
+        "ppm_sample_count": 9063,
+        "mae_ppm": 192.6150856801684,
+        "r2": 0.3562647023007006,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 48,
+        "name": "NitricOxide_NO",
+        "ppm_sample_count": 9261,
+        "mae_ppm": 2558.591700190749,
+        "r2": -0.037680659239087255,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 49,
+        "name": "NitrogenDioxide_NO2",
+        "ppm_sample_count": 9096,
+        "mae_ppm": 436.29006936317387,
+        "r2": 0.06017741580463409,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 50,
+        "name": "O_Xylene_C8H10",
+        "ppm_sample_count": 9099,
+        "mae_ppm": 264.6496789077596,
+        "r2": 0.3614195422517589,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 51,
+        "name": "Octane_C8H18",
+        "ppm_sample_count": 9432,
+        "mae_ppm": 83.21341086544635,
+        "r2": 0.4952411273734997,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 52,
+        "name": "Pentene_C5H10",
+        "ppm_sample_count": 9630,
+        "mae_ppm": 191.29671847301196,
+        "r2": 0.3785529543767464,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 53,
+        "name": "Propane_C3H8",
+        "ppm_sample_count": 9369,
+        "mae_ppm": 99.45243963894589,
+        "r2": 0.3938290684113087,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 54,
+        "name": "Propanol_C3H8O",
+        "ppm_sample_count": 9174,
+        "mae_ppm": 182.82530900805784,
+        "r2": 0.335511982837182,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 55,
+        "name": "PropionicAcid_C3H6O2",
+        "ppm_sample_count": 9585,
+        "mae_ppm": 188.02624737105756,
+        "r2": 0.6007343222600385,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 56,
+        "name": "PropylAcetate_C5H10O2",
+        "ppm_sample_count": 9309,
+        "mae_ppm": 138.3848039274206,
+        "r2": 0.5382954260626527,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 57,
+        "name": "Quinoline_C9H7N",
+        "ppm_sample_count": 10287,
+        "mae_ppm": 291.9405876420455,
+        "r2": 0.5351626730206213,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 58,
+        "name": "Styrene_C8H8",
+        "ppm_sample_count": 10044,
+        "mae_ppm": 289.1400176563445,
+        "r2": 0.5529445143194291,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 59,
+        "name": "SulfurDioxide_SO2",
+        "ppm_sample_count": 9165,
+        "mae_ppm": 1612.0542430907385,
+        "r2": 0.17371073004208915,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 60,
+        "name": "Trans2Pentene_C5H10",
+        "ppm_sample_count": 9984,
+        "mae_ppm": 138.69798523079433,
+        "r2": 0.4131231021566347,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 61,
+        "name": "ValericAcid_C5H10O2",
+        "ppm_sample_count": 9354,
+        "mae_ppm": 140.15805671283795,
+        "r2": 0.5409205549149696,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 62,
+        "name": "Water_H2O",
+        "ppm_sample_count": 125796,
+        "mae_ppm": 1333.4012091888762,
+        "r2": 0.8854313672014519,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 63,
+        "name": "Water_H2O",
+        "ppm_sample_count": 10494,
+        "mae_ppm": 213.64629264632467,
+        "r2": 0.07907576389016335,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 64,
+        "name": "CarbonDioxide_CO2",
+        "ppm_sample_count": 9609,
+        "mae_ppm": 17.669896305430647,
+        "r2": 0.03350790132427772,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 65,
+        "name": "Ozone_O3",
+        "ppm_sample_count": 10140,
+        "mae_ppm": 770.7071965879661,
+        "r2": 0.22173054507066403,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 66,
+        "name": "NitrousOxide_N2O",
+        "ppm_sample_count": 9852,
+        "mae_ppm": 56.257398464666835,
+        "r2": 0.042176974845474,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 67,
+        "name": "CarbonMonoxide_CO",
+        "ppm_sample_count": 10329,
+        "mae_ppm": 97.63274849440725,
+        "r2": 0.28231048303466155,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 68,
+        "name": "Methane_CH4",
+        "ppm_sample_count": 9768,
+        "mae_ppm": 133.35097346984236,
+        "r2": 0.33997470668374496,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 69,
+        "name": "Oxygen_O2",
+        "ppm_sample_count": 9708,
+        "mae_ppm": 5997.930665436852,
+        "r2": -0.06891226079273971,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 70,
+        "name": "NitricOxide_NO",
+        "ppm_sample_count": 9780,
+        "mae_ppm": 2348.522423817435,
+        "r2": -0.03841872809682112,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 71,
+        "name": "SulfurDioxide_SO2",
+        "ppm_sample_count": 10209,
+        "mae_ppm": 1907.2047775359013,
+        "r2": 0.2768668683100818,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 72,
+        "name": "NitrogenDioxide_NO2",
+        "ppm_sample_count": 10032,
+        "mae_ppm": 455.6472741608191,
+        "r2": 0.06544511081184978,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 73,
+        "name": "Ammonia_NH3",
+        "ppm_sample_count": 10122,
+        "mae_ppm": 518.641289689209,
+        "r2": 0.3180655387829,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 74,
+        "name": "NitricAcid_HNO3",
+        "ppm_sample_count": 9828,
+        "mae_ppm": 265.38693721499686,
+        "r2": 0.2964030572687625,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 75,
+        "name": "Hydroxyl_OH",
+        "ppm_sample_count": 9795,
+        "mae_ppm": 334.78592123978314,
+        "r2": 0.11784599118688377,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 76,
+        "name": "HydrogenFluoride_HF",
+        "ppm_sample_count": 9507,
+        "mae_ppm": 35.350032020808555,
+        "r2": 0.11285385286018768,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 77,
+        "name": "HydrogenChloride_HCl",
+        "ppm_sample_count": 9678,
+        "mae_ppm": 118.12197065043819,
+        "r2": 0.18228346652114724,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 78,
+        "name": "HydrogenBromide_HBr",
+        "ppm_sample_count": 9663,
+        "mae_ppm": 353.0456536236124,
+        "r2": 0.1764146588287142,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 79,
+        "name": "HydrogenIodide_HI",
+        "ppm_sample_count": 9564,
+        "mae_ppm": 2510.4365871074046,
+        "r2": -0.026411272748618764,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 80,
+        "name": "CarbonylSulfide_OCS",
+        "ppm_sample_count": 10011,
+        "mae_ppm": 237.67780579761734,
+        "r2": 0.2344743855321305,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 81,
+        "name": "Formaldehyde_H2CO",
+        "ppm_sample_count": 10296,
+        "mae_ppm": 151.84674196975254,
+        "r2": 0.260491033820183,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 82,
+        "name": "HypochlorousAcid_HOCl",
+        "ppm_sample_count": 9882,
+        "mae_ppm": 470.03078427507506,
+        "r2": 0.14208150918030804,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 83,
+        "name": "Nitrogen_N2",
+        "ppm_sample_count": 9606,
+        "mae_ppm": 5824.472584078849,
+        "r2": -0.06092436818201019,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 84,
+        "name": "HydrogenCyanide_HCN",
+        "ppm_sample_count": 10929,
+        "mae_ppm": 157.07949736369955,
+        "r2": 0.15390608659377003,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 85,
+        "name": "MethylChloride_CH3Cl",
+        "ppm_sample_count": 10026,
+        "mae_ppm": 565.4115784866927,
+        "r2": 0.1608098961672274,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 86,
+        "name": "Acetylene_C2H2",
+        "ppm_sample_count": 10146,
+        "mae_ppm": 124.81762483390044,
+        "r2": 0.4339256184178091,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 87,
+        "name": "Ethane_C2H6",
+        "ppm_sample_count": 9915,
+        "mae_ppm": 92.81576987474489,
+        "r2": 0.31190380890056035,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 88,
+        "name": "Phosphine_PH3",
+        "ppm_sample_count": 10821,
+        "mae_ppm": 224.69578486226223,
+        "r2": -1.5193105569091232,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 89,
+        "name": "SulfurHexafluoride_SF6",
+        "ppm_sample_count": 10047,
+        "mae_ppm": 3552.8132649977065,
+        "r2": 0.009441748835684272,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 90,
+        "name": "HydrogenSulfide_H2S",
+        "ppm_sample_count": 10122,
+        "mae_ppm": 1861.8945112754586,
+        "r2": 0.07995338541350694,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 91,
+        "name": "Hydroperoxyl_HO2",
+        "ppm_sample_count": 9447,
+        "mae_ppm": 1320.1780704567552,
+        "r2": 0.3156503785977305,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 92,
+        "name": "NitricOxideCation_NO",
+        "ppm_sample_count": 9477,
+        "mae_ppm": 290.47936894452897,
+        "r2": 0.1164054754061199,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 93,
+        "name": "Ethylene_C2H4",
+        "ppm_sample_count": 10302,
+        "mae_ppm": 319.6391369964366,
+        "r2": 0.3582259936133344,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 94,
+        "name": "PFC14_CF4",
+        "ppm_sample_count": 10296,
+        "mae_ppm": 347.6830162943354,
+        "r2": 0.48293368190240116,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 95,
+        "name": "Diacetylene_C4H2",
+        "ppm_sample_count": 10095,
+        "mae_ppm": 298.05109224715227,
+        "r2": -0.6034046832192761,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 96,
+        "name": "Cyanoacetylene_HC3N",
+        "ppm_sample_count": 10077,
+        "mae_ppm": 319.1838271684657,
+        "r2": 0.15284584033629456,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 97,
+        "name": "Hydrogen_H2",
+        "ppm_sample_count": 9789,
+        "mae_ppm": 6876.6955125212335,
+        "r2": -0.06126901959340203,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 98,
+        "name": "CarbonMonosulfide_CS",
+        "ppm_sample_count": 9759,
+        "mae_ppm": 2486.8133233723884,
+        "r2": 0.045523552509595056,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 99,
+        "name": "SulfurTrioxide_SO3",
+        "ppm_sample_count": 9555,
+        "mae_ppm": 2080.762260189128,
+        "r2": -0.022692777826397226,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 100,
+        "name": "SulfurMonoxide_SO",
+        "ppm_sample_count": 9750,
+        "mae_ppm": 1725.377091368634,
+        "r2": -0.006806827503259116,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 101,
+        "name": "Germane_GeH4",
+        "ppm_sample_count": 9552,
+        "mae_ppm": 31.340432274227382,
+        "r2": 0.20875892763062398,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 102,
+        "name": "CarbonDisulfide_CS2",
+        "ppm_sample_count": 10707,
+        "mae_ppm": 631.2436909634673,
+        "r2": -0.32153768742092503,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 103,
+        "name": "MethylIodide_CH3I",
+        "ppm_sample_count": 10116,
+        "mae_ppm": 790.460615956559,
+        "r2": 0.06981530055445084,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 104,
+        "name": "NitrogenTrifluoride_NF3",
+        "ppm_sample_count": 9915,
+        "mae_ppm": 4105.056890391049,
+        "r2": -0.04491491158308736,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 105,
+        "name": "TrihydrogenCation_H3",
+        "ppm_sample_count": 9654,
+        "mae_ppm": 20.452023625039867,
+        "r2": 0.24668168758045805,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 106,
+        "name": "MethylRadical_CH3",
+        "ppm_sample_count": 9687,
+        "mae_ppm": 278.2838596306221,
+        "r2": 0.4049520604034853,
+        "r2_status": "computed"
+      },
+      {
+        "component_id": 107,
+        "name": "NitrousAcid_HONO",
+        "ppm_sample_count": 10158,
+        "mae_ppm": 216.4309123139068,
+        "r2": 0.4597868940709646,
+        "r2_status": "computed"
+      }
+    ]
+  },
+  "aggregate_support_rule": "Only classes with at least 20 distinct positive training groups (detection) or distinct ppm-labeled training groups (regression) are included; support is computed from the selected labeled training subset only."
+}

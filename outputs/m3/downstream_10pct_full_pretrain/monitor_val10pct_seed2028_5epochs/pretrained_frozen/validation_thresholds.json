@@ -1,0 +1,763 @@
+{
+  "selected_using": "validation only",
+  "validation_group_count": 100000,
+  "validation_labeled_row_count": 298128,
+  "thresholds": [
+    {
+      "component_id": 0,
+      "name": "1Butene_C4H8",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.10560798879620045,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 1,
+      "name": "1Pentene_C5H10",
+      "threshold": 0.06309573352336884,
+      "validation_f1": 0.1220961952620244,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 2,
+      "name": "1_3_Butadiene_C4H6",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.08747613019503508,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 3,
+      "name": "Acetaldehyde_C2H4O",
+      "threshold": 0.06309573352336884,
+      "validation_f1": 0.18996152349660628,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 4,
+      "name": "AceticAcid_C2H4O2",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.09051024067160243,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 5,
+      "name": "Acetone_C3H6O",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.08974655922760907,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 6,
+      "name": "Acetonitrile_C2H3N",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.06698398961488533,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 7,
+      "name": "Acetylene_C2H2",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.0845006090133983,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 8,
+      "name": "Acrylonitrile_C3H3N",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.07534710708055191,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 9,
+      "name": "Ammonia_NH3",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.07314840378383876,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 10,
+      "name": "Arsine_ASH3",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.10025764933569214,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 11,
+      "name": "Benzene_C6H6",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.08733955479978282,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 12,
+      "name": "BenzylBromide_C7H7Br",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.08693428790590642,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 13,
+      "name": "Butane_C4H10",
+      "threshold": 0.06309573352336884,
+      "validation_f1": 0.11411047590201795,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 14,
+      "name": "ButyricAcid_C4H8O2",
+      "threshold": 0.06309573352336884,
+      "validation_f1": 0.16089830147111078,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 15,
+      "name": "CarbonDioxide_CO2",
+      "threshold": 0.550000011920929,
+      "validation_f1": 0.8838283851843427,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 16,
+      "name": "CarbonDisulfide_CS2",
+      "threshold": 0.025118865072727203,
+      "validation_f1": 0.07337798341947455,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 17,
+      "name": "CarbonMonoxide_CO",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.08508688749906773,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 18,
+      "name": "CarbonyFluoride_COF2",
+      "threshold": 0.025118865072727203,
+      "validation_f1": 0.06935161428052689,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 19,
+      "name": "CarbonylSulfide_OCS",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.1110253310221264,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 20,
+      "name": "Cis2Pentene_C5H10",
+      "threshold": 0.06309573352336884,
+      "validation_f1": 0.11326439215047635,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 21,
+      "name": "Cumene_C9H12",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.09142752234627256,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 22,
+      "name": "CyanogenChloride_CNCL",
+      "threshold": 0.06309573352336884,
+      "validation_f1": 0.09056293094576516,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 23,
+      "name": "Cyanogen_NCCN",
+      "threshold": 0.025118865072727203,
+      "validation_f1": 0.0728595546265777,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 24,
+      "name": "CycloHeptane_C7H14",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.09532073472593919,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 25,
+      "name": "DichloroMethane_DCLM",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.07163923351951626,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 26,
+      "name": "Ethane_C2H6",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.08694974557185939,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 27,
+      "name": "Ethanol_ETOH",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.10145327084399984,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 28,
+      "name": "EthylAcetate_C4H8O2",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.10607742472596088,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 29,
+      "name": "EthylBenzene_C8H10",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.10898151871211782,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 30,
+      "name": "EthyleneOxide_C2H4O",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.07430102179945781,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 31,
+      "name": "Ethylene_C2H4",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.07962261933740147,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 32,
+      "name": "Freon_F113",
+      "threshold": 0.20000000298023224,
+      "validation_f1": 0.9641938862965432,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 33,
+      "name": "HeptaFluoroPropane_C3HF7",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.08204215186218843,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 34,
+      "name": "HexaFluoroAcetone_C3F6O",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.08524009483817523,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 35,
+      "name": "HexanoicAcid_C6H12O2",
+      "threshold": 0.06309573352336884,
+      "validation_f1": 0.18212452490106187,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 36,
+      "name": "HydrogenCyanide_HCN",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.07850251314345139,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 37,
+      "name": "HydrogenSulfide_H2S",
+      "threshold": 0.025118865072727203,
+      "validation_f1": 0.07109192330135516,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 38,
+      "name": "IsoButene_C4H8",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.09920963966706202,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 39,
+      "name": "IsoButyricAcid_C4H8O2",
+      "threshold": 0.06309573352336884,
+      "validation_f1": 0.13871275461534144,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 40,
+      "name": "IsoPentane_C5H12",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.10526811947145977,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 41,
+      "name": "Limonene_C10H16",
+      "threshold": 0.06309573352336884,
+      "validation_f1": 0.11981226599166798,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 42,
+      "name": "M_Xylene_C8H10",
+      "threshold": 0.06309573352336884,
+      "validation_f1": 0.12039197386840877,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 43,
+      "name": "MethylAcetate_C3H6O2",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.09300821611770066,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 44,
+      "name": "MethylBromide_CH3BR",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.08249027237354085,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 45,
+      "name": "N_Butane_C4H10",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.10668120089022119,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 46,
+      "name": "N_Heptane_C7H16",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.10972617770709275,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 47,
+      "name": "Naphtalene_C10H8",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.09539701946271024,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 48,
+      "name": "NitricOxide_NO",
+      "threshold": 0.025118865072727203,
+      "validation_f1": 0.07162850608119824,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 49,
+      "name": "NitrogenDioxide_NO2",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.07155452108901114,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 50,
+      "name": "O_Xylene_C8H10",
+      "threshold": 0.06309573352336884,
+      "validation_f1": 0.11127182560181836,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 51,
+      "name": "Octane_C8H18",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.1114674525439889,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 52,
+      "name": "Pentene_C5H10",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.10941200818635455,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 53,
+      "name": "Propane_C3H8",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.10435331820627383,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 54,
+      "name": "Propanol_C3H8O",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.10326111744583809,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 55,
+      "name": "PropionicAcid_C3H6O2",
+      "threshold": 0.06309573352336884,
+      "validation_f1": 0.12405114674243962,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 56,
+      "name": "PropylAcetate_C5H10O2",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.10366080237817614,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 57,
+      "name": "Quinoline_C9H7N",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.08967693124929575,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 58,
+      "name": "Styrene_C8H8",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.10157136254779212,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 59,
+      "name": "SulfurDioxide_SO2",
+      "threshold": 0.015848932787775993,
+      "validation_f1": 0.06783180749218354,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 60,
+      "name": "Trans2Pentene_C5H10",
+      "threshold": 0.06309573352336884,
+      "validation_f1": 0.12552275332238777,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 61,
+      "name": "ValericAcid_C5H10O2",
+      "threshold": 0.06309573352336884,
+      "validation_f1": 0.176663987725579,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 62,
+      "name": "Water_H2O",
+      "threshold": 0.44999998807907104,
+      "validation_f1": 0.8995993609043685,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 63,
+      "name": "Water_H2O",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.08351263885244468,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 64,
+      "name": "CarbonDioxide_CO2",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.09626125612675254,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 65,
+      "name": "Ozone_O3",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.08203598545268934,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 66,
+      "name": "NitrousOxide_N2O",
+      "threshold": 0.025118865072727203,
+      "validation_f1": 0.07730258887071226,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 67,
+      "name": "CarbonMonoxide_CO",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.09075860083489276,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 68,
+      "name": "Methane_CH4",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.07939751389340392,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 69,
+      "name": "Oxygen_O2",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.0739986365128395,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 70,
+      "name": "NitricOxide_NO",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.07912627746831001,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 71,
+      "name": "SulfurDioxide_SO2",
+      "threshold": 0.015848932787775993,
+      "validation_f1": 0.07789213161879434,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 72,
+      "name": "NitrogenDioxide_NO2",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.08061242913371611,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 73,
+      "name": "Ammonia_NH3",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.08148225216320727,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 74,
+      "name": "NitricAcid_HNO3",
+      "threshold": 0.025118865072727203,
+      "validation_f1": 0.07407676503473358,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 75,
+      "name": "Hydroxyl_OH",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.07751657079011338,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 76,
+      "name": "HydrogenFluoride_HF",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.09244324393851695,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 77,
+      "name": "HydrogenChloride_HCl",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.0875998762353712,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 78,
+      "name": "HydrogenBromide_HBr",
+      "threshold": 0.025118865072727203,
+      "validation_f1": 0.07417567038011533,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 79,
+      "name": "HydrogenIodide_HI",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.07663515937629364,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 80,
+      "name": "CarbonylSulfide_OCS",
+      "threshold": 0.06309573352336884,
+      "validation_f1": 0.1101801653797711,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 81,
+      "name": "Formaldehyde_H2CO",
+      "threshold": 0.06309573352336884,
+      "validation_f1": 0.12633210618097268,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 82,
+      "name": "HypochlorousAcid_HOCl",
+      "threshold": 0.025118865072727203,
+      "validation_f1": 0.07513947691211965,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 83,
+      "name": "Nitrogen_N2",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.07828355567991968,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 84,
+      "name": "HydrogenCyanide_HCN",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.08894062582933243,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 85,
+      "name": "MethylChloride_CH3Cl",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.09327354260089686,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 86,
+      "name": "Acetylene_C2H2",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.08950041665013293,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 87,
+      "name": "Ethane_C2H6",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.0913230632949937,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 88,
+      "name": "Phosphine_PH3",
+      "threshold": 0.06309573352336884,
+      "validation_f1": 0.17436204445109632,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 89,
+      "name": "SulfurHexafluoride_SF6",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.08204305430075703,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 90,
+      "name": "HydrogenSulfide_H2S",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.07936757603826235,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 91,
+      "name": "Hydroperoxyl_HO2",
+      "threshold": 0.025118865072727203,
+      "validation_f1": 0.07397732280940743,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 92,
+      "name": "NitricOxideCation_NO",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.07490507718666861,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 93,
+      "name": "Ethylene_C2H4",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.0776769414292399,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 94,
+      "name": "PFC14_CF4",
+      "threshold": 0.025118865072727203,
+      "validation_f1": 0.07903594300573336,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 95,
+      "name": "Diacetylene_C4H2",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.08956606369768769,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 96,
+      "name": "Cyanoacetylene_HC3N",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.08465393351776071,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 97,
+      "name": "Hydrogen_H2",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.07154380606164899,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 98,
+      "name": "CarbonMonosulfide_CS",
+      "threshold": 0.015848932787775993,
+      "validation_f1": 0.07447422329100788,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 99,
+      "name": "SulfurTrioxide_SO3",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.07915669663066675,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 100,
+      "name": "SulfurMonoxide_SO",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.0743853453983668,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 101,
+      "name": "Germane_GeH4",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.09649982474086685,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 102,
+      "name": "CarbonDisulfide_CS2",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.08298253026817524,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 103,
+      "name": "MethylIodide_CH3I",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.07931218642576142,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 104,
+      "name": "NitrogenTrifluoride_NF3",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.08069574560961687,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 105,
+      "name": "TrihydrogenCation_H3",
+      "threshold": 0.06309573352336884,
+      "validation_f1": 0.18898056960340698,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 106,
+      "name": "MethylRadical_CH3",
+      "threshold": 0.03981071710586548,
+      "validation_f1": 0.07463153341983565,
+      "validation_threshold_status": "selected"
+    },
+    {
+      "component_id": 107,
+      "name": "NitrousAcid_HONO",
+      "threshold": 0.06309573352336884,
+      "validation_f1": 0.1555967008921057,
+      "validation_threshold_status": "selected"
+    }
+  ]
+}

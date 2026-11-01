@@ -98,9 +98,9 @@ added. Focused M5-A and report-builder checks are recorded below.
   macro F1 **0.1179**, micro F1 **0.1212**, precision **0.0677**, and recall
   **0.5772**. The low precision indicates a substantial false-positive
   problem.
-- The matched ODS-free ppm regression audit reports macro MAE **726.50 ppm**,
-  macro RMSE **2,978.38 ppm**, mean per-gas R² **0.2810**, and positive R² for
-  **94 of 108** supported gases. Regression eligibility is narrower than
+- The matched ODS-free ppm regression audit reports macro MAE **723.08 ppm**,
+  mean per-gas R² **0.2725**, and positive R² for **94 of 108** supported gases.
+  Macro RMSE is not recorded in the saved test metrics. Regression eligibility is narrower than
   detection eligibility: only usable positive ppm labels are scored; ODS-only
   observations are excluded. These figures are distinct from detection
   metrics.

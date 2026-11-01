@@ -68,11 +68,11 @@ CDN:
    `drift`, `shift`, or `dropout`.
 
 To rebuild it from saved artifacts, activate the project's existing Anaconda
-environment (called `dlclass` in the project setup), open a terminal at the
+environment (called `sfm-analysis` in the project setup), open a terminal at the
 repository root, and run:
 
 ```powershell
-conda activate dlclass
+conda activate sfm-analysis
 python scripts/build_final_report.py
 ```
 
@@ -144,7 +144,7 @@ artifact paths are documented in
 Run the unit tests from the project root using the selected environment:
 
 ```powershell
-conda activate dlclass
+conda activate sfm-analysis
 python -m unittest discover -s tests -v
 ```
 
