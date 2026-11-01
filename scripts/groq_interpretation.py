@@ -537,6 +537,7 @@ def interpret_prediction_with_groq(
 ) -> dict[str, Any]:
     """Interpret one set of predictions with Groq, or return the safe fallback."""
     selected_model = model or os.environ.get("GROQ_MODEL") or DEFAULT_GROQ_MODEL
+    selected_api_key = api_key or os.environ.get("GROQ_API_KEY")
     try:
         from pathlib import Path
         from dotenv import load_dotenv

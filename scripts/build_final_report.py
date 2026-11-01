@@ -102,6 +102,14 @@ def recon_baseline_chart(baselines: dict) -> str:
     return embedded_figure("reconstruction-baselines", [{"type": "bar", "x": methods, "y": values, "marker": {"color": ["#287f91", "#a3b4ba", "#a3b4ba", "#a3b4ba"]}, "text": [f"{v:.8f}" for v in values], "textposition": "auto", "hovertemplate": "%{x}<br>MAE = %{y:.8f}<extra></extra>"}], {"height": 360, "yaxis": {"title": "Masked-position MAE", "type": "log"}, "xaxis": {"title": "Same-mask validation method"}, "margin": {"b": 90}})
 
 
+def llm_screenshot_data_uri() -> str:
+    """Base64-embed the saved LLM response screenshot as a data URI."""
+    screenshot_path = require_file("outputs/LLM_Screenshot.png")
+    data = screenshot_path.read_bytes()
+    encoded = base64.b64encode(data).decode("ascii")
+    return f"data:image/png;base64,{encoded}"
+
+
 def clean_comparison_rows(comparison: list[dict[str, str]]) -> dict[str, dict[str, str]]:
     result = {}
     for row in comparison:
@@ -644,6 +652,7 @@ def main() -> None:
         "DETECTION_ROBUSTNESS": scenario_metric_chart(m5_comparison, "detection_macro_f1", "Historical 23-scenario benchmark: detection", "Macro F1"),
         "REGRESSION_ROBUSTNESS": scenario_metric_chart(m5_comparison, "concentration_macro_mae_ppm", "Historical 23-scenario benchmark: regression", "Macro MAE (ppm)"),
         "PLOTLY_JS": plotly_bundle,
+        "LLM_SCREENSHOT": llm_screenshot_data_uri(),
         "UMAP_DIV": umap_div,
         "UMAP_SCRIPT": umap_script,
         "TSNE_DIV": tsne_div,
